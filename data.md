@@ -2,7 +2,7 @@
 
 ## The NHS App
 
-The NHS App is a thin front-end and holds almost no data itself. It renders data fetched live from other systems (GP systems via GP Connect, and national services on the Spine) behind an NHS login. Patients see a subset.
+The NHS App is a front-end. It holds no patient data itself and renders data fetched live from other systems (GP systems via GP Connect, national services on the Spine) behind an NHS login. Patients see a subset of their record.
 
 ### Primary care data (GP systems)
 
@@ -28,7 +28,7 @@ Sources:
 
 ### Secondary care (hospital systems)
 
-**Documents.** Documents from hospitals and specialists can be viewed in the App: Documents → Hospital documents.
+**Documents.** Hospital and specialist documents can be viewed in the App: Documents → Hospital documents.
 
 Sources:
   - [Viewing documents — NHS App help, NHS.uk](https://www.nhs.uk/nhs-app/help/documents/)
@@ -38,12 +38,12 @@ Sources:
 Sources:
   - [Hospital and specialist appointments in the NHS App — NHS England Digital](https://digital.nhs.uk/services/nhs-app/nhs-app-features/hospital-referrals-and-appointments-in-the-nhs-app)
 
-**The hospital clinical record itself (the EPR)** is generally *not* in the App. Access "varies by Trust. Contact the [trust]".
+**The hospital clinical record itself (the EPR)** is not in the App in general. Access "varies by Trust. Contact the [trust]".
 
 Sources:
   - [West and North London ICB — Accessing your NHS health record](https://www.westandnorthlondon.icb.nhs.uk/how-we-are-run/your-information-feedback-and-your-rights/accessing-your-nhs-health-record)
 
-**Local patient portals.** Where trusts do offer record access, it is usually a separate local patient portal (e.g. Gloucestershire Hospitals), not the NHS App.
+**Local patient portals.** Where trusts offer record access, it is usually a separate local patient portal (e.g. Gloucestershire Hospitals), not the NHS App.
 
 Sources:
   - [Gloucestershire Hospitals — Patient Portal](https://www.gloshospitals.nhs.uk/your-visit/patient-portal/what-does-the-patient-portal-do/)
@@ -57,7 +57,7 @@ Sources:
 
 ## The Single Patient Record (SPR) initiative
 
-The SPR is the intended fix for the per-controller gap above. "From 2028, we expect people to start viewing their SPR data through the NHS App."
+The SPR is intended to address the per-controller gap above. "From 2028, we expect people to start viewing their SPR data through the NHS App."
 
 Sources:
   - [NHS England — Single Patient Record](https://www.england.nhs.uk/digitaltechnology/the-single-patient-record/)
@@ -66,14 +66,14 @@ Sources:
 
 ## Patients' rights to access their data
 
-Each patient has a right to see their data, but it is a right against *each organisation separately* (per controller), it is subject to exemptions, and it is a right to a *copy on request*, not to *digital, continuous access*.
+The right of access is held against each organisation separately (per controller), is subject to exemptions, and is a right to a copy on request rather than to continuous digital access.
 
-**The right exists.** "You have a legal right to ask for a copy of the personal information a health and care organisation holds about you."
+**Legal right.** "You have a legal right to ask for a copy of the personal information a health and care organisation holds about you."
 
 Sources:
   - [Subject access requests (SAR) guidance for patients — NHS England Digital](https://digital.nhs.uk/data-and-information/information-governance/guidance/subject-access-requests/guidance-for-patients-and-service-users)
 
-**Legal basis.** It derives from the UK GDPR right of access (Article 15) plus the Data Protection Act 2018.
+**Legal basis.** The UK GDPR right of access (Article 15) and the Data Protection Act 2018.
 
 Sources:
   - [NHS England — Subject access requests (SAR)](https://www.england.nhs.uk/long-read/subject-access-requests-sar/)
@@ -90,14 +90,14 @@ Sources:
 Sources:
   - [ICO — Health information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/health-information/)
 
-**The Data (Use and Access) Act 2025.** It wrote the "reasonable and proportionate" search standard into statute, so controllers are "not required to conduct an exhaustive search", and created a legal professional privilege exemption.
+**The Data (Use and Access) Act 2025.** It gave statutory force to the "reasonable and proportionate" search standard, so controllers are "not required to conduct an exhaustive search", and created a legal professional privilege exemption.
 
 Sources:
   - [Ashfords — DUAA changes for DSARs, 17 Feb 2026](https://www.ashfords.co.uk/insights/articles/the-data-use-and-access-act-changes-for-data-subject-access-requests)
   - [GOV.UK — DUAA 2025 data protection changes](https://www.gov.uk/government/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes)
   - [ICO — A guide to subject access, updated 16 July 2026](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/a-guide-to-subject-access/)
 
-### Where the default-on digital right does and does not reach
+### Default-on digital access
 
 **GP practices** are contractually required to give patients online access to **new (prospective)** coded record information, under **regulation 71ZA** of the GP Contracts Regulations 2015 (inserted by the 2023 amendment, effective 31 October 2023 and 15 May 2023 triggers).
 
@@ -107,11 +107,11 @@ Sources:
   - [NHS England — Online access to new GP health record information](https://www.england.nhs.uk/long-read/online-access-to-new-gp-health-record-information/)
   - [NHS England Digital — Access to patient records through the NHS App](https://digital.nhs.uk/data-and-information/information-governance/guidance/access-to-patient-records-through-the-nhs-app)
 
-**Historic GP entries** are *not* covered by that default. They fall back to being a SAR.
+**Historic GP entries** are not covered by that default; access requires a subject access request.
 
 **Hospital records** have no equivalent default-on obligation identified. Access is ad hoc, trust-by-trust (see *The NHS App*).
 
-**Parliament's own researchers** describe the resulting landscape as one of legal rights plus "plans to improve data sharing in the NHS in England" — i.e. work in progress.
+**House of Commons Library researchers** describe the position as legal rights plus "plans to improve data sharing in the NHS in England": not yet implemented.
 
 Sources:
   - [House of Commons Library — Patient health records: access, sharing and confidentiality, 28 July 2025](https://commonslibrary.parliament.uk/research-briefings/sn07103/)
@@ -137,7 +137,7 @@ Sources:
   - [Data Centre Dynamics — NHS decommissions data centres after cloud migration](https://www.datacenterdynamics.com/en/news/uks-nhs-decommissions-data-centers-after-cloud-migration/)
   - [Contracts Finder — Federated Data Platform and Associated Services award notice](https://www.contractsfinder.service.gov.uk/Notice/0f8a65b5-23a2-4294-abb1-a7fd8efb3ad0)
 
-### Primary care — the biggest single store of patient data by volume
+### Primary care
 
 | System | Vendor | Share | Notes |
 |---|---|---|---|
@@ -152,7 +152,7 @@ Sources:
   - [TPP corporate site — UK figures](https://tpp-asia.com/enterprise)
   - [NHS Tech Register — most commonly used EPRs](https://nhs-tech.6b.health/lists)
 
-So ~3,700 + ~2,500 instances hold near-complete longitudinal records for essentially the whole population, whereas 214 trusts hold episodic records. And GP data is the *only* data with a contractual default-on route to patients (reg 71ZA).
+The EMIS and SystmOne instances hold longitudinal records for most of the population; the 214 trusts hold episodic records. GP data is the only category with a contractual default-on route to patients (reg 71ZA).
 
 ### Secondary care — EPRs by trust count, type and vintage
 
@@ -218,14 +218,14 @@ Sources:
   - [NHS Spine Portal — NHS England Digital](https://digital.nhs.uk/services/care-identity-service/nhs-spine-portal)
   - [Service catalogue — NHS England Digital](https://digital.nhs.uk/services/service-catalogue/Alphabet/S/Taxonomies/core-infrastructure-and-productivity-tools)
 
-Not all systems are connected to Spine. For example, local departmental tools, spreadsheets, imaging archives and rota systems are all excluded — so 44,000 is a floor, not a total.
+Not all systems are connected to Spine: local departmental tools, spreadsheets, imaging archives and rota systems are excluded, so 44,000 is a floor rather than a total.
 
 Manchester University NHS Foundation Trust had "**over 1000 individual information systems**" across 10 hospitals before its HIVE EPR, and "None of these health information technology systems had the full functionality of an integrated electronic patient record".
 
 Sources:
   - [Burns M — Challenges and successes in implementing an integrated electronic patient record (HIVE) at Manchester University NHS Foundation Trust, *Health Information Management Journal*, 2023 (PDF)](https://mft.nhs.uk/app/uploads/2023/12/burns-2023-challenges-and-successes-in-implementing-an-integrated-electronic-patient-record-hive-at-the-manchester-FINAL-PUBLISHED-PAPER.pdf) — DOI 10.1177/18333583231200417
 
-Hospitals used "21 separate electronic systems to record patient health care", according to Imperial College research — systems that "cannot 'talk' to each other".
+Hospitals used "21 separate electronic systems to record patient health care", according to Imperial College research: systems that "cannot 'talk' to each other".
 
 Sources:
   - [BBC News — NHS e-health systems 'risk patient safety', 7 Dec 2019](https://www.bbc.co.uk/news/health-50675361)
@@ -246,7 +246,7 @@ Sources:
 Sources:
   - [6B — List of EPRs in NHS Trusts in England](https://6b.health/insight/list-of-eprs-in-nhs-trusts-in-england/) (counts derived from the published table; 209 usable rows)
 
-**Caveats on these numbers.** 6B self-describes the list as "our best attempt at gathering data from a mix of Freedom Of Information logs and news articles, it might not be completely accurate". It also lists one EPR per trust, though "Sometimes a NHS Trust will be running multiple EPRs", and it records the *incoming* system where a trust has signed a new contract — so it is a snapshot of intent as much as of current state.
+**Limits of these figures.** 6B self-describes the list as "our best attempt at gathering data from a mix of Freedom Of Information logs and news articles, it might not be completely accurate". It also lists one EPR per trust, though "Sometimes a NHS Trust will be running multiple EPRs", and it records the incoming system where a trust has signed a new contract, so it reflects intention as well as current state.
 
 Cross-check: an FOI to NHS England found **189 of 208 trusts (91%)** have an active EPR.
 
@@ -259,16 +259,16 @@ Sources:
   - [Digital Health News — 94% of NHS acute trusts have an EPR in place, 9 May 2025](https://www.digitalhealth.net/2025/05/94-of-nhs-acute-trusts-have-an-epr-in-place-finds-report/)
   - [Future Health Intelligence — English NHS acute EPR annual market report, June 2026](https://futurehealthintelligence.com/wp-content/uploads/2026/07/FHI-EPR-Snapshot-2026.pdf)
 
-The trust total varies by source (209 / 214 / 208 / 203) because of mergers and reconfiguration, so treat any single denominator as approximate.
+The trust total varies by source (209 / 214 / 208 / 203) because of mergers and reconfiguration, so any single denominator is approximate.
 
 ### Primary care (practices)
 
-**6,215 GP practices** in England. "Around three in five … currently use EMIS IT systems, while around two in five use TPP (SystmOne)". So roughly **~3,700 EMIS instances and ~2,500 SystmOne instances**.
+**6,215 GP practices** in England. "Around three in five … currently use EMIS IT systems, while around two in five use TPP (SystmOne)": approximately **3,700 EMIS instances and 2,500 SystmOne instances**.
 
 Sources:
   - [GPonline — 'New generation' IT system approved for rollout to GP practices, 26 June 2025](https://www.gponline.com/new-generation-system-approved-rollout-gp-practices/article/1923366)
 
-Market concentration is political: a DHSC strategic advisor called "the duopoly of SystmOne and EMIS … unfit for purpose … a barrier to change".
+A DHSC strategic advisor called "the duopoly of SystmOne and EMIS … unfit for purpose … a barrier to change".
 
 Sources:
   - [GPonline — EMIS and SystmOne dominance a 'barrier to change', 12 June 2025](https://www.gponline.com/emis-systmone-dominance-gp-barrier-change-says-government-advisor/article/1921528)
@@ -286,7 +286,7 @@ SystmOne is used beyond general practice: TPP claims "**over 7,000 NHS organisat
 Sources:
   - [TPP corporate site — UK figures](https://tpp-asia.com/enterprise)
 
-Historical corroboration: SystmOne's database passed 20m records in 2011 and ~36m by 2015.
+Earlier figures: SystmOne's database held 20m records in 2011 and ~36m by 2015.
 
 Sources:
   - [Digital Health — TPP SystmOne database holds 20m records, 15 Apr 2011](https://www.digitalhealth.net/2011/04/tpp-systmone-database-holds-20m-records/)
@@ -294,9 +294,9 @@ Sources:
 
 ### Products vs instances
 
-The unit of the problem is the *instance* and its configuration, not the product.
+Integration work scales with instances, not products.
 
-**~36 distinct EPR products** are in use across English trusts (including bespoke in-house builds). Beyond the EPR, the register tracks **~20 product categories** per trust: `EPR, PAS, TIE, ePMA, MIS, LIMS, RIS, PACS, Emergency Department/Urgent Care, Patient Portal, Data Analytics Platform, Identity and Access Management, EDMS, AVT, Virtual Ward/Remote Monitoring, TMS, E-rostering/Clinical Workforce, Clinical Decision Support, Diagnostic Order Communications, Ophthalmology EPR`. Combining the two gives an order-of-magnitude estimate of **a few hundred distinct products** (≈20 categories × 4–8 products each), deployed ~44,000 times across 26,000 organisations. This is an estimate, not a published count.
+**~36 distinct EPR products** are in use across English trusts (including bespoke in-house builds). Beyond the EPR, the register tracks **~20 product categories** per trust: `EPR, PAS, TIE, ePMA, MIS, LIMS, RIS, PACS, Emergency Department/Urgent Care, Patient Portal, Data Analytics Platform, Identity and Access Management, EDMS, AVT, Virtual Ward/Remote Monitoring, TMS, E-rostering/Clinical Workforce, Clinical Decision Support, Diagnostic Order Communications, Ophthalmology EPR`. Combining the two gives an order-of-magnitude estimate of **a few hundred distinct products** (≈20 categories × 4–8 products each), deployed ~44,000 times across 26,000 organisations; no published count exists.
 
 Sources:
   - [NHS Tech Register — most commonly used EPRs](https://nhs-tech.6b.health/lists)
@@ -304,14 +304,14 @@ Sources:
 
 ## Obligations of technology providers
 
-Patients' rights run against the **data controller** (the NHS body), not the supplier. Suppliers are typically **processors**. Obligations reach suppliers only *indirectly*, through NHS contracts, framework terms, and mandated information standards.
+Patients' rights run against the **data controller** (the NHS body), not the supplier. Suppliers are typically **processors**. Obligations reach suppliers only indirectly, through NHS contracts, framework terms and mandated information standards.
 
-NHS England publishes guidance on identifying controllers/processors precisely because it is contested and consequential. A supplier processing data on a trust's instructions is a processor; the right of access is owed by the controller.
+NHS England publishes guidance on identifying controllers and processors because the distinction determines which party owes the right of access. A supplier processing data on a trust's instructions is a processor.
 
 Sources:
   - [NHS England Digital — Identifying controllers and processors in health and care](https://digital.nhs.uk/data-and-information/information-governance/guidance/identifying-controllers-and-processors-in-health-and-care)
 
-Standard trust–supplier contracts reflect this: "The Trust acts as the Data Controller" and the supplier as processor. So a patient's Article 15 request goes to the practice/trust. The supplier has no freestanding duty to the patient, and cannot lawfully answer as controller.
+Standard trust–supplier contracts reflect this: "The Trust acts as the Data Controller" and the supplier as processor. A patient's Article 15 request therefore goes to the practice or trust; the supplier has no freestanding duty to the patient and cannot lawfully answer as controller.
 
 Sources:
   - [University Hospitals of North Midlands — Data Processing Agreement (example)](https://www.uhnm.nhs.uk/media/j3xhwgkw/q3-20240816-data-processor-agreement-v3-08112022.pdf)
@@ -325,7 +325,7 @@ Existing obligations include the following:
 | **GP Connect compliance & governance** | Consumer systems | Assurance, clinical safety and IG prerequisites before accessing GP data | No — clinician-facing |
 | **NHS Standard Contract** (Service Conditions / General Conditions, 2026/27) | Providers (trusts) | Data protection, information provision, service standards | No direct patient-access clause identified |
 | **Data Security & Protection Toolkit, Data Security Standard 10** ("Accountable suppliers") | NHS organisations | Must have appropriate contracts with *their* suppliers | No |
-| **Section 250 HSCA 2012 information standards (DAPB)** | Anyone processing NHS data | Must implement mandated standards (e.g. UK Core FHIR) | Enables, doesn't entitle |
+| **Section 250 HSCA 2012 information standards (DAPB)** | Anyone processing NHS data | Must implement mandated standards (e.g. UK Core FHIR) | Enables but does not entitle |
 | **Health Bill / SPR regulations (from 2026)** | TBC | SoS may specify "who can and who must share data with the single patient record", "who can see the data … as well as patients being able to see their own record", and "how the system will be enforced" | **Yes — first direct route** |
 
 Sources:
@@ -338,13 +338,13 @@ Sources:
   - [NHS England Digital — DSPT: Your suppliers and contracts (10.1.1–10.3.1)](https://digital.nhs.uk/cyber-and-data-security/guidance-and-resources/data-security-and-protection-toolkit-assessment-guides/guide-10---accountable-suppliers/your-suppliers-and-contracts/)
   - [Health Bill: single patient record fact sheet — GOV.UK, 19 May 2026](https://www.gov.uk/government/publications/health-bill-single-patient-record-fact-sheet/health-bill-single-patient-record-fact-sheet)
 
-Patient-facing access is a feature (or not) of each product and a choice of each trust. Some trusts run their own portals (Gloucestershire); others offer nothing beyond letters in the App; "Access to hospital records varies by Trust."
+Patient-facing access is a product feature and a trust decision. Some trusts run their own portals (Gloucestershire); others offer nothing beyond letters in the App: "Access to hospital records varies by Trust."
 
 Sources:
   - [Gloucestershire Hospitals — Patient Portal](https://www.gloshospitals.nhs.uk/your-visit/patient-portal/what-does-the-patient-portal-do/)
   - [West and North London ICB — Accessing your NHS health record](https://www.westandnorthlondon.icb.nhs.uk/how-we-are-run/your-information-feedback-and-your-rights/accessing-your-nhs-health-record)
 
-Where suppliers *do* hold national-scale data, contractual transparency is contested: NHS England published a **586-page redacted** Palantir FDP contract that "blocks out significant parts of the content, including most of the information under the heading 'protection of personal data'". The FDP contract value is **£182,242,760**.
+For suppliers holding national-scale data, contractual transparency is contested: NHS England published a **586-page redacted** Palantir FDP contract that "blocks out significant parts of the content, including most of the information under the heading 'protection of personal data'". The FDP contract value is **£182,242,760**.
 
 Sources:
   - [Digital Health News — NHSE publishes heavily redacted Palantir FDP contract, 8 Jan 2024](https://www.digitalhealth.net/2024/01/nhse-publishes-heavily-redacted-palantir-fdp-contract/)
@@ -353,9 +353,9 @@ Sources:
 
 ## Patient data standards
 
-There are over a hundred published standards, organised in a national directory, with several carrying legal force under s.250 of the Health and Social Care Act 2012. The binding core for records is roughly: **SNOMED CT** (clinical coding), **UK Core FHIR R4** (exchange), **PDS/NHS Number** (identity), **dm+d** (medicines), plus **DSPT** for security.
+Over a hundred published standards are listed in a national directory; several carry legal force under s.250 of the Health and Social Care Act 2012. The binding core for records is roughly: **SNOMED CT** (clinical coding), **UK Core FHIR R4** (exchange), **PDS/NHS Number** (identity), **dm+d** (medicines), plus **DSPT** for security.
 
-The **NHS Standards Directory** is a good place to start: "Discover recognised published standards that help data work together for users in health and adult social care within England." There are ~90 topics, including: Access to records; Care records; Coding; Continuity of care; Data definitions and terminologies; Demographics; Electronic Health Record; Health Level 7 (HL7); Interoperability (split into Semantic / Structural / Syntactic / Technical / Organisational / Knowledge / Skills); ISO/TC 215; Messaging; Metadata; Naming and Number; Open; Patient communication; Pharmacy, Medicines and Prescribing; Record; Referrals; Requests, Orders and Observation; Security, Safety and Privacy; Vaccination; W3C; Women's health.
+The **NHS Standards Directory** lists them: "Discover recognised published standards that help data work together for users in health and adult social care within England." There are ~90 topics, including: Access to records; Care records; Coding; Continuity of care; Data definitions and terminologies; Demographics; Electronic Health Record; Health Level 7 (HL7); Interoperability (split into Semantic / Structural / Syntactic / Technical / Organisational / Knowledge / Skills); ISO/TC 215; Messaging; Metadata; Naming and Number; Open; Patient communication; Pharmacy, Medicines and Prescribing; Record; Referrals; Requests, Orders and Observation; Security, Safety and Privacy; Vaccination; W3C; Women's health.
 
 Sources:
   - [NHS Standards Directory — published standards](https://standards.nhs.uk/published-standards)
@@ -391,43 +391,43 @@ Sources:
   - [NHS England Digital — API and integration catalogue](https://digital.nhs.uk/developer/api-catalogue/Taxonomies/active/Taxonomies/api-standard)
   - [INTEROPen / Ripple Foundation — FHIR and openEHR, Mar 2019 (PDF)](https://www.ripple.foundation/wp-content/uploads/2019/03/INTEROPen-openEHR-and-FHIR.pdf)
 
-The INTEROPen/Ripple paper describes the issue: "Poor interoperability between health and social care applications remains a critical barrier to the effective digitisation of health and social care. Whilst HL7 FHIR is rapidly becoming established as the preferred data exchange standard in the UK, a number of NHS organisations and vendors are deploying applications built [on other approaches]." That was 2019, and the FHIR-vs-everything-else tension is still visible in the 2023 pathways paper.
+The INTEROPen/Ripple paper describes the issue: "Poor interoperability between health and social care applications remains a critical barrier to the effective digitisation of health and social care. Whilst HL7 FHIR is rapidly becoming established as the preferred data exchange standard in the UK, a number of NHS organisations and vendors are deploying applications built [on other approaches]." The same tension appears in a 2023 review of pathways to interoperable records.
 
 Sources:
   - [INTEROPen / Ripple Foundation — FHIR and openEHR, Mar 2019 (PDF)](https://www.ripple.foundation/wp-content/uploads/2019/03/INTEROPen-openEHR-and-FHIR.pdf)
   - [Future Healthcare Journal — Pathways to interoperable electronic patient records, Part 2, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10753212/)
 
-The Health Bill fact sheet now makes "**interoperable by design, so NHS systems work seamlessly together**" an explicit design requirement for the SPR.
+The Health Bill fact sheet makes "**interoperable by design, so NHS systems work seamlessly together**" an explicit design requirement for the SPR.
 
 Sources:
   - [Health Bill: single patient record fact sheet — GOV.UK, 19 May 2026](https://www.gov.uk/government/publications/health-bill-single-patient-record-fact-sheet/health-bill-single-patient-record-fact-sheet)
 
 ## Summary
 
-**1. The sheer number of systems: ~44,000 deployments of a few hundred products.**
-Spine joins 44,000 systems; one trust had 1,000+; hospitals use ~21 for clinical care. The unit of the problem is the *instance* and its configuration, not the product.
+**1. Number of systems: ~44,000 deployments of a few hundred products.**
+Spine joins 44,000 systems; one trust had 1,000+; hospitals use ~21 for clinical care. Integration work scales with instances, not products.
 
 Sources:
   - [Spine — NHS England Digital](https://digital.nhs.uk/services/spine)
   - [Burns M — HIVE EPR at Manchester University NHS Foundation Trust, 2023 (PDF)](https://mft.nhs.uk/app/uploads/2023/12/burns-2023-challenges-and-successes-in-implementing-an-integrated-electronic-patient-record-hive-at-the-manchester-FINAL-PUBLISHED-PAPER.pdf)
   - [BBC News — NHS e-health systems 'risk patient safety', 7 Dec 2019](https://www.bbc.co.uk/news/health-50675361)
 
-**2. Strong legal rights but weak digital access.**
-Article 15 gives a free, one-month right to a copy. But default-on digital access exists only for *prospective* GP data, by contract. Historic GP data and all hospital data fall back to SAR-by-email. Right ≠ access.
+**2. Access rights are broad; digital access is narrow.**
+Article 15 gives a free, one-month right to a copy. Default-on digital access exists only for prospective GP data, by contract. Historic GP data and all hospital data require a subject access request. The right is not the same as access.
 
 Sources:
   - [ICO — Right of access: health information](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/health-information/)
   - [Regulation 71ZA — openlegislation transcription](https://openlegislation.uk/national-health-service-general-medical-services-contracts-regulations-2015/regulation-71ZA)
 
 **3. Access rights are per-controller, so "my record" doesn't exist as a legal object.**
-The patient's right is against each of up to 26,000 organisations. The Health Bill fact sheet admits: "health and care information is fragmented… patients are left to fill in the gaps".
+The patient's right is against each of up to 26,000 organisations. The Health Bill fact sheet states: "health and care information is fragmented… patients are left to fill in the gaps".
 
 Sources:
   - [Health Bill: single patient record fact sheet — GOV.UK, 19 May 2026](https://www.gov.uk/government/publications/health-bill-single-patient-record-fact-sheet/health-bill-single-patient-record-fact-sheet)
   - [Spine — NHS England Digital](https://digital.nhs.uk/services/spine)
 
-**4. Suppliers are processors, so there is no patient-facing duty to design for patients.**
-The obligations are supplier-to-supplier (IM1's Model Interface Licence), clinician-facing (GP Connect), or organisational (DSPT). Patient access is a *sold feature*, not a *contractual requirement*. The Health Bill's power to specify "who can see the data … as well as patients being able to see their own record" attempts to invert this.
+**4. Suppliers are processors and have no patient-facing duty.**
+The obligations are supplier-to-supplier (IM1's Model Interface Licence), clinician-facing (GP Connect), or organisational (DSPT). Patient access is a sold feature, not a contractual requirement. The Health Bill's power to specify "who can see the data … as well as patients being able to see their own record" would reverse this.
 
 Sources:
   - [NHS England Digital — IM1 Pairing integration](https://digital.nhs.uk/services/digital-services-for-integrated-care/im1-pairing-integration)
@@ -435,8 +435,8 @@ Sources:
   - [NHS England Digital — DSPT: Your suppliers and contracts](https://digital.nhs.uk/cyber-and-data-security/guidance-and-resources/data-security-and-protection-toolkit-assessment-guides/guide-10---accountable-suppliers/your-suppliers-and-contracts/)
   - [Health Bill: single patient record fact sheet — GOV.UK, 19 May 2026](https://www.gov.uk/government/publications/health-bill-single-patient-record-fact-sheet/health-bill-single-patient-record-fact-sheet)
 
-**5. Standards are abundant; adoption is uneven and legally fragmented.**
-100+ standards in the directory, with a genuinely binding tier (DAPB4020 UK Core FHIR under s.250 HSCA 2012). But FHIR coexists with HL7 v2 and proprietary interfaces, and INTEROPen's 2019 warning about vendors "deploying applications built [on other approaches]" still holds. Note that the SPR is being specified as "interoperable by design" — i.e. as a new requirement, not a description of the status quo.
+**5. Standards are numerous; adoption is uneven.**
+100+ standards in the directory, with a binding tier (DAPB4020 UK Core FHIR under s.250 HSCA 2012). FHIR coexists with HL7 v2 and proprietary interfaces, and INTEROPen's 2019 warning about vendors "deploying applications built [on other approaches]" still applies. The SPR is specified as "interoperable by design", a new requirement rather than a description of current systems.
 
 Sources:
   - [NHS Standards Directory — published standards](https://standards.nhs.uk/published-standards)
@@ -444,18 +444,18 @@ Sources:
   - [INTEROPen / Ripple Foundation — FHIR and openEHR, Mar 2019 (PDF)](https://www.ripple.foundation/wp-content/uploads/2019/03/INTEROPen-openEHR-and-FHIR.pdf)
 
 **6. Commercial confidentiality blocks scrutiny.**
-The FDP contract is published 586 pages long, heavily redacted, including "most of the information under the heading 'protection of personal data'".
+The published FDP contract runs to 586 pages and is heavily redacted, including "most of the information under the heading 'protection of personal data'".
 
 Sources:
   - [Digital Health News — NHSE publishes heavily redacted Palantir FDP contract, 8 Jan 2024](https://www.digitalhealth.net/2024/01/nhse-publishes-heavily-redacted-palantir-fdp-contract/)
 
-**7. Legacy decommissioning is a live clinical risk.**
-MFT's migration from ~1,000 systems had to preserve "access to the clinical history and ongoing operational reporting" during transition. Every consolidation event risks losing some or all of the longitudinal patient records.
+**7. Decommissioning legacy systems is a clinical risk.**
+MFT's migration from ~1,000 systems had to preserve "access to the clinical history and ongoing operational reporting" during transition. Consolidation risks losing part of the longitudinal record.
 
 Sources:
   - [Burns M — HIVE EPR at Manchester University NHS Foundation Trust, 2023 (PDF)](https://mft.nhs.uk/app/uploads/2023/12/burns-2023-challenges-and-successes-in-implementing-an-integrated-electronic-patient-record-hive-at-the-manchester-FINAL-PUBLISHED-PAPER.pdf)
 
-**8. The timeline is long and staged, so the current state persists for years.**
+**8. Delivery is staged to 2030.**
 2027: 80% of patients' records connected for clinicians via shared care records. 2028: patients view a *core set* in the App. 2030: "the whole population of England will have access to the full range of data".
 
 Sources:
