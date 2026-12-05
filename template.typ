@@ -1,7 +1,10 @@
 // Pandoc Typst template for the NHS data research note.
 // Portrait A4 only; tables get a smaller font rather than a rotated page.
 
-#set document(title: [$if(title)$$title$$endif$])
+#set document(
+  title: "$if(title)$$title$$endif$",
+  author: "$if(author)$$author$$endif$",
+)
 
 #set page(
   paper: "a4",
@@ -36,6 +39,16 @@
 
 #show link: set text(fill: rgb("#1a4d8f"))
 
+// The document title is set on the title page, so suppress its repetition
+// as a body heading and as a Contents entry.
+#let doctitle = "$if(title)$$title$$endif$"
+#show heading.where(level: 1): it => {
+  if it.body.text == doctitle { block(height: 0pt, above: 0pt, below: 0pt) } else { it }
+}
+#show outline.entry.where(level: 1): it => {
+  if it.element.body.text.trim() == doctitle { block(height: 0pt, above: 0pt, below: 0pt) } else { it }
+}
+
 // Tables: smaller type, hairline rules, tighter insets.
 #show table: set text(size: 8pt, hyphenate: false)
 #show figure.where(kind: table): set block(breakable: true)
@@ -50,8 +63,30 @@
 #set list(indent: 1.4em, body-indent: 0.6em)
 #show enum: set par(hanging-indent: 1.4em)
 
+$if(title)$
+#v(5em)
+
+#align(center)[
+  #text(size: 18pt, weight: "bold")[$title$]
+
+  #v(2em)
+
+  $if(author)$
+  #text(size: 13pt)[$author$]
+  $endif$
+
+  #v(0.4em)
+
+  $if(date)$
+  #text(size: 11.5pt, fill: luma(70))[$date$]
+  $endif$
+]
+
+#v(4em)
+$endif$
+
 $if(toc)$
-#outline(title: "Contents", depth: $toc-depth$)
+#outline(title: [Contents], depth: $toc-depth$)
 #pagebreak()
 $endif$
 
