@@ -25,9 +25,8 @@ through GP Connect and on national services hosted on the Spine. Patients
 see a subset of their record.
 
 == Primary care
-The App exposes the following sections of the GP record.
-
-#datatable("data/nhsapp.csv", (25%, 75%))
+#datatable("data/nhsapp.csv", (25%, 75%),
+  caption: [Sections of the GP record visible in the NHS App. #cite(<gp-records-app>)])
 
 Access covers entries added since the practice switched the feature on,
 not the historic record. NHS England Digital states that this applies to
@@ -40,10 +39,9 @@ SystmOne, which together cover about 99% of the market. The App reads it
 through GP Connect. #cite(<nhs-spine>)
 
 == Secondary care
-Hospital and specialist data in the App.
-#cite(<nhsapp-documents>, <nhsapp-appointments>, <icb-westnorthlondon>, <glos-portal>)
-
-#datatable("data/hospital.csv", (26%, 46%, 28%))
+#datatable("data/hospital.csv", (26%, 46%, 28%),
+  caption: [Hospital and specialist data available in the App.
+  #cite(<nhsapp-documents>, <nhsapp-appointments>, <icb-westnorthlondon>, <glos-portal>)])
 
 == National data (the Spine)
 The Spine "provides a hosting platform for critical national services,
@@ -99,16 +97,14 @@ implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
 
 = Major systems holding patient data today
 == National platforms
-These hold national data for England, Wales and the Isle of Man.
-#cite(<nhs-spine>, <dhn-datacentres>, <dcd-decommission>, <fdp-award>)
-
-#datatable("data/platforms.csv", (17%, 37%, 16%, 30%))
+#datatable("data/platforms.csv", (17%, 37%, 16%, 30%),
+  caption: [National platforms holding patient data in England, Wales and the
+  Isle of Man. #cite(<nhs-spine>, <dhn-datacentres>, <dcd-decommission>, <fdp-award>)])
 
 == Primary care
-Most GP practices in England run one of two clinical systems.
-#cite(<gponline-medicus>, <gponline-duopoly>, <tpp-uk-figures>, <techregister-epr-list>)
-
-#datatable("data/primary.csv", (15%, 31%, 15%, 39%))
+#datatable("data/primary.csv", (15%, 31%, 15%, 39%),
+  caption: [Clinical systems used by GP practices in England.
+  #cite(<gponline-medicus>, <gponline-duopoly>, <tpp-uk-figures>, <techregister-epr-list>)])
 
 The EMIS and SystmOne instances hold longitudinal records for most of
 the population, where the 214 trusts hold episodic records. GP data is
@@ -116,10 +112,9 @@ also the only category with a contractual default-on route to patients
 (reg 71ZA).
 
 == Secondary care <sec-epr-table>
-EPR products in use across 209 English trusts, by count, type and
-vintage. #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)
-
-#datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left })
+#datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left },
+  caption: [EPR products in use across 209 English trusts, by count, type and
+  vintage. #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)])
 
 == Other categories of system
 Every trust also runs around nineteen further categories of system,
@@ -203,7 +198,7 @@ contract, so it reflects intention as well as current use.
 
 Two independent checks agree. An FOI to NHS England found 189 of 208
 trusts (91%) with an active EPR, and Future Health Intelligence puts the
-acute figure at 94%. #cite(<bbh-foi-epr>, <fhi-epr-snapshot>, <dhn-94pc>)
+acute figure at 94%. #cite(<fhi-epr-snapshot>, <bbh-foi-epr>, <dhn-94pc>)
 
 The trust total varies with source (209, 214, 208, 203) because of
 mergers and reconfiguration, so any single denominator is approximate.
@@ -266,10 +261,9 @@ the Data Controller" and the supplier as processor. A patient's Article
 freestanding duty to the patient and cannot lawfully answer as
 controller. #cite(<uhnm-dpa>)
 
-Existing obligations include the following.
-#cite(<spr-factsheet>, <reg71za-openleg>, <nhsengland-online-access>, <nhsdigital-im1>, <nhsdigital-gpconnect>, <nhs-standard-contract-general>, <nhs-standard-contract-service>, <nhsdigital-dspt>)
-
-#datatable("data/obligations.csv", (21%, 14%, 37%, 28%))
+#datatable("data/obligations.csv", (21%, 14%, 37%, 28%),
+  caption: [Mechanisms that bind technology suppliers, directly or indirectly.
+  #cite(<reg71za-openleg>, <nhsengland-online-access>, <spr-factsheet>, <nhsdigital-im1>, <nhsdigital-gpconnect>, <nhs-standard-contract-general>, <nhs-standard-contract-service>, <nhsdigital-dspt>)])
 
 Patient-facing access is a product feature and a decision for each
 trust, not a contractual requirement. #cite(<icb-westnorthlondon>, <glos-portal>)
@@ -278,7 +272,7 @@ Where suppliers hold national-scale data, contractual transparency is
 contested. NHS England published the Palantir FDP contract at 586 pages
 long; it "blocks out significant parts of the content, including most of
 the information under the heading 'protection of personal data'".
-#cite(<dhn-fdp-contract>, <fdp-award>, <fdp-explainer>)
+#cite(<fdp-award>, <dhn-fdp-contract>, <fdp-explainer>)
 
 = Patient data standards
 Over a hundred published standards are listed in a national directory,
@@ -295,10 +289,9 @@ continuity of care through coding, demographics, messaging and
 referrals to security, vaccination and women's health.
 #cite(<standards-directory>)
 
-The main standards relating to records are as follows.
-#cite(<standards-fhir>, <standards-ukcore>, <dapb4020>, <hl7-fhir-overview>, <nhs-service-standard>, <nhsdigital-info-standards>, <nhsdigital-standards-collections>, <nhsdigital-api-catalogue>, <interopen-fhir-openehr>)
-
-#datatable("data/standards.csv", (18%, 38%, 44%))
+#datatable("data/standards.csv", (22%, 36%, 42%),
+  caption: [Main standards relating to patient records.
+  #cite(<standards-fhir>, <standards-ukcore>, <dapb4020>, <hl7-fhir-overview>, <nhs-service-standard>, <nhsdigital-info-standards>, <nhsdigital-standards-collections>, <nhsdigital-api-catalogue>, <interopen-fhir-openehr>)])
 
 The INTEROPen and Ripple Foundation paper frames the problem: "Poor
 interoperability between health and social care applications remains a
@@ -323,7 +316,7 @@ above them.
 The SPR will join patient data from existing source systems into one
 record, available to clinicians and to patients. "From 2028, we expect
 people to start viewing their SPR data through the NHS App."
-#cite(<spr-nhsengland>, <spr-factsheet>, <kingsfund-spr>)
+#cite(<spr-factsheet>, <spr-nhsengland>, <kingsfund-spr>)
 
 The Health Bill, introduced in May 2026, supplies the statutory
 framework. It establishes the purpose of the SPR, to bring patient
@@ -351,69 +344,6 @@ platform, awarded to Palantir in December 2023 at
 #strong[£182,242,760], which connects operational information across the
 NHS rather than holding the patient record.
 #cite(<fdp-award>, <fdp-explainer>)
-
-= Summary
-
-#summary-section[Number of systems][
-Spine joins 44,000 systems, drawn from a few hundred products. One trust
-had over a thousand systems; hospitals use around 21 for clinical care.
-The instance count, not the product count, determines the scale of
-the work.
-#cite(<nhs-spine>, <burns-hive>, <bbc-21-systems>)
-]
-
-#summary-section[Access rights][
-Article 15 gives a free, one-month right to a copy, but default-on
-digital access exists only for prospective GP data, by contract. Historic
-GP data and all hospital data require a subject access request.
-#cite(<ico-health-info>, <reg71za-openleg>)
-]
-
-#summary-section[Per-controller rights][
-The right runs against each of up to 26,000 organisations, so there is no
-single record that the law treats as the patient's. The Health Bill fact
-sheet states: "health and care information is fragmented… patients are
-left to fill in the gaps". #cite(<nhs-spine>, <spr-factsheet>)
-]
-
-#summary-section[Supplier obligations][
-Suppliers are processors, and their obligations are supplier-to-supplier
-(IM1's Model Interface Licence), clinician-facing (GP Connect) or
-organisational (DSPT). Patient access is a sold feature, not a
-contractual requirement. The Health Bill's power to specify "who can see
-the data … as well as patients being able to see their own record" would
-reverse this. #cite(<spr-factsheet>, <nhsdigital-im1>, <nhsdigital-gpconnect>, <nhsdigital-dspt>)
-]
-
-#summary-section[Standards][
-Over a hundred standards are listed, with a binding tier (DAPB4020 UK
-Core FHIR under s.250 HSCA 2012), but FHIR coexists with HL7 v2 and
-proprietary interfaces. INTEROPen's 2019 warning about vendors
-"deploying applications built \[on other approaches\]" still applies, and
-the SPR is specified as "interoperable by design", a new requirement
-rather than a description of current systems.
-#cite(<standards-directory>, <dapb4020>, <interopen-fhir-openehr>)
-]
-
-#summary-section[Confidentiality][
-The published FDP contract runs to 586 pages and is heavily redacted,
-including "most of the information under the heading 'protection of
-personal data'". #cite(<dhn-fdp-contract>)
-]
-
-#summary-section[Legacy systems][
-MFT's migration from roughly 1,000 systems had to preserve "access to the
-clinical history and ongoing operational reporting" during the
-transition. Consolidation risks losing part of the longitudinal record.
-#cite(<burns-hive>)
-]
-
-#summary-section[Timeline][
-By March 2027, 80% of patients' records are connected for clinicians
-through shared care records. From 2028, patients view a core set in the
-App. By 2030, the whole population has access to the full range of data.
-#cite(<spr-factsheet>)
-]
 
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)

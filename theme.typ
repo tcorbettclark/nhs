@@ -53,6 +53,10 @@
   // Reference lists are conventionally set a little smaller than body text.
   show bibliography: set text(size: 8.5pt)
 
+  set figure.caption(position: top)
+  show figure.caption: set text(size: 8.5pt)
+  show figure.caption: set align(left)
+
   // Tables are allowed to break across pages (the header repeats), otherwise
   // a long table is pushed whole to the next page and strands its caption.
   show table: set block(breakable: true)
@@ -84,6 +88,7 @@
 #let datatable(
   path,
   widths,
+  caption: none,
   aligns: auto,
   size: 8pt,
   bold-first: true,
@@ -96,31 +101,31 @@
     cells
   })
 
-  set text(size: size, hyphenate: false)
-  table(
-    columns: widths,
-    align: if aligns == auto {
-      (col, _) => if col == 0 { left } else { left }
-    } else {
-      aligns
+  figure(
+    kind: table,
+    gap: 7pt,
+    caption: caption,
+    {
+      set text(size: size, hyphenate: false)
+      table(
+        columns: widths,
+        align: if aligns == auto {
+          (col, _) => left
+        } else {
+          aligns
+        },
+        inset: (x: 4pt, y: 2.5pt),
+        fill: (x, y) => if y > 0 and calc.odd(y) { rgb("#0000000c") } else { none },
+        stroke: (x, y) => if y == 0 {
+          (top: 0.8pt + rule, bottom: 0.5pt + rule)
+        } else {
+          none
+        },
+        table.header(..header.map(c => text(weight: "bold")[#c])),
+        ..body.flatten(),
+      )
     },
-    inset: (x: 4pt, y: 2.5pt),
-    fill: (x, y) => if y > 0 and calc.odd(y) { rgb("#0000000c") } else { none },
-    stroke: (x, y) => if y == 0 {
-      (top: 0.8pt + rule, bottom: 0.5pt + rule)
-    } else {
-      none
-    },
-    table.header(..header.map(c => text(weight: "bold")[#c])),
-    ..body.flatten(),
   )
-}
-
-// Summary entries are numbered subsections but are kept out of the contents,
-// which is already long.
-#let summary-section(title, body) = {
-  heading(level: 2, outlined: false)[#title]
-  body
 }
 
 // Caption line that belongs to the table below it.
