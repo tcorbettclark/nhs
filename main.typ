@@ -485,7 +485,7 @@ use the NHS App and NHS login, with NHS England Digital's directions
 recording the Isle of Man's access to both. #cite(<govim-emis>,
 <iom-nhsapp>)
 
-= Obligations of technology providers
+= Obligations of technology providers <sec-obligations>
 Patients' rights are owed by the #strong[data controller], the NHS body
 holding the record, not by the supplier. Suppliers are typically
 #strong[processors], and the obligations that reach them do so only
@@ -648,7 +648,7 @@ Most of this note is descriptive, but three of its subjects are
 actively contested rather than settled.
 
 - #strong[The FDP and Palantir.] The published contract was heavily
-  redacted (@sec-systems), and the November 2026 extension drew
+  redacted (@sec-obligations), and the November 2026 extension drew
   Commons criticism from the Science and Technology Committee chair,
   who called it "deeply disappointing" and said it reinforced "vendor
   lock-in" concerns; the government's answer was continuity of care
