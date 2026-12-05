@@ -18,6 +18,15 @@
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
 )
 
+#heading(numbering: none)[Scope]
+Health and social care is devolved, and this note is about England: the
+NHS App, the Spine and the access regime described here are English
+services, and Wales and the Isle of Man appear only where they share the
+Spine. Scotland, Wales and Northern Ireland run their own record
+systems, apps and access rules. The subject throughout is the patient's
+record --- where it lives, who holds it, and what patients may see of it
+--- and the funded attempts to change that sit at the end.
+
 = The NHS App <sec-app>
 The NHS App is a front-end. It holds no patient data itself: it renders
 data from other systems behind an NHS login, drawing on GP systems
