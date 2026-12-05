@@ -1,0 +1,8 @@
+Mechanism,Binds,What it actually requires,Patient access?
+"GP Contracts Regs 2015, reg 71ZA",GP practices (controllers),Give registered patients online access to prospective coded record info; configure clinical systems to allow it,Yes — but indirect and prospective-only
+Digital Care Services / GP IT Futures framework (IM1),"Foundation suppliers (Optum/EMIS, TPP)","Must provide an ""interface mechanism"" so third-party suppliers can read/extract/write GP data","No — supplier-to-supplier, via a *Model Interface Licence*"
+GP Connect compliance & governance,Consumer systems,"Assurance, clinical safety and IG prerequisites before accessing GP data",No — clinician-facing
+"NHS Standard Contract (Service Conditions / General Conditions, 2026/27)",Providers (trusts),"Data protection, information provision, service standards",No direct patient-access clause identified
+"Data Security & Protection Toolkit, Data Security Standard 10 (""Accountable suppliers"")",NHS organisations,Must have appropriate contracts with *their* suppliers,No
+Section 250 HSCA 2012 information standards (DAPB),Anyone processing NHS data,Must implement mandated standards (e.g. UK Core FHIR),Enables but does not entitle
+Health Bill / SPR regulations (from 2026),TBC,"SoS may specify ""who can and who must share data with the single patient record"", ""who can see the data … as well as patients being able to see their own record"", and ""how the system will be enforced""",Yes — first direct route

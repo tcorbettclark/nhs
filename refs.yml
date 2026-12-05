@@ -1,0 +1,457 @@
+# Bibliography for the NHS patient-record research note.
+# Cited from main.typ as #cite(<key>); numbering is generated at build time.
+# Order here is irrelevant: the style numbers by first citation.
+
+gp-records-app:
+  type: Web
+  author: "NHS England Digital"
+  title: "GP health records in the App"
+  url: "https://digital.nhs.uk/services/nhs-app/nhs-app-features/gp-health-records-in-the-app"
+
+nhs-spine:
+  type: Web
+  author: "NHS England Digital"
+  title: "Spine"
+  url: "https://digital.nhs.uk/services/spine"
+
+nhsapp-documents:
+  type: Web
+  author: "NHS"
+  title: "Viewing documents"
+  url: "https://www.nhs.uk/nhs-app/help/documents/"
+
+nhsapp-appointments:
+  type: Web
+  author: "NHS England Digital"
+  title: "Hospital and specialist appointments in the NHS App"
+  url: "https://digital.nhs.uk/services/nhs-app/nhs-app-features/hospital-referrals-and-appointments-in-the-nhs-app"
+
+icb-westnorthlondon:
+  type: Web
+  author: "NHS West and North London ICB"
+  title: "Accessing your NHS health record"
+  url: "https://www.westandnorthlondon.icb.nhs.uk/how-we-are-run/your-information-feedback-and-your-rights/accessing-your-nhs-health-record"
+
+glos-portal:
+  type: Web
+  author: "Gloucestershire Hospitals NHS Foundation Trust"
+  title: "Patient portal"
+  url: "https://www.gloshospitals.nhs.uk/your-visit/patient-portal/what-does-the-patient-portal-do/"
+
+spr-nhsengland:
+  type: Web
+  author: "NHS England"
+  title: "Single patient record: your health at your fingertips"
+  url: "https://www.england.nhs.uk/digitaltechnology/the-single-patient-record/"
+
+spr-factsheet:
+  type: Web
+  author: "Department of Health and Social Care"
+  title: "Health Bill: single patient record fact sheet"
+  date: 2026-05-19
+  url: "https://www.gov.uk/government/publications/health-bill-single-patient-record-fact-sheet/health-bill-single-patient-record-fact-sheet"
+
+kingsfund-spr:
+  type: Web
+  author: "The King's Fund"
+  title: "The single patient record explained"
+  date: 2026-08-04
+  url: "https://www.kingsfund.org.uk/insight-and-analysis/long-reads/the-single-patient-record-explained-what-could-it-mean-for-patients-and-the-health-and-care-system"
+
+sar-patients:
+  type: Web
+  author: "NHS England Digital"
+  title: "Subject access requests (SAR): guidance for patients and service users"
+  url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/subject-access-requests/guidance-for-patients-and-service-users"
+
+sar-nhsengland:
+  type: Web
+  author: "NHS England"
+  title: "Subject access requests (SAR)"
+  url: "https://www.england.nhs.uk/long-read/subject-access-requests-sar/"
+
+ico-health-info:
+  type: Web
+  author: "Information Commissioner's Office"
+  title: "Right of access: health information"
+  date: 2025-12-08
+  url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/health-information/"
+
+ico-getting-copies:
+  type: Web
+  author: "Information Commissioner's Office"
+  title: "Getting copies of your information (subject access request)"
+  url: "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request"
+
+ashfords-duaa:
+  type: Web
+  author: "Ashfords"
+  title: "The Data (Use and Access) Act: changes for data subject access requests"
+  date: 2026-02-17
+  url: "https://www.ashfords.co.uk/insights/articles/the-data-use-and-access-act-changes-for-data-subject-access-requests"
+
+govuk-duaa:
+  type: Web
+  author: "GOV.UK"
+  title: "Data (Use and Access) Act 2025: data protection and privacy changes"
+  date: 2025-06-27
+  url: "https://www.gov.uk/government/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes"
+
+ico-guide-subject-access:
+  type: Web
+  author: "Information Commissioner's Office"
+  title: "A guide to subject access"
+  date: 2026-07-16
+  url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/a-guide-to-subject-access/"
+
+reg71za-openleg:
+  type: Web
+  author: "openlegislation.uk"
+  title: "Regulation 71ZA: patient online services"
+  url: "https://openlegislation.uk/national-health-service-general-medical-services-contracts-regulations-2015/regulation-71ZA"
+
+reg71za-legislation:
+  type: Web
+  author: "legislation.gov.uk"
+  title: "The National Health Service (General Medical Services Contracts) Regulations 2015, reg. 71ZA"
+  url: "https://www.legislation.gov.uk/uksi/2015/1862/regulation/71ZA"
+
+nhsengland-online-access:
+  type: Web
+  author: "NHS England"
+  title: "Online access to new GP health record information"
+  url: "https://www.england.nhs.uk/long-read/online-access-to-new-gp-health-record-information/"
+
+nhsdigital-nhsapp-access:
+  type: Web
+  author: "NHS England Digital"
+  title: "Access to patient records through the NHS App"
+  url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/access-to-patient-records-through-the-nhs-app"
+
+commons-sn07103:
+  type: Web
+  author: "House of Commons Library"
+  title: "Patient health records: access, sharing and confidentiality"
+  date: 2025-07-28
+  url: "https://commonslibrary.parliament.uk/research-briefings/sn07103/"
+
+commons-cbp10686:
+  type: Web
+  author: "House of Commons Library"
+  title: "Accessing and sharing health records FAQs"
+  url: "https://commonslibrary.parliament.uk/research-briefings/cbp-10686/"
+
+dhn-datacentres:
+  type: Web
+  author: "Digital Health News"
+  title: "NHS data centres now fully decommissioned following Spine move to cloud"
+  date: 2024-01-04
+  url: "https://www.digitalhealth.net/2024/01/nhs-data-centres-now-fully-decommissioned-following-spine-move-to-cloud/"
+
+dcd-decommission:
+  type: Web
+  author: "Data Centre Dynamics"
+  title: "UK's NHS decommissions data centres after cloud migration"
+  date: 2024-01-05
+  url: "https://www.datacenterdynamics.com/en/news/uks-nhs-decommissions-data-centers-after-cloud-migration/"
+
+fdp-award:
+  type: Web
+  author: "Contracts Finder"
+  title: "Federated Data Platform and Associated Services: contract award notice"
+  date: 2023-12-22
+  url: "https://www.contractsfinder.service.gov.uk/Notice/0f8a65b5-23a2-4294-abb1-a7fd8efb3ad0"
+
+gponline-medicus:
+  type: Web
+  author: "GPonline"
+  title: "'New generation' IT system approved for rollout to GP practices"
+  date: 2025-06-26
+  url: "https://www.gponline.com/new-generation-system-approved-rollout-gp-practices/article/1923366"
+
+gponline-duopoly:
+  type: Web
+  author: "GPonline"
+  title: "EMIS and SystmOne dominance of GP IT a 'barrier to change'"
+  date: 2025-06-12
+  url: "https://www.gponline.com/emis-systmone-dominance-gp-barrier-change-says-government-advisor/article/1921528"
+
+tpp-uk-figures:
+  type: Web
+  author: "TPP (The Phoenix Partnership)"
+  title: "UK figures"
+  url: "https://tpp-asia.com/enterprise"
+
+techregister-epr-list:
+  type: Web
+  author: "6B"
+  title: "Most commonly used EPRs in NHS trusts in England"
+  url: "https://nhs-tech.6b.health/lists"
+
+epr-list-6b:
+  type: Web
+  author: "6B"
+  title: "List of EPRs in NHS Trusts in England"
+  date: 2026-02
+  url: "https://6b.health/insight/list-of-eprs-in-nhs-trusts-in-england/"
+  note: "Counts in this note derived from the published table"
+
+dhn-dedalus-orbis:
+  type: Web
+  author: "Digital Health"
+  title: "Dedalus to replace Lorenzo EPR with Orbis software"
+  date: 2022-03-03
+  url: "https://www.digitalhealth.net/2022/03/dedalus-replace-lorenzo-epr-orbis/"
+
+guardian-lorenzo:
+  type: Web
+  author: "The Guardian"
+  title: "Leaked report for NHS reveals full extent of Lorenzo slippage"
+  date: 2008-06-19
+  url: "http://www.theguardian.com/technology/2008/jun/19/software.politics"
+
+hansard-nhs-ict:
+  type: Web
+  author: "Hansard"
+  title: "NHS: ICT"
+  date: 2008-03-12
+  url: "https://hansard.parliament.uk/commons/2008-03-12/debates/08031267000087/NHSICT"
+
+fhi-dedalus:
+  type: Web
+  author: "Future Health Intelligence"
+  title: "Dedalus: supplier profile"
+  date: 2026-04-22
+  url: "https://futurehealthintelligence.com/wp-content/uploads/2026/04/dedalus-Supplier-Profile.pdf"
+
+dhn-gosh-epic:
+  type: Web
+  author: "Digital Health"
+  title: "Great Ormond picks Epic electronic patient record"
+  date: 2017-02-14
+  url: "https://www.digitalhealth.net/2017/02/exclusive-great-ormond-picks-epic/"
+
+dhn-cambridge-epic:
+  type: Web
+  author: "Digital Health"
+  title: "Nearly three years on from Cambridge's Epic go-live"
+  date: 2017-08-23
+  url: "https://www.digitalhealth.net/2017/08/three-years-on-cambridge-epic/"
+
+techregister:
+  type: Web
+  author: "6B"
+  title: "NHS Tech Register: register of technologies used in NHS trusts"
+  url: "https://nhs-tech.6b.health/register/hsc-trusts"
+
+techregister-expansion:
+  type: Web
+  author: "6B"
+  title: "NHS Tech Register expansion"
+  date: 2026-11-09
+  url: "https://www.linkedin.com/posts/6b-health_nhstechregister-nhs-digitalhealth-activity-7525437194346336256-vRGB"
+
+fhi-epr-snapshot:
+  type: Web
+  author: "Future Health Intelligence"
+  title: "English NHS acute EPR annual market report"
+  date: 2026-06
+  url: "https://futurehealthintelligence.com/wp-content/uploads/2026/07/FHI-EPR-Snapshot-2026.pdf"
+  note: "PDF"
+
+spine-portal:
+  type: Web
+  author: "NHS England Digital"
+  title: "NHS Spine Portal"
+  url: "https://digital.nhs.uk/services/care-identity-service/nhs-spine-portal"
+
+service-catalogue:
+  type: Web
+  author: "NHS England Digital"
+  title: "Service catalogue"
+  url: "https://digital.nhs.uk/services/service-catalogue/Alphabet/S/Taxonomies/core-infrastructure-and-productivity-tools"
+
+burns-hive:
+  type: Web
+  author: "Burns M"
+  title: "Challenges and successes in implementing an integrated electronic patient record (HIVE) at Manchester University NHS Foundation Trust"
+  date: 2023
+  url: "https://mft.nhs.uk/app/uploads/2023/12/burns-2023-challenges-and-successes-in-implementing-an-integrated-electronic-patient-record-hive-at-the-manchester-FINAL-PUBLISHED-PAPER.pdf"
+  note: "DOI 10.1177/18333583231200417"
+
+bbc-21-systems:
+  type: Web
+  author: "BBC News"
+  title: "NHS e-health systems 'risk patient safety'"
+  date: 2019-12-07
+  url: "https://www.bbc.co.uk/news/health-50675361"
+
+bbc-15-logins:
+  type: Web
+  author: "BBC News"
+  title: "'Outdated' IT leaves NHS staff with 15 different computer logins"
+  date: 2020-01-04
+  url: "https://www.bbc.co.uk/news/health-50972123"
+
+bbh-foi-epr:
+  type: Web
+  author: "Building Better Healthcare"
+  title: "91% of NHS Trusts have an EPR system, but what does that really mean?"
+  date: 2025-02-04
+  url: "https://buildingbetterhealthcare.com/exclusive-91-of-nhs-trusts-have-an-epr"
+
+dhn-94pc:
+  type: Web
+  author: "Digital Health News"
+  title: "94% of NHS acute trusts have an EPR in place, finds report"
+  date: 2025-05-09
+  url: "https://www.digitalhealth.net/2025/05/94-of-nhs-acute-trusts-have-an-epr-in-place-finds-report/"
+
+bjgp-ehr-market:
+  type: Web
+  author: "British Journal of General Practice"
+  title: "We need to create a competitive market for electronic health record systems"
+  date: 2025
+  url: "https://bjgp.org/content/75/760/497"
+
+dhn-systmone-20m:
+  type: Web
+  author: "Digital Health"
+  title: "TPP SystmOne database holds 20m records"
+  date: 2011-04-15
+  url: "https://www.digitalhealth.net/2011/04/tpp-systmone-database-holds-20m-records/"
+
+dhn-hester:
+  type: Web
+  author: "Digital Health"
+  title: "EHI interview: Frank Hester"
+  date: 2015-01-12
+  url: "https://www.digitalhealth.net/2015/01/ehi-interview-frank-hester/"
+
+nhsdigital-controllers:
+  type: Web
+  author: "NHS England Digital"
+  title: "Identifying controllers and processors in health and care"
+  url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/identifying-controllers-and-processors-in-health-and-care"
+
+uhnm-dpa:
+  type: Web
+  author: "University Hospitals of North Midlands NHS Trust"
+  title: "Data Processing Agreement"
+  date: 2022-11-08
+  url: "https://www.uhnm.nhs.uk/media/j3xhwgkw/q3-20240816-data-processor-agreement-v3-08112022.pdf"
+
+nhsdigital-im1:
+  type: Web
+  author: "NHS England Digital"
+  title: "IM1 Pairing integration"
+  url: "https://digital.nhs.uk/services/digital-services-for-integrated-care/im1-pairing-integration"
+  note: "Requirement is for foundation suppliers to give consumer suppliers access, gated by a Model Interface Licence"
+
+nhsdigital-gpconnect:
+  type: Web
+  author: "NHS England Digital"
+  title: "GP Connect: compliance and governance"
+  url: "https://digital.nhs.uk/services/gp-connect/compliance-and-governance"
+
+nhs-standard-contract-general:
+  type: Web
+  author: "NHS England"
+  title: "NHS Standard Contract 2026/27: General Conditions (full length)"
+  date: 2025-11
+  url: "https://www.england.nhs.uk/wp-content/uploads/2026/01/03-full-length-service-conditions-2627.pdf"
+
+nhs-standard-contract-service:
+  type: Web
+  author: "NHS England"
+  title: "NHS Standard Contract 2026/27: Service Conditions (full length)"
+  date: 2026-01
+  url: "https://www.england.nhs.uk/wp-content/uploads/2025/11/04-nhssc-26-27-full-length-general-conditions.pdf"
+
+nhsdigital-dspt:
+  type: Web
+  author: "NHS England Digital"
+  title: "DSPT: your suppliers and contracts (10.1.1-10.3.1)"
+  url: "https://digital.nhs.uk/cyber-and-data-security/guidance-and-resources/data-security-and-protection-toolkit-assessment-guides/guide-10---accountable-suppliers/your-suppliers-and-contracts/"
+
+dhn-fdp-contract:
+  type: Web
+  author: "Digital Health News"
+  title: "NHSE publishes heavily redacted Palantir FDP contract"
+  date: 2024-01-08
+  url: "https://www.digitalhealth.net/2024/01/nhse-publishes-heavily-redacted-palantir-fdp-contract/"
+
+fdp-explainer:
+  type: Web
+  author: "NHS England"
+  title: "NHS Federated Data Platform: contract explainer"
+  url: "https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/security-privacy/contract-explainer/"
+
+standards-directory:
+  type: Web
+  author: "NHS Standards Directory"
+  title: "Published standards"
+  url: "https://standards.nhs.uk/published-standards"
+
+standards-fhir:
+  type: Web
+  author: "NHS Standards Directory"
+  title: "Health Level 7 Fast Healthcare Interoperability Resources (HL7 FHIR)"
+  url: "https://standards.nhs.uk/published-standards/health-level-7-fast-healthcare-interoperability-resources"
+
+standards-ukcore:
+  type: Web
+  author: "NHS Standards Directory"
+  title: "UK Core FHIR Release 4: governance"
+  url: "https://standards.nhs.uk/published-standards/uk-core-fhir-release-4-governance"
+
+dapb4020:
+  type: Web
+  author: "Data Alliance Partnership Board"
+  title: "DAPB4020 Amd 33/2021: UK Core FHIR Release 4 governance specification and guidance"
+  date: 2022
+  url: "https://digital.nhs.uk/binaries/content/assets/website-assets/isce/4020/4020332021spec.pdf"
+
+hl7-fhir-overview:
+  type: Web
+  author: "HL7"
+  title: "FHIR specification overview (R5)"
+  url: "https://hl7.org/fhir/overview.html"
+
+nhs-service-standard:
+  type: Web
+  author: "NHS digital service manual"
+  title: "17. Make your service interoperable"
+  url: "https://service-manual.nhs.uk/standards-and-technology/service-standard-points/17-make-your-service-interoperable"
+
+nhsdigital-info-standards:
+  type: Web
+  author: "NHS England Digital"
+  title: "Information standards for health and care"
+  url: "https://digital.nhs.uk/data-and-information/information-standards/"
+
+nhsdigital-standards-collections:
+  type: Web
+  author: "NHS England Digital"
+  title: "Standards, collections and NHS Standard Contract required collections"
+  url: "https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections"
+
+nhsdigital-api-catalogue:
+  type: Web
+  author: "NHS England Digital"
+  title: "API and integration catalogue"
+  url: "https://digital.nhs.uk/developer/api-catalogue/Taxonomies/active/Taxonomies/api-standard"
+
+interopen-fhir-openehr:
+  type: Web
+  author: "INTEROPen / Ripple Foundation"
+  title: "FHIR and openEHR"
+  date: 2019-03
+  url: "https://www.ripple.foundation/wp-content/uploads/2019/03/INTEROPen-openEHR-and-FHIR.pdf"
+
+fhi-interop-pathways:
+  type: Web
+  author: "Future Healthcare Journal"
+  title: "Pathways to interoperable electronic patient records, Part 2"
+  date: 2023
+  url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753212/"
