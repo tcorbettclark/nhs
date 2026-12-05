@@ -137,7 +137,7 @@ Beyond the EPR, every trust runs: #strong[PAS] (patient administration),
 prescribing), #strong[MIS] (maternity), #strong[LIMS] (pathology),
 #strong[RIS] + #strong[PACS] (radiology), #strong[ED/urgent care],
 #strong[patient portal], #strong[data analytics platform], #strong[IAM],
-#strong[EDMS], #strong[AVT] (audio-visual/telehealth), #strong[virtual
+#strong[EDMS], #strong[AVT] (ambient voice technology), #strong[virtual
 ward / remote monitoring], #strong[TMS] (theatre management),
 #strong[e-rostering], #strong[clinical decision support],
 #strong[diagnostic order comms], #strong[ophthalmology EPR], plus
@@ -241,7 +241,26 @@ Integration work scales with instances, not products.
 #strong[\~36 distinct EPR products] are in use across English trusts
 (including bespoke in-house builds). Beyond the EPR, the register tracks
 #strong[\~20 product categories] per trust:
-`EPR, PAS, TIE, ePMA, MIS, LIMS, RIS, PACS, Emergency Department/Urgent Care, Patient Portal, Data Analytics Platform, Identity and Access Management, EDMS, AVT, Virtual Ward/Remote Monitoring, TMS, E-rostering/Clinical Workforce, Clinical Decision Support, Diagnostic Order Communications, Ophthalmology EPR`.
+- #strong[EPR] --- electronic patient record
+- #strong[PAS] --- patient administration system
+- #strong[TIE] --- trust integration engine
+- #strong[ePMA] --- electronic prescribing and medicines administration
+- #strong[MIS] --- maternity information system
+- #strong[LIMS] --- laboratory information management system
+- #strong[RIS] --- radiology information system
+- #strong[PACS] --- picture archiving and communication system
+- #strong[ED / urgent care] --- emergency department system
+- #strong[Patient portal]
+- #strong[Data analytics platform]
+- #strong[IAM] --- identity and access management
+- #strong[EDMS] --- electronic document management system
+- #strong[AVT] --- ambient voice technology
+- #strong[Virtual ward / remote patient monitoring]
+- #strong[TMS] --- theatre management system
+- #strong[E-rostering and clinical workforce]
+- #strong[Clinical decision support]
+- #strong[Diagnostic order communications]
+- #strong[Ophthalmology EPR] --- ophthalmology electronic patient record
 Combining the two gives an order-of-magnitude estimate of #strong[a few
 hundred distinct products] (≈20 categories × 4--8 products each),
 deployed \~44,000 times across 26,000 organisations; no published count
