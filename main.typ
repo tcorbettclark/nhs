@@ -151,6 +151,34 @@ The House of Commons Library describes the position as legal rights plus
 "plans to improve data sharing in the NHS in England", not yet
 implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
 
+= Secondary uses of patient data <sec-secondary>
+The record patients see has another life: the same data, used for
+purposes other than the patient's own care --- research, planning,
+commissioning. There the national position is a set of opt-outs rather
+than access.
+
+The #strong[national data opt-out] "lets people decide whether their
+confidential patient information can be used for research and
+planning". #cite(<ndoo-service>) It never applies to individual care
+--- the SCR, NCRS and shared care records above are all direct care ---
+and GP practices have been required to apply it since 31 July 2022.
+#cite(<ndoo-understanding>, <ndoo-gp>)
+
+The current large GP collection is #strong[GDPPR], NHS England's
+"monthly collection of GP data" to support COVID-19 planning and
+approved research, taken under a Data Provision Notice rather than
+consent. #cite(<gdppr>) It is the survivor of a fight: its wider
+predecessor, General Practice Data for Planning and Research, was
+paused in August 2021 "as millions opt out", with "more than a million
+people" opting out in a single month, and the programme before that,
+care.data, was cancelled in 2016. #cite(<guardian-gpdpr>,
+<medconfidential-gpdata>)
+
+The upshot mirrors the access position. For direct care, the patient's
+problem is that no one owes them a joined-up view; for secondary uses,
+the joining-up is done nationally, and it is governed by opt-out
+rather than consent.
+
 = Major systems holding patient data today
 == Why the landscape looks like this
 The concentration has a history. The National Programme for IT,

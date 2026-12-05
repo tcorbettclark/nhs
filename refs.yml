@@ -201,6 +201,43 @@ fdp-award:
   date: 2023-12-22
   url: "https://www.contractsfinder.service.gov.uk/Notice/0f8a65b5-23a2-4294-abb1-a7fd8efb3ad0"
 
+ndoo-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "National Data Opt-Out"
+  url: "https://digital.nhs.uk/services/national-data-opt-out/"
+
+ndoo-understanding:
+  type: Web
+  author: "NHS England Digital"
+  title: "Understanding the national data opt-out"
+  url: "https://digital.nhs.uk/services/national-data-opt-out/understanding-the-national-data-opt-out"
+
+ndoo-gp:
+  type: Web
+  author: "NHS England Digital"
+  title: "National Data Opt-Out: information for GP practices"
+  url: "https://digital.nhs.uk/services/national-data-opt-out/information-for-gp-practices"
+
+gdppr:
+  type: Web
+  author: "NHS England Digital"
+  title: "GPES data for pandemic planning and research (COVID-19) (GDPPR)"
+  url: "https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/gpes-data-for-pandemic-planning-and-research"
+
+guardian-gpdpr:
+  type: Web
+  author: "The Guardian"
+  title: "NHS data grab on hold as millions opt out"
+  date: 2021-08-22
+  url: "https://www.theguardian.com/society/2021/aug/22/nhs-data-grab-on-hold-as-millions-opt-out"
+
+medconfidential-gpdata:
+  type: Web
+  author: "medConfidential"
+  title: "GP Data (for Planning and Research), 2021"
+  url: "https://medconfidential.org/whats-the-story/gp-data-2021/"
+
 gponline-medicus:
   type: Web
   author: "GPonline"
