@@ -535,6 +535,34 @@ fdp-explainer:
   title: "NHS Federated Data Platform: contract explainer"
   url: "https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/security-privacy/contract-explainer/"
 
+commons-cbp11078:
+  type: Web
+  author: "House of Commons Library"
+  title: "Health Bill 2026-27: Progress of the bill"
+  date: 2026-09-11
+  url: "https://commonslibrary.parliament.uk/research-briefings/cbp-11078/"
+
+parliament-lords-2r:
+  type: Web
+  author: "UK Parliament"
+  title: "Health Bill considered by House of Lords"
+  date: 2026-10-14
+  url: "https://www.parliament.uk/business/news/2026/october-2026/health-bill-second-reading/"
+
+lords-bill-brief:
+  type: Web
+  author: "House of Lords Library"
+  title: "Health Bill: HL Bill 52 of 2026-27"
+  date: 2026-10-07
+  url: "https://lordslibrary.parliament.uk/research-briefings/lln-2026-0052/"
+
+cw-fdp-2029:
+  type: Web
+  author: "Computer Weekly"
+  title: "UK government will end Palantir FDP contract in 2029"
+  date: 2026-11-17
+  url: "https://www.computerweekly.com/news/366654725/UK-government-will-end-Palantir-FDP-contract-in-2029"
+
 standards-directory:
   type: Web
   author: "NHS Standards Directory"

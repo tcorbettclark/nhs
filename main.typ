@@ -470,6 +470,11 @@ information from existing sources together and make it available to
 patients and to their providers, and it allows the Secretary of State to
 specify in regulations who can and must share data with the record, who
 can see it, and how the system is enforced. #cite(<spr-factsheet>)
+As of December 2026 the bill has finished its Commons stages and is
+in Lords committee. #cite(<commons-cbp11078>, <parliament-lords-2r>)
+The same bill abolishes NHS England, folding it into the Department
+of Health and Social Care --- a change of stewardship for the SPR
+within the legislation that creates it. #cite(<lords-bill-brief>)
 
 The SPR is to be built on existing EPRs and shared care records rather
 than replacing them, delivered through contracts with several suppliers
@@ -490,6 +495,14 @@ platform, awarded to Palantir in December 2023 at
 #strong[£182,242,760], which connects operational information across the
 NHS rather than holding the patient record.
 #cite(<fdp-award>, <fdp-explainer>)
+
+In November 2026 the government announced it would not exercise the
+February 2027 break clause, so the contract runs until March 2029 with
+a fresh procurement planned from late 2027. At that point 170 trusts
+had signed up to the platform and 142 were live. The chair of the
+Commons Science and Technology Committee called the decision "deeply
+disappointing" and said it reinforced concerns about "vendor
+lock-in". #cite(<cw-fdp-2029>)
 
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)
