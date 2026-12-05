@@ -39,18 +39,10 @@ GP records come from each practice's clinical system (EMIS Web or
 SystmOne, \~99% of the market), accessed through GP Connect. #cite(<nhs-spine>)
 
 == Secondary care
-#strong[Documents.] Hospital and specialist documents can be viewed in
-the App: Documents → Hospital documents. #cite(<nhsapp-documents>)
+Hospital and specialist data in the App, and what falls outside it.
+#cite(<nhsapp-documents>, <nhsapp-appointments>, <icb-westnorthlondon>, <glos-portal>)
 
-#strong[Appointments, referrals and waiting lists.] These come from the
-NHS e-Referral Service and the Patient Care Aggregator. #cite(<nhsapp-appointments>)
-
-#strong[The hospital clinical record itself (the EPR)] is not in the App
-in general. Access "varies by Trust. Contact the \[trust\]". #cite(<icb-westnorthlondon>)
-
-#strong[Local patient portals.] Where trusts offer record access, it is
-usually a separate local patient portal (e.g.~Gloucestershire
-Hospitals), not the NHS App. #cite(<glos-portal>)
+#datatable("data/hospital.csv", (26%, 46%, 28%))
 
 == National data (the Spine)
 The Spine "provides a hosting platform for critical national services,
@@ -58,12 +50,7 @@ including: Electronic Prescription Service (EPS), Personal Demographics
 Service (PDS), GP Connect, National Care Records Service (NCRS), Summary
 Care Record (SCR)". #cite(<nhs-spine>)
 
-= The Single Patient Record (SPR) initiative
-The SPR is intended to address the per-controller gap above. "From 2028,
-we expect people to start viewing their SPR data through the NHS App."
-#cite(<spr-nhsengland>, <spr-factsheet>, <kingsfund-spr>)
-
-= Patients' rights to access their data
+= Patients' rights to access their data <sec-rights>
 The right of access is held against each organisation separately (per
 controller), is subject to exemptions, and is a right to a copy on
 request rather than to continuous digital access.
@@ -142,10 +129,7 @@ patient communication tools. #cite(<techregister>, <techregister-expansion>)
 "Some areas of England have made real progress through shared care
 records… But they only work at a regional level and do not connect
 nationally, and #strong[they do not give patients direct access to their
-own information]." The stated target is that "By March 2027, clinicians
-in England will benefit from improved access to records for at least
-#strong[80% of patients] through the connection of existing shared care
-records." #cite(<spr-factsheet>, <fhi-epr-snapshot>)
+own information]." #cite(<spr-factsheet>, <fhi-epr-snapshot>)
 
 = How many systems are there?
 == Instances
@@ -330,6 +314,44 @@ a 2023 review of pathways to interoperable records. #cite(<interopen-fhir-openeh
 The Health Bill fact sheet makes "#strong[interoperable by design, so
 NHS systems work seamlessly together]" an explicit design requirement
 for the SPR. #cite(<spr-factsheet>)
+
+= Recent and current initiatives
+The gap described in @sec-rights --- that access is owed by each
+controller separately --- is the target of several initiatives already
+funded and under way. None of them replaces the existing records; each
+is intended to sit above them.
+
+== Single Patient Record
+The SPR will join patient data from existing source systems into one
+record, available to clinicians and to patients. "From 2028, we expect
+people to start viewing their SPR data through the NHS App."
+#cite(<spr-nhsengland>, <spr-factsheet>, <kingsfund-spr>)
+
+The Health Bill, introduced in May 2026, supplies the statutory
+framework. It establishes the SPR's purpose, to bring patient
+information from existing sources together and make it available to
+patients and to their providers, and allows the Secretary of State to
+specify in regulations who can and must share data with it, who can see
+it, and how it is enforced. #cite(<spr-factsheet>)
+
+The SPR is to be built on existing EPRs and shared care records rather
+than replacing them, delivered through contracts with several suppliers
+and no single supplier dominating, and rolled out first along the
+maternity and frailty care pathways. #cite(<spr-factsheet>)
+
+== Timeline
+- By March 2027, clinicians have improved access to records for at least
+  #strong[80% of patients], by connecting existing shared care records.
+- From 2028, patients view a #emph[core set] of their data in the NHS App.
+- By 2030, the whole population of England has access to the full range
+  of data.
+#cite(<spr-factsheet>)
+
+== Federated Data Platform
+The FDP is separate from the SPR: an operational analytics platform,
+awarded to Palantir in December 2023 at #strong[£182,242,760], which
+connects operational information across the NHS rather than holding the
+patient record. #cite(<fdp-award>, <fdp-explainer>)
 
 = Summary
 #strong[\1. Number of systems: \~44,000 deployments of a few hundred
