@@ -179,8 +179,8 @@ gponline-duopoly:
 tpp-uk-figures:
   type: Web
   author: "TPP (The Phoenix Partnership)"
-  title: "UK figures"
-  url: "https://tpp-asia.com/enterprise"
+  title: "TPP: clinical software to revolutionise healthcare"
+  url: "https://tpp-uk.com/"
 
 techregister-epr-list:
   type: Web
@@ -359,14 +359,14 @@ nhs-standard-contract-general:
   author: "NHS England"
   title: "NHS Standard Contract 2026/27: General Conditions (full length)"
   date: 2025-11
-  url: "https://www.england.nhs.uk/wp-content/uploads/2026/01/03-full-length-service-conditions-2627.pdf"
+  url: "https://www.england.nhs.uk/wp-content/uploads/2025/11/04-nhssc-26-27-full-length-general-conditions.pdf"
 
 nhs-standard-contract-service:
   type: Web
   author: "NHS England"
   title: "NHS Standard Contract 2026/27: Service Conditions (full length)"
-  date: 2026-01
-  url: "https://www.england.nhs.uk/wp-content/uploads/2025/11/04-nhssc-26-27-full-length-general-conditions.pdf"
+  date: 2025-11
+  url: "https://www.england.nhs.uk/wp-content/uploads/2025/11/03-nhssc-26-27-full-length-service-conditions.pdf"
 
 nhsdigital-dspt:
   type: Web

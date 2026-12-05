@@ -198,15 +198,17 @@ contract, so it reflects intention as well as current use.
 
 Two independent checks agree. An FOI to NHS England found 189 of 208
 trusts (91%) with an active EPR, and Future Health Intelligence puts the
-acute figure at 94%. #cite(<fhi-epr-snapshot>, <bbh-foi-epr>, <dhn-94pc>)
+acute figure at 94%. #cite(<bbh-foi-epr>, <dhn-94pc>, <fhi-epr-snapshot>)
 
 The trust total varies with source (209, 214, 208, 203) because of
 mergers and reconfiguration, so any single denominator is approximate.
 
 == Community and mental health
-SystmOne is used well beyond general practice. TPP claims "over 7,000
-NHS organisations" and "50.2 million electronic health records", about
-70% of the UK population, held centrally. #cite(<tpp-uk-figures>)
+SystmOne is used well beyond general practice. TPP claims its systems
+assist "more than 300,000 users and 7,800 NHS organisations" and that
+SystmOne "makes the 61 million electronic health records stored on our
+database securely available across the NHS" --- a central database
+comparable in size to the UK population. #cite(<tpp-uk-figures>)
 
 Earlier figures show the same trajectory: 20 million records in 2011 and
 about 36 million by 2015. #cite(<dhn-systmone-20m>, <dhn-hester>)
