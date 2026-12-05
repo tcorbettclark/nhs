@@ -263,6 +263,19 @@ floor rather than a total, because systems without a Spine connection,
 including local departmental tools, spreadsheets, imaging archives and
 rota systems, are not counted.
 
+The organisation count can be partly reconciled even though the system
+count is not published in parts. England had 10,388 community pharmacies
+open at 31 March 2026 --- each one a Spine-connected organisation, since
+97% of the 1.16 billion items pharmacies dispensed arrived through the
+Electronic Prescription Service. #cite(<nhsbsa-gphs>) Practices
+(6,215), pharmacies (~10,400) and trusts (209--214) account for
+roughly 17,000 of the 26,000 organisations. On the system side, the
+trusts' ~19 further categories per trust add a few thousand instances
+on top of the EPRs, so practices, pharmacies and trusts together can
+carry roughly half of the 44,000; the rest belongs to community,
+mental health, ambulance, hospice, dentistry, optometry and social
+care organisations, for which no equivalent published counts exist.
+
 The same concentration is visible inside single organisations. Manchester
 University NHS Foundation Trust had "over 1000 individual information
 systems" across 10 hospitals before its HIVE EPR, and none of them "had
@@ -503,6 +516,31 @@ had signed up to the platform and 142 were live. The chair of the
 Commons Science and Technology Committee called the decision "deeply
 disappointing" and said it reinforced concerns about "vendor
 lock-in". #cite(<cw-fdp-2029>)
+
+= What this adds up to
+For a patient, "the NHS record" does not exist. A single patient's data
+sits in a GP practice's system (one of two suppliers), in the EPR of
+every trust they have used, in the national Spine services, and in
+pharmacy and laboratory systems --- and each holder is a separate
+controller, so each copy must be requested, viewed and corrected
+separately.
+
+Clinicians have had aggregated views of that data for years: the SCR
+nationally (96% of people, GP-sourced) and shared care records
+regionally. Patients have prospective GP entries in the App and, in
+secondary care, whatever their local trust has chosen to build. The
+rights regime matches the storage: Article 15 runs against each
+controller, with no obligation on anyone to aggregate.
+
+The funded initiatives are attempts to give patients the aggregation
+that clinicians already have, by sitting above existing systems rather
+than replacing them --- the approach the NHS has preferred since NPfIT.
+The risks visible today are the ones demonstrated above: concentration
+that fails publicly when a single vendor or laboratory is attacked,
+and standards that are mandated on paper but unevenly deployed in
+practice. By the published timeline, patients start seeing the result
+in 2028. Until then, no single system or organisation holds the
+complete record.
 
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)

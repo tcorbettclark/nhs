@@ -476,6 +476,13 @@ dhn-hester:
   date: 2015-01-12
   url: "https://www.digitalhealth.net/2015/01/ehi-interview-frank-hester/"
 
+nhsbsa-gphs:
+  type: Web
+  author: "NHS Business Services Authority"
+  title: "General Pharmaceutical Services in England 2016/17 - 2025/26"
+  date: 2026-10-15
+  url: "https://www.nhsbsa.nhs.uk/statistical-collections/general-pharmaceutical-services-england/general-pharmaceutical-services-england-201617-202526"
+
 nhsdigital-controllers:
   type: Web
   author: "NHS England Digital"
