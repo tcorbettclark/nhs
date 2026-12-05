@@ -105,6 +105,7 @@
       aligns
     },
     inset: (x: 4pt, y: 2.5pt),
+    fill: (x, y) => if y > 0 and calc.odd(y) { rgb("#0000000c") } else { none },
     stroke: (x, y) => if y == 0 {
       (top: 0.8pt + rule, bottom: 0.5pt + rule)
     } else {

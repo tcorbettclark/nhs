@@ -1,21 +1,21 @@
-Product,Trusts,Type concentration,Vintage / notes
-Oracle Health / Cerner Millennium,41,Acute,US; Millennium 1990s; NPfIT-era supplier
-Access Rio,26,Mental health / community,UK; the standard MH/community system
-TPP SystmOne,24,"Community, MH, specialist",1997; cloud/SaaS from the start
-Epic,18,"Large acute, specialist, children's","US; NHS entry via Cambridge (2014), GOSH (2017); big-bang deployments"
-System C (CareFlow),17,"Acute, integrated care",UK (McKesson lineage)
-Nervecentre,13,Acute,"UK; started as ED/ePMA, expanded to EPR"
-MEDITECH Expanse,11,"Acute, children's",US; newer NHS entrant
-Altera (Allscripts) Sunrise,11,Acute,US
-Dedalus Lorenzo,8,Acute,"NPfIT-era (2002–2011); famously delayed; Dedalus announced it would ""cease offering"" Lorenzo in the UK and switch to ORBIS (March 2022)"
-Bespoke in-house EPRs,7,"Specialist, ambulance","PICS, PPM+, eP2, CHARTS, YAS ePR, Clinical Web Portal, UHS EPR"
-ESO Siren Nova / Ortivus,5,Ambulance (ePCR),Distinct technology class
-Alcidion Miya,4,Acute,Patient-flow heritage
-Civica Paris,4,MH/community,Formerly InferMed/Paris
-Dedalus ORBIS U,3,Acute,Lorenzo's successor
-InterSystems TrakCare,3,Specialist,
-Cleric EPCR,3,Ambulance,
-OneAdvanced CareNotes,3,MH/community,Source lists it under two spellings
-Long tail,6,MH/community/specialist/acute,"IMS MAXIMS, CareDirector, Harris Flex, Dedalus OneResponse, CGI eCareLogic, EMIS"
-No EPR,2,—,
-Total,209,,
+Product,Vendor,Trusts,Type concentration,Vintage / notes
+Millennium,Oracle Health (Cerner),41,Acute,US; Millennium 1990s; NPfIT-era supplier
+Rio,Access,26,Mental health / community,UK; the standard MH/community system
+SystmOne,TPP,24,"Community, MH, specialist",1997; cloud/SaaS from the start
+Epic,Epic,18,"Large acute, specialist, children's","US; NHS entry via Cambridge (2014), GOSH (2017); big-bang deployments"
+CareFlow,System C,17,"Acute, integrated care",UK (McKesson lineage)
+Nervecentre,Nervecentre,13,Acute,"UK; started as ED/ePMA, expanded to EPR"
+Expanse,MEDITECH,11,"Acute, children's",US; newer NHS entrant
+Sunrise,Altera (Allscripts),11,Acute,US
+Lorenzo,Dedalus,8,Acute,"NPfIT-era (2002–2011); famously delayed; Dedalus announced it would ""cease offering"" Lorenzo in the UK and switch to ORBIS (March 2022)"
+Bespoke in-house,various,7,"Specialist, ambulance","PICS, PPM+, eP2, CHARTS, YAS ePR, Clinical Web Portal, UHS EPR"
+"Siren Nova, MobiMed",ESO / Ortivus,5,Ambulance (ePCR),Distinct technology class
+Miya,Alcidion,4,Acute,Patient-flow heritage
+Paris,Civica,4,MH/community,Formerly InferMed/Paris
+ORBIS U,Dedalus,3,Acute,Lorenzo's successor
+TrakCare,InterSystems,3,Specialist,
+EPCR,Cleric,3,Ambulance,
+CareNotes,OneAdvanced,3,MH/community,Source lists it under two spellings
+Long tail,6 further products,6,MH/community/specialist/acute,"IMS MAXIMS, CareDirector, Harris Flex, Dedalus OneResponse, CGI eCareLogic, EMIS"
+No EPR,,2,—,
+Total,,209,,

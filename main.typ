@@ -129,20 +129,14 @@ only category with a contractual default-on route to patients (reg
 EPR products in use across 209 English trusts, by count, type and vintage.
 #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)
 
-#datatable("data/epr.csv", (16%, 7%, 14%, 63%), aligns: (col, _) => if col == 1 { right } else { left })
+#datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left })
 
 == The other \~19 categories per trust
-Beyond the EPR, every trust runs: #strong[PAS] (patient administration),
-#strong[TIE] (trust integration engine), #strong[ePMA] (electronic
-prescribing), #strong[MIS] (maternity), #strong[LIMS] (pathology),
-#strong[RIS] + #strong[PACS] (radiology), #strong[ED/urgent care],
-#strong[patient portal], #strong[data analytics platform], #strong[IAM],
-#strong[EDMS], #strong[AVT] (ambient voice technology), #strong[virtual
-ward / remote monitoring], #strong[TMS] (theatre management),
-#strong[e-rostering], #strong[clinical decision support],
-#strong[diagnostic order comms], #strong[ophthalmology EPR], plus
-GP-practice-level document management, digital triage and patient
-communication. #cite(<techregister>, <techregister-expansion>)
+Beyond the EPR, every trust runs around nineteen further categories of
+system, from patient administration and diagnostics to document
+management and workforce management, itemised in @sec-categories. GP
+practices additionally run document management, digital triage and
+patient communication tools. #cite(<techregister>, <techregister-expansion>)
 
 == Shared care records
 "Some areas of England have made real progress through shared care
@@ -235,7 +229,7 @@ records" (about 70% of the UK population), centrally hosted. #cite(<tpp-uk-figur
 Earlier figures: SystmOne's database held 20m records in 2011 and \~36m
 by 2015. #cite(<dhn-systmone-20m>, <dhn-hester>)
 
-== Products vs instances
+== Products vs instances <sec-categories>
 Integration work scales with instances, not products.
 
 #strong[\~36 distinct EPR products] are in use across English trusts
