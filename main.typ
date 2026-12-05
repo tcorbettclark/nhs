@@ -378,4 +378,5 @@ records. 2028: patients view a #emph[core set] in the App. 2030: "the
 whole population of England will have access to the full range of data".
 #cite(<spr-factsheet>)
 
-#bibliography("refs.yml", style: "ieee", title: [References])
+#heading(numbering: none)[References]
+#bibliography("refs.yml", style: "ieee", title: none)

@@ -28,7 +28,7 @@
   set text(font: "New Computer Modern", size: 9.5pt, lang: "en", hyphenate: true)
   set par(justify: false, leading: 0.6em, spacing: 1.05em)
 
-  set heading(numbering: none)
+  set heading(numbering: "1.1.1")
   show heading: set par(justify: false)
 
   // Gaps are absolute, not em: an em below a heading resolves against the
@@ -72,7 +72,7 @@
 
   outline(
     title: text(font: sans, size: 13pt, weight: "bold")[Contents],
-    depth: 2,
+    depth: 3,
   )
   pagebreak()
 
