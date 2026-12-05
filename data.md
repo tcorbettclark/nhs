@@ -1,5 +1,3 @@
-# Research on Patient Record Data in the NHS
-
 ## The NHS App
 
 The NHS App is a front-end. It holds no patient data itself and renders data fetched live from other systems (GP systems via GP Connect, national services on the Spine) behind an NHS login. Patients see a subset of their record.

@@ -1,5 +1,6 @@
-// Pandoc Typst template for the NHS data research note.
-// Portrait A4 only; tables get a smaller font rather than a rotated page.
+// Pandoc Typst template for the NHS patient-record research note.
+// Portrait A4 throughout; wide tables get a smaller type size, not a
+// rotated page.
 
 #set document(
   title: "$if(title)$$title$$endif$",
@@ -21,41 +22,43 @@
 
 #set par(justify: false, leading: 0.6em, spacing: 1.05em)
 
-#show heading: set par(justify: false)
+// Serif body, sans headings: the contrast separates the navigation layer
+// from the reading layer and makes sections easier to scan.
+#let sans = ("Helvetica Neue", "Helvetica", "Arial")
 
 #set heading(numbering: none)
-#show heading.where(level: 1): it => block(above: 1.4em, below: 0.7em)[
-  #set text(size: 15pt, weight: "bold")
+#show heading: set par(justify: false)
+
+#show heading.where(level: 1): it => block(above: 24pt, below: 10pt)[
+  #set text(font: sans, size: 15pt, weight: "bold")
   #it
 ]
-#show heading.where(level: 2): it => block(above: 1.2em, below: 0.5em)[
-  #set text(size: 11.5pt, weight: "bold")
+
+#show heading.where(level: 2): it => block(above: 18pt, below: 7pt)[
+  #set text(font: sans, size: 11.5pt, weight: "bold")
   #it
 ]
-#show heading.where(level: 3): it => block(above: 1em, below: 0.4em)[
-  #set text(size: 10pt, weight: "bold", style: "italic")
+
+#show heading.where(level: 3): it => block(above: 15pt, below: 6pt)[
+  #set text(font: sans, size: 10pt, weight: "bold", style: "italic")
   #it
 ]
 
 #show link: set text(fill: rgb("#1a4d8f"))
 
-// The document title is set on the title page, so suppress its repetition
-// as a body heading and as a Contents entry.
-#let doctitle = "$if(title)$$title$$endif$"
-#show heading.where(level: 1): it => {
-  if it.body.text == doctitle { block(height: 0pt, above: 0pt, below: 0pt) } else { it }
-}
-#show outline.entry.where(level: 1): it => {
-  if it.element.body.text.trim() == doctitle { block(height: 0pt, above: 0pt, below: 0pt) } else { it }
-}
-
-// Tables: smaller type, hairline rules, tighter insets.
-#show table: set text(size: 8pt, hyphenate: false)
+// Tables: smaller type, hairline rules, tighter insets. Pandoc wraps every
+// pipe table in a figure, and figures are unbreakable by default, which
+// strands a table (and its caption) at the foot of a page.
 #show figure.where(kind: table): set block(breakable: true)
 #show table: set block(breakable: true)
+#show table: set text(size: 8pt, hyphenate: false)
 #set table(
   inset: (x: 4pt, y: 2.5pt),
-  stroke: (x, y) => if y == 0 { (top: 0.8pt + black, bottom: 0.5pt + black) } else { none },
+  stroke: (x, y) => if y == 0 {
+    (top: 0.8pt + black, bottom: 0.5pt + black)
+  } else {
+    none
+  },
 )
 #show table.cell.where(y: 0): set text(weight: "bold")
 
@@ -67,7 +70,7 @@ $if(title)$
 #v(5em)
 
 #align(center)[
-  #text(size: 18pt, weight: "bold")[$title$]
+  #text(font: sans, size: 18pt, weight: "bold")[$title$]
 
   #v(2em)
 
@@ -86,7 +89,10 @@ $if(title)$
 $endif$
 
 $if(toc)$
-#outline(title: [Contents], depth: $toc-depth$)
+#outline(
+  title: text(font: sans, size: 13pt, weight: "bold")[Contents],
+  depth: $toc-depth$,
+)
 #pagebreak()
 $endif$
 
