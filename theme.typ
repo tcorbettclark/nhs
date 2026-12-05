@@ -116,5 +116,12 @@
   )
 }
 
+// Summary entries are numbered subsections but are kept out of the contents,
+// which is already long.
+#let summary-section(title, body) = {
+  heading(level: 2, outlined: false)[#title]
+  body
+}
+
 // Caption line that belongs to the table below it.
 #let tablenote(body) = block(above: 0pt, below: 2pt)[#text(size: 8.5pt, style: "italic")[#body]]
