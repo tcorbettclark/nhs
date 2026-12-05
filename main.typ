@@ -33,6 +33,27 @@ data from other systems behind an NHS login, drawing on GP systems
 through GP Connect and on national services hosted on the Spine. Patients
 see a subset of their record.
 
+== Getting in
+The App authenticates through #strong[NHS login], which "provides
+patients and the public with a simple, secure and re-usable way to
+access multiple digital health and care services". #cite(<nhs-login>)
+16.7 million people used the App in England in September 2026, a
+quarter more than in the same month a year before. #cite(<nhsapp-stats>)
+It is not the only route in: patients who cannot use it --- no
+smartphone, no email address, or failing online identity proofing ---
+fall back on the rights in @sec-rights, which is why those rights
+matter beyond the App.
+
+== Access for someone else
+GP practices can grant #strong[family and carer access], also known
+as proxy access: a parent, family member or carer "may be able to add
+someone to your NHS App" to order prescriptions, book appointments or
+view "all or part of the GP health record" --- but "you and the other
+person need to be registered at the same GP surgery".
+#cite(<nhsuk-proxy-access>) Like the rest of digital access, proxy
+access is arranged practice by practice; there is no equivalent for
+trust records.
+
 == Primary care
 #datatable("data/nhsapp.csv", (25%, 75%),
   caption: [Sections of the GP record visible in the NHS App. #cite(<gp-records-app>)])
@@ -104,6 +125,15 @@ expectation that it would not be disclosed. #cite(<ico-health-info>)
 to the "reasonable and proportionate" search standard, so controllers
 are "not required to conduct an exhaustive search", and it created a
 legal professional privilege exemption. #cite(<ashfords-duaa>, <govuk-duaa>, <ico-guide-subject-access>)
+
+#strong[Other rights.] Access is Article 15 of UK GDPR. The remaining
+individual rights --- rectification of inaccurate data (Article 16),
+erasure (Article 17), restriction (Article 18), portability (Article 20)
+and objection (Article 21) --- are owed by the same controllers in the
+same way. #cite(<ico-rights>) Correcting an error therefore means
+identifying which system holds it and asking that organisation, not
+"the NHS": the rights regime matches the fragmented storage described
+in the next section.
 
 == Default-on digital access
 GP practices must give patients online access to new record information

@@ -104,6 +104,31 @@ ico-guide-subject-access:
   date: 2026-07-16
   url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/subject-access-requests/a-guide-to-subject-access/"
 
+ico-rights:
+  type: Web
+  author: "Information Commissioner's Office"
+  title: "Individual rights (UK GDPR guidance and resources)"
+  url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/"
+
+nhs-login:
+  type: Web
+  author: "NHS England Digital"
+  title: "NHS login"
+  url: "https://digital.nhs.uk/services/nhs-login"
+
+nhsapp-stats:
+  type: Web
+  author: "NHS England Digital"
+  title: "NHS App Management Information — September 2026"
+  date: 2026-10-23
+  url: "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/september-2026"
+
+nhsuk-proxy-access:
+  type: Web
+  author: "NHS"
+  title: "Using family and carer access — NHS App help"
+  url: "https://www.nhs.uk/nhs-app/help/profile/family-and-carer-access/"
+
 reg71za-openleg:
   type: Web
   author: "openlegislation.uk"
