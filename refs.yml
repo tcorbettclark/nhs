@@ -724,6 +724,37 @@ govim-emis:
   date: 2014
   url: "https://www.gov.im/media/1218291/public_information_in_relation_to_upgrading_the_gp_patient_it_system.pdf"
 
+pkb-1in6:
+  type: Web
+  author: "Patients Know Best"
+  title: "1 in 6 adults in England and Wales now registered with Patients Know Best"
+  date: 2026-09-01
+  url: "https://patientsknowbest.com/2026/09/01/1-in-6-adults-in-england-and-wales-now-registered-with-patients-know-best/"
+
+pkb-home:
+  type: Web
+  author: "Patients Know Best"
+  title: "World's Largest Personal Health Record"
+  url: "https://patientsknowbest.com/"
+
+pkb-gp:
+  type: Web
+  author: "Patients Know Best"
+  title: "Add your GP data to your PKB record"
+  url: "https://patientsknowbest.com/gp/"
+
+pkb-wiki:
+  type: Web
+  author: "Patients Know Best"
+  title: "Why use PKB for GP data (manual): GP data for any adult in England"
+  url: "https://wiki.patientsknowbest.com/space/MAN/4143251489/GP%20data%20for%20any%20adult%20in%20England"
+
+techregister-pkb:
+  type: Web
+  author: "6B"
+  title: "Patients Know Best (NHS Tech Register)"
+  url: "https://nhs-tech.6b.health/technologies/205/patients-know-best"
+
 standards-directory:
   type: Web
   author: "NHS Standards Directory"

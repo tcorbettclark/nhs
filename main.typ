@@ -618,6 +618,46 @@ Commons Science and Technology Committee called the decision "deeply
 disappointing" and said it reinforced concerns about "vendor
 lock-in". #cite(<cw-fdp-2029>)
 
+== Patient-held records
+The initiatives above are institutional: the SPR and FDP aggregate
+data that organisations hold. A third category puts the patient at the
+centre of the aggregation. Patients Know Best (PKB), a social
+enterprise "established ... in 2008" by Dr Mohammad Al-Ubaydli, is "the
+world's largest Personal Health Record (PHR) solution": 8 million
+registered patients --- one in six adults across England and Wales ---
+releasing "over 33 million test results every month". In the 6B
+register's patient-portal category (@sec-categories), PKB is the
+second most-used of 29 products, with 31 trust implementations.
+#cite(<pkb-1in6>, <techregister-pkb>)
+
+PKB "aggregates data from public and private sector organisations,
+medical devices and wearables, alongside patient entered data, all in a
+single patient record", and the patient holds the keys, with "the unique
+ability to securely share their data with any individual or organisation
+anywhere in the world". #cite(<pkb-1in6>) Since May 2025 any adult in
+England can copy their GP data in --- "over 5 million patients have
+requested" it --- via the IM1 Patient Facing Services API, integrated
+with both EMIS and SystmOne: a PKB record can therefore combine the GP
+view with the letters and results of every trust that has bought in.
+#cite(<pkb-1in6>, <pkb-gp>, <pkb-wiki>)
+
+It is free to patients --- "It is paid for by organisations such as
+your hospital, health board or local practice" --- and integrated "into
+the NHS App in England from 2020 and more recently the NHS Wales App".
+#cite(<pkb-home>, <pkb-1in6>) The limit is engagement rather than
+registration: 1 in 3 registered patients logged in at least once in
+July 2026, up from a baseline of 1 in 4. The model also travels: PKB
+has "launched as the single digital patient record for all 20 million
+citizens of Lagos State, Nigeria". #cite(<pkb-1in6>)
+
+The difference from the SPR is custody. The SPR will show patients a
+view of data that others hold; PKB makes the patient the point of
+aggregation and sharing, and has done since before either national
+programme existed. What it cannot do is reach the records of
+organisations that have not bought in --- coverage remains trust by
+trust, practice by practice, the same patchwork the SPR is meant to
+solve.
+
 = What this adds up to
 For a patient in England, "the NHS record" does not exist. Their data
 sits in a GP practice's system (one of two suppliers), in the EPR of
@@ -641,7 +681,9 @@ Within England, clinicians have had aggregated views of the data for
 years: the SCR nationally (96% of people, GP-sourced) and shared care
 records regionally. Patients have prospective GP entries in the App
 and, in secondary care, whatever their local trust has chosen to
-build. The rights regime matches the storage: Article 15 runs against
+build. A patient-held aggregate exists commercially --- PKB, with 8
+million registered --- but it reaches only the organisations that pay
+for it. The rights regime matches the storage: Article 15 runs against
 each controller, with no obligation on anyone to aggregate.
 
 The risks visible today are the ones demonstrated above: concentration
