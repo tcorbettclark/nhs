@@ -415,6 +415,94 @@ Single vendors, single databases and single laboratories are single
 points of failure. Each incident hit one organisation and stopped
 clinical work everywhere its systems were depended on.
 
+= The devolved nations <sec-nations>
+The counts above are England's. The same problems --- many systems,
+many controllers, patients last in the queue --- are being answered
+differently in the other three nations, at a scale where "every
+practice" and "every trust" are hundreds of organisations rather
+than thousands.
+
+#datatable("data/nations.csv", (11%, 10%, 11%, 23%, 23%, 22%),
+  caption: [Patient-record arrangements by nation, December 2026.
+  #cite(<ons-population>, <phs-gp-lists>, <bma-wales-practices>, <nisra-fps-ni>)])
+
+== Scotland
+Scotland has 887 GP practices, and is consolidating them onto a single
+clinical system. The 2019 GP IT framework, £65m across three
+suppliers, collapsed to one: Microtest and EMIS pulled out, leaving
+INPS --- whose Vision was already "the main GP software for Scotland"
+--- to enter administration and be bought by OneAdvanced.
+#cite(<phs-gp-lists>, <bbc-scotland-vision3>, <dhn-vision-scotland>)
+Practices have been migrating to Vision 3 since August 2025; four
+health boards had fully moved and about 67% of practices were on it
+by December 2026. The rollout is proving painful: GPs described the
+system as "not fit for purpose" and one health board's FOI response
+showed Vision "may silently replace the original dosage instruction
+with its default" on a copied methotrexate prescription.
+#cite(<bbc-scotland-vision3>)
+
+Hospital records remain a matter for the territorial boards. The
+national programmes the Cabinet Secretary described to Parliament are
+platform- and data-level --- the National Digital Platform, a National
+Clinical Data Store, an Integrated Social Care and Health Record,
+regional clinical portals --- plus national summaries: community
+pharmacists "can now access the Emergency Care Summary (ECS) and Key
+Information Summary (KIS)", Scotland's analogues of the SCR. None of
+them is a single hospital EPR. #cite(<sg-epr-letter>)
+
+Patients got their own front door in 2026. MyCare.scot, the national
+"digital front door", launched for a dermatology cohort in NHS
+Lanarkshire in December 2025, went nationwide in April 2026 and
+reached the app stores in June 2026; the first version shows
+medications, allergies and vaccination history, with appointment
+booking reported to be years away. #cite(<govscot-mycare>,
+<digihealthcare-mycare>, <nursingtimes-mycare>)
+
+== Wales
+Wales has 368 GP practices, and since June 2026 every one of them
+uses EMIS Web: 193 practices were migrated from Vision to complete
+"the move to a single clinical system across Welsh primary care",
+with 1.75 million patient records moved. #cite(<bma-wales-practices>,
+<dhcw-emis-wales>) Digital Health and Care Wales runs the national
+services above them: the Welsh Clinical Portal, which "gives NHS
+health professionals in Wales access to patients' digital health
+records in one place", and the Welsh Nursing Care Record,
+standardising nursing documentation since 2021. #cite(<dhcw-wcp>,
+<dhcw-annualreport>)
+
+Wales is also plugged into England's Spine: the Electronic
+Prescription Service is live across Welsh health boards with full
+national GP implementation targeted for November 2026.
+#cite(<dhcw-annualreport>) Patients use the NHS Wales App --- more
+than three-quarters of a million registered users --- which
+authenticates through "NHS login ... provided by NHS England" and
+shows the practice's summary care record, medicines and allergies,
+with fuller record access where the practice enables it.
+#cite(<dhcw-annualreport>, <nhs-wales-app>, <nhs-wales-app-help>)
+
+== Northern Ireland
+Northern Ireland is the counter-example: it replaced rather than
+connected. The encompass programme, built with Epic, "has created a
+single digital care record for every citizen in Northern Ireland";
+implemented first in the South Eastern Trust, it completed
+region-wide go-live in May 2025, when "all Health and Social Care
+Trusts across Northern Ireland [were] integrated into one digital"
+record. #cite(<dhcni-encompass>, <doh-ni-golive>) Primary care is
+not part of it --- "Primary Care is not currently using encompass" ---
+so the 305 GP practices keep their own systems while hospital and
+community care run on one. #cite(<doh-ni-encompass>, <nisra-fps-ni>)
+
+The patient side is My Care, the portal through which almost 300,000
+people --- around 15% of the adult population --- "can view medication,
+appointments and some test results online". #cite(<doh-ni-encompass>)
+
+== Isle of Man
+The Isle of Man explains the odd geography of the Spine. The island
+runs no separate national platform: its GPs run EMIS and its patients
+use the NHS App and NHS login, with NHS England Digital's directions
+recording the Isle of Man's access to both. #cite(<govim-emis>,
+<iom-nhsapp>)
+
 = Obligations of technology providers
 Patients' rights are owed by the #strong[data controller], the NHS body
 holding the record, not by the supplier. Suppliers are typically

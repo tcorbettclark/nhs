@@ -1,0 +1,5 @@
+Nation,Population,GP practices,Primary care records,Secondary care records,Patient access
+England,"58.8m (mid-2025)","6,215","Two suppliers: EMIS Web, SystmOne (~99%)","209 EPR instances across ~31 named systems","NHS App: prospective GP entries; trust portals ad hoc"
+Scotland,5.5m,"887 (Apr 2025)","One national system (Vision 3); ~67% migrated by Dec 2026","Per health board; national summaries (ECS, KIS)","MyCare.scot (nationwide Apr 2026; app from June 2026)"
+Wales,3.2m,"368 (end 2025)","One system: EMIS Web (all practices, June 2026)","National services: Welsh Clinical Portal, Welsh Nursing Care Record","NHS Wales App (>750,000 registered users; NHS login)"
+Northern Ireland,1.9m,"305 (Mar 2025)","Own systems; outside encompass","One record for all: encompass (Epic), live in all trusts (May 2025)","My Care portal (~300,000 users, ~15% of adults)"
