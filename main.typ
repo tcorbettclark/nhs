@@ -252,9 +252,22 @@ access to their own information". #cite(<spr-factsheet>,
 
 = How many systems are there?
 == Instances
-The Spine joins "over 44,000 healthcare IT systems in 26,000
-organisations" across England, Wales and the Isle of Man.
-#cite(<nhs-spine>, <spine-portal>, <service-catalogue>)
+The headline number is NHS England's own, and it is published without
+an accompanying breakdown. The Spine page says the service joins "over
+44,000 healthcare IT systems in 26,000 organisations" across England,
+Wales and the Isle of Man; the Spine Portal page gives the same two
+numbers for England alone. #cite(<nhs-spine>, <spine-portal>) Nothing
+published defines what counts as a "system" or lists the organisations.
+
+The figure has a track record, which is some check on it. When the
+Spine was taken in-house in 2016 it was "the infrastructure that
+connects more than 28,000 healthcare IT systems" across 21,000
+organisations, carrying 6 billion messages a year. #cite(<ukauthority-spine-2016>) It passed 1 billion messages in a month for the first time in October 2018, #cite(<ukauthority-spine-2018>) and by 2023 it was "handling more than 1.3 billion electronic messages a month" with 26,000 organisations connected. That year NHS England
+described MESH alone as connecting "more than 22,000 health and care
+organisations all over the country", moving "about 40 million files a
+month" --- so most of the organisation count is messaging endpoints.
+The system count has grown by half again since 2016 (28,000 to
+44,000), and message volume more than doubled. #cite(<spine-futures>)
 
 Those systems comprise roughly 6,215 practice-level instances,
 209--214 trust-level EPR instances, and further community, mental health,

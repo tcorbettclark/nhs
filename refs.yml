@@ -570,6 +570,160 @@ cw-fdp-2029:
   date: 2026-11-17
   url: "https://www.computerweekly.com/news/366654725/UK-government-will-end-Palantir-FDP-contract-in-2029"
 
+ukauthority-spine-2016:
+  type: Web
+  author: "UKAuthority"
+  title: "Taking NHS Spine in-house and open source"
+  date: 2016-03-08
+  url: "https://www.ukauthority.com/articles/taking-nhs-spine-in-house-and-open-source"
+
+ukauthority-spine-2018:
+  type: Web
+  author: "UKAuthority"
+  title: "NHS Spine hits 1 billion transactions per month"
+  date: 2018-12-14
+  url: "https://www.ukauthority.com/articles/nhs-spine-hits-1-billion-transactions-per-month/"
+
+spine-futures:
+  type: Web
+  author: "NHS England Digital"
+  title: "What does the future NHS Spine look like?"
+  date: 2023-03-16
+  url: "https://digital.nhs.uk/blog/transformation-blog/2023/what-does-the-future-nhs-spine-look-like"
+
+phs-gp-lists:
+  type: Web
+  author: "Public Health Scotland"
+  title: "General practice list sizes and demographics, 2 December 2025"
+  date: 2025-12-02
+  url: "https://www.publichealthscotland.scot/publications/general-practice-list-sizes-and-demographics/general-practice-list-sizes-and-demographics-2-december-2025/"
+
+sg-epr-letter:
+  type: Web
+  author: "Scottish Government (Cabinet Secretary for NHS Recovery, Health and Social Care)"
+  title: "Electronic patient record: correspondence to the Health, Social Care and Sport Committee"
+  date: 2024-01-17
+  url: "https://www.parliament.scot/-/media/files/committees/health-social-care-and-sport-committee/correspondence/2024/electronic-patient-record.pdf"
+
+bbc-scotland-vision3:
+  type: Web
+  author: "BBC News"
+  title: "GPs forced to see fewer patients due to problems with new IT system"
+  date: 2026-12-02
+  url: "https://www.bbc.co.uk/news/articles/c5j9mwn9p713o"
+
+dhn-vision-scotland:
+  type: Web
+  author: "Digital Health"
+  title: "OneAdvanced purchases In Practice Systems' Vision EPR"
+  date: 2025-08-19
+  url: "https://www.digitalhealth.net/2025/08/oneadvanced-purchases-inps-vision-epr/"
+
+govscot-mycare:
+  type: Web
+  author: "Scottish Government"
+  title: "MyCare.scot available on app store"
+  date: 2026-06-17
+  url: "https://www.gov.scot/news/mycare-scot-available-on-app-store/"
+
+digihealthcare-mycare:
+  type: Web
+  author: "Digital Healthcare Scotland"
+  title: "MyCare.scot — Our Digital Front Door"
+  url: "https://www.digihealthcare.scot/our-work/digital-front-door/"
+
+nursingtimes-mycare:
+  type: Web
+  author: "Nursing Times"
+  title: "App launched for Scottish NHS but without booking function"
+  date: 2026-06-17
+  url: "https://www.nursingtimes.net/digital-and-technology/app-launched-for-scottish-nhs-but-without-booking-function-17-06-2026/"
+
+dhcw-emis-wales:
+  type: Web
+  author: "Digital Health and Care Wales"
+  title: "Wales completes one of its largest primary care digital transformation programmes"
+  date: 2026-06-11
+  url: "https://dhcw.nhs.wales/news/latest-news/wales-completes-one-of-its-largest-primary-care-digital-transformation-programmes/"
+
+dhcw-annualreport:
+  type: Web
+  author: "Digital Health and Care Wales"
+  title: "Annual Report 2026: Mission 3 — expand the digital health and care record"
+  url: "https://dhcw.nhs.wales/annual-report-2026/performance/mission-3/"
+
+dhcw-wcp:
+  type: Web
+  author: "Digital Health and Care Wales"
+  title: "Welsh Clinical Portal"
+  url: "https://dhcw.nhs.wales/product-directory/our-digital-services/welsh-clinical-portal/"
+
+nhs-wales-app:
+  type: Web
+  author: "NHS Wales"
+  title: "NHS Wales App: getting started"
+  url: "https://app.nhs.wales/patient"
+
+nhs-wales-app-help:
+  type: Web
+  author: "NHS Wales App"
+  title: "GP health record (help)"
+  url: "https://apphelp.nhs.wales/help/my-health/gp-health-record/"
+
+doh-ni-golive:
+  type: Web
+  author: "Department of Health (Northern Ireland)"
+  title: "A new era in Northern Ireland's health service as all Trusts 'Go-Live' on encompass"
+  date: 2025-05-08
+  url: "https://www.health-ni.gov.uk/news/new-era-northern-irelands-health-service-all-trusts-go-live-encompass"
+
+doh-ni-encompass:
+  type: Web
+  author: "Department of Health (Northern Ireland)"
+  title: "Health Minister praises HSC staff commitment as encompass data shows scale of daily patient care"
+  date: 2026-02-18
+  url: "https://www.health-ni.gov.uk/news/health-minister-praises-hsc-staff-commitment-encompass-data-shows-scale-daily-patient-care"
+
+dhcni-encompass:
+  type: Web
+  author: "Digital Health and Care NI"
+  title: "encompass"
+  url: "https://dhcni.hscni.net/digital-portfolio/encompass/"
+
+nisra-fps-ni:
+  type: Web
+  author: "HSC Business Services Organisation / NISRA"
+  title: "FPS Key Facts for NI 2024/25"
+  date: 2025-07
+  url: "https://assets.publishing.service.gov.uk/media/6864f9f16569be0acf74db0a/FPS_Key_Facts_for_NI_2024-25.pdf"
+
+bma-wales-practices:
+  type: Web
+  author: "Deeside.com (BMA Cymru Wales Save Our Surgeries report)"
+  title: "106 fewer GP practices in Wales since 2012 as average list tops 9,000 patients"
+  date: 2026-09-25
+  url: "https://www.deeside.com/106-fewer-gp-practices-in-wales-since-2012-as-average-list-tops-9000-patients/"
+
+ons-population:
+  type: Web
+  author: "Office for National Statistics"
+  title: "Estimates of the population for the UK, England, Wales, Scotland and Northern Ireland"
+  date: 2026-11-26
+  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland"
+
+iom-nhsapp:
+  type: Web
+  author: "NHS England Digital"
+  title: "Isle of Man Department of Health and Social Care access to the NHS App"
+  url: "https://digital.nhs.uk/data-and-information/keeping-data-safe-and-benefitting-the-public/how-we-look-after-your-health-and-care-information/directions-and-data-provision-notices/isle-of-man/isle-of-man-department-of-health-and-social-care-access-to-the-nhs-app/"
+
+govim-emis:
+  type: Web
+  author: "Isle of Man GPs and Department of Health and Social Care"
+  title: "Public information in relation to upgrading the GP patient IT system"
+  date: 2014
+  url: "https://www.gov.im/media/1218291/public_information_in_relation_to_upgrading_the_gp_patient_it_system.pdf"
+
 standards-directory:
   type: Web
   author: "NHS Standards Directory"
