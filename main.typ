@@ -122,6 +122,19 @@ The House of Commons Library describes the position as legal rights plus
 implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
 
 = Major systems holding patient data today
+== Why the landscape looks like this
+The concentration has a history. The National Programme for IT,
+launched in 2002, was "designed to reform the way the NHS in England
+uses information" through centrally specified systems bought under a
+small number of large contracts. #cite(<pac-npfit>) It was dismantled
+in 2011 having cost over £10 billion, and was described as "the
+biggest IT failure ever seen". #cite(<pac-npfit>, <guardian-npfit>)
+The programme's EPR products are still visible: Lorenzo, NPfIT-era
+and "famously delayed", remains in eight trusts (@sec-epr-table), and
+the memory of attempting replacement on that scale is why the national
+initiatives at the end of this note are built to sit above existing
+systems rather than replace them. #cite(<guardian-lorenzo>)
+
 == National platforms
 #datatable("data/platforms.csv", (17%, 37%, 16%, 30%),
   caption: [National platforms holding patient data in England, Wales and the

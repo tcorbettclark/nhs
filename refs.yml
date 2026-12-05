@@ -155,6 +155,20 @@ dcd-decommission:
   date: 2024-01-05
   url: "https://www.datacenterdynamics.com/en/news/uks-nhs-decommissions-data-centers-after-cloud-migration/"
 
+pac-npfit:
+  type: Web
+  author: "House of Commons Public Accounts Committee"
+  title: "The dismantled National Programme for IT in the NHS (HC 294)"
+  date: 2013-09
+  url: "https://publications.parliament.uk/pa/cm201314/cmselect/cmpubacc/294/29404.htm"
+
+guardian-npfit:
+  type: Web
+  author: "The Guardian"
+  title: "Abandoned NHS IT system has cost £10bn so far"
+  date: 2013-09-18
+  url: "https://www.theguardian.com/society/2013/sep/18/nhs-records-system-10bn"
+
 fdp-award:
   type: Web
   author: "Contracts Finder"
