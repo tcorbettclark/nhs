@@ -13,13 +13,13 @@
 )
 
 #show: report.with(
-  title: "Research on Patient Record Data in the NHS",
-  author: "Timothy Corbett-Clark",
+  title: "Research on Patient Records in the NHS",
+  author: "TCC",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
 )
 
 #heading(numbering: none)[Scope]
-This document answers the following questions, in order:
+This document addresses the following questions:
 
 + What is in the NHS App, and where does the data come from?
 + What rights do patients have to see their data?
@@ -30,9 +30,8 @@ This document answers the following questions, in order:
 + What are the relevant standards?
 + What are the recent and current initiatives?
 
-Health and social care is devolved; access law is UK-wide, the systems
-are not. England is covered in the most detail, and @sec-nations
-answers the fifth question for the rest.
+Health and social care is devolved; access law is UK-wide, but the systems
+are not. England is covered in the most detail.
 
 = The NHS App <sec-app>
 The NHS App is a front-end. It holds no patient data itself: it renders
@@ -641,7 +640,7 @@ organisations that have not bought in --- coverage remains trust by
 trust, practice by practice, the same patchwork the SPR is meant to
 solve.
 
-= What this adds up to
+= Summary
 For a patient in England, "the NHS record" does not exist. Their data
 sits in a GP practice's system (one of two suppliers), in the EPR of
 every trust they have used, in the national Spine services, and in
@@ -670,10 +669,7 @@ reaches only the organisations that pay for it. The rights regime
 matches the storage: Article 15 runs against each controller, with no
 obligation on anyone to aggregate.
 
-The risks visible today are the ones demonstrated above: concentration
-that fails publicly when a single vendor or laboratory is attacked, and
-standards that are mandated on paper but unevenly deployed in
-practice. By the published timeline, patients in England start seeing
+By the published timeline, patients in England start seeing
 the result in 2028. Until then, no single system or organisation holds
 the complete record --- except nationally, for 1.9 million people, in
 Northern Ireland, and commercially, in patches, for the one in six
