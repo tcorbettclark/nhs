@@ -414,6 +414,33 @@ bbc-15-logins:
   date: 2020-01-04
   url: "https://www.bbc.co.uk/news/health-50972123"
 
+register-advanced:
+  type: Web
+  author: "The Register"
+  title: "Major outage at IT service provider that hosts NHS 111"
+  date: 2022-08-05
+  url: "https://www.theregister.com/on-prem/2022/08/05/major-outage-at-it-service-provider-that-hosts-nhs-111/"
+
+cw-advanced:
+  type: Web
+  author: "Computer Weekly"
+  title: "Advanced: Healthcare data was stolen in LockBit 3.0 attack"
+  date: 2022-10-14
+  url: "https://www.computerweekly.com/news/252526099/Advanced-Healthcare-data-was-stolen-in-LockBit-30-attack"
+
+gponline-emis-outage:
+  type: Web
+  author: "GPonline"
+  title: "'Absolute chaos' as GP practices across England hit by EMIS outage"
+  date: 2024-11-04
+  url: "https://www.gponline.com/absolute-chaos-gp-practices-across-england-hit-emis-outage/article/1894588"
+
+nhsengland-synnovis:
+  type: Web
+  author: "NHS England"
+  title: "Synnovis cyber incident"
+  url: "https://www.england.nhs.uk/synnovis-cyber-incident/"
+
 bbh-foi-epr:
   type: Web
   author: "Building Better Healthcare"

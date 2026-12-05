@@ -366,6 +366,29 @@ products each --- deployed around 44,000 times across 26,000
 organisations. No published count exists.
 #cite(<techregister-epr-list>, <techregister>)
 
+== When concentration fails
+The concentration described above is not a hypothetical risk; it has
+failed in public.
+
+- In August 2022, ransomware at Advanced --- whose products include the
+  CareNotes EPR in @sec-epr-table --- took out hosted NHS software:
+  111 call handlers were reduced to "pen and paper", and data theft was
+  later confirmed. #cite(<register-advanced>, <cw-advanced>)
+- On 4 November 2024, an EMIS outage left practices on a system used at
+  "more than half of practices across the country" unable to see records
+  or book appointments; one GP described "a recurrent issue, with the
+  EMIS system going down four or five times in 2024".
+  #cite(<gponline-emis-outage>)
+- In June 2024, ransomware at Synnovis, a pathology provider co-owned
+  by Guy's and St Thomas' and King's College Hospital trusts, disrupted
+  blood testing across south-east London and postponed thousands of
+  appointments and procedures across the affected trusts.
+  #cite(<nhsengland-synnovis>)
+
+Single vendors, single databases and single laboratories are single
+points of failure. Each incident hit one organisation and stopped
+clinical work everywhere its systems were depended on.
+
 = Obligations of technology providers
 Patients' rights are owed by the #strong[data controller], the NHS body
 holding the record, not by the supplier. Suppliers are typically
