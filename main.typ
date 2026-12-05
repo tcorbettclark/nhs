@@ -3,10 +3,19 @@
 
 #import "theme.typ": *
 
+// The build date is supplied by the Makefile (--input date=YYYY-MM-DD) and
+// drives both the title page and the output filename.
+#let build-date = sys.inputs.at("date", default: "2026-12-05")
+#let stamp = datetime(
+  year: int(build-date.slice(0, 4)),
+  month: int(build-date.slice(5, 7)),
+  day: int(build-date.slice(8, 10)),
+)
+
 #show: report.with(
   title: "Research on Patient Record Data in the NHS",
   author: "Timothy Corbett-Clark",
-  date: "5 December 2026",
+  date: stamp.display("[day padding:none] [month repr:long] [year]"),
 )
 
 = The NHS App
