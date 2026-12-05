@@ -19,13 +19,20 @@
 )
 
 #heading(numbering: none)[Scope]
-Health and social care is devolved: the NHS is four systems, not
-one. The legal framework for access --- UK GDPR and the Data Protection
-Act 2018 --- is UK-wide; the systems are not, and each nation keeps its
-own record systems, apps and access arrangements. England is covered
-in the most detail, because it is the largest and the most fragmented;
-@sec-nations covers Scotland, Wales and Northern Ireland, and the Isle
-of Man appears wherever it shares England's Spine.
+This document answers the following questions, in order:
+
++ What is in the NHS App, and where does the data come from?
++ What rights do patients have to see their data?
++ What are the major systems holding patient records today?
++ How many systems are there? Products? Instances?
++ What are the differences among the devolved nations?
++ What are the obligations of the providers?
++ What are the relevant standards?
++ What are the recent and current initiatives?
+
+Health and social care is devolved; access law is UK-wide, the systems
+are not. England is covered in the most detail, and @sec-nations
+answers the fifth question for the rest.
 
 = The NHS App <sec-app>
 The NHS App is a front-end. It holds no patient data itself: it renders
@@ -150,34 +157,6 @@ shows.
 The House of Commons Library describes the position as legal rights plus
 "plans to improve data sharing in the NHS in England", not yet
 implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
-
-= Secondary uses of patient data <sec-secondary>
-The record patients see has another life: the same data, used for
-purposes other than the patient's own care --- research, planning,
-commissioning. There the national position is a set of opt-outs rather
-than access.
-
-The #strong[national data opt-out] "lets people decide whether their
-confidential patient information can be used for research and
-planning". #cite(<ndoo-service>) It never applies to individual care
---- the SCR, NCRS and shared care records above are all direct care ---
-and GP practices have been required to apply it since 31 July 2022.
-#cite(<ndoo-understanding>, <ndoo-gp>)
-
-The current large GP collection is #strong[GDPPR], NHS England's
-"monthly collection of GP data" to support COVID-19 planning and
-approved research, taken under a Data Provision Notice rather than
-consent. #cite(<gdppr>) It is the survivor of a fight: its wider
-predecessor, General Practice Data for Planning and Research, was
-paused in August 2021 "as millions opt out", with "more than a million
-people" opting out in a single month, and the programme before that,
-care.data, was cancelled in 2016. #cite(<guardian-gpdpr>,
-<medconfidential-gpdata>)
-
-The upshot mirrors the access position. For direct care, the patient's
-problem is that no one owes them a joined-up view; for secondary uses,
-the joining-up is done nationally, and it is governed by opt-out
-rather than consent.
 
 = Major systems holding patient data today <sec-systems>
 == Why the landscape looks like this
