@@ -35,8 +35,11 @@ practices choose what patients can see and how far back they can see it.
 #cite(<gp-records-app>)
 
 The record itself comes from the practice's clinical system, EMIS Web or
-SystmOne, which together cover about 99% of the market. The App reads it
-through GP Connect. #cite(<nhs-spine>)
+SystmOne, which together cover about 99% of the market --- a share that
+has risen from 73% in 2011 as competitors were squeezed out; Vision
+(Cegedim), once the third major system, was down to nine practices
+(0.1% of the total) by 2024. #cite(<bjgp-ehr-market>, <nhs-spine>) The
+App reads it through GP Connect.
 
 == Secondary care
 #datatable("data/hospital.csv", (26%, 46%, 28%),
@@ -107,7 +110,7 @@ implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
   #cite(<gponline-medicus>, <gponline-duopoly>, <tpp-uk-figures>, <techregister-epr-list>)])
 
 The EMIS and SystmOne instances hold longitudinal records for most of
-the population, where the 214 trusts hold episodic records. GP data is
+the population, where the trusts hold episodic records. GP data is
 also the only category with a contractual default-on route to patients
 (reg 71ZA).
 
@@ -115,6 +118,9 @@ also the only category with a contractual default-on route to patients
 #datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left },
   caption: [EPR products in use across 209 English trusts, by count, type and
   vintage. #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)])
+#tablenote[Counts and type bands are derived from 6B's published table,
+which lists 209 trusts --- its text says "all 214" --- and includes two
+trusts recorded with no EPR.]
 
 == Other categories of system
 Every trust also runs around nineteen further categories of system,
@@ -136,8 +142,8 @@ The Spine joins "over 44,000 healthcare IT systems in 26,000
 organisations" across England, Wales and the Isle of Man.
 #cite(<nhs-spine>, <spine-portal>, <service-catalogue>)
 
-Those systems comprise roughly 6,215 practice-level instances, 214
-trust-level EPR instances, and further community, mental health,
+Those systems comprise roughly 6,215 practice-level instances,
+209--214 trust-level EPR instances, and further community, mental health,
 ambulance, hospice, dentistry and optometry systems. The figure is a
 floor rather than a total, because systems without a Spine connection,
 including local departmental tools, spreadsheets, imaging archives and
@@ -160,8 +166,9 @@ and rotas. #cite(<bbc-15-logins>)
 == Primary care
 England has about 6,215 GP practices. "Around three in five … currently
 use EMIS IT systems, while around two in five use TPP (SystmOne)", which
-gives roughly 3,700 EMIS instances and 2,500 SystmOne instances.
-#cite(<gponline-medicus>)
+gives roughly 3,700 EMIS instances and 2,500 SystmOne instances; the
+rounding leaves Vision's nine remaining practices (0.1% of the total)
+out of account. #cite(<gponline-medicus>, <bjgp-ehr-market>)
 
 Concentration is a live policy question. A strategic adviser at the
 Department of Health and Social Care called "the duopoly of SystmOne and
@@ -174,8 +181,9 @@ in June 2025 and then ran at four sites covering 42,000 patients.
 #cite(<gponline-medicus>)
 
 == Secondary care
-- About 209--214 EPR instances, one per trust, drawn from roughly 36
-  products. @sec-epr-table gives the breakdown by supplier and vintage.
+- About 209--214 EPR instances, typically one per trust, drawn from 31
+  named systems: 24 commercial products and seven bespoke in-house
+  builds. @sec-epr-table gives the breakdown by supplier and vintage.
 - Largest deployments, as counts of trusts (derived from 6B's table):
   Oracle Health/Cerner 41, Access Rio 26, SystmOne 24, Epic 18, System C
   17, Nervecentre 13, MEDITECH Expanse 11, Altera Sunrise 11, Dedalus
@@ -214,11 +222,10 @@ Earlier figures show the same trajectory: 20 million records in 2011 and
 about 36 million by 2015. #cite(<dhn-systmone-20m>, <dhn-hester>)
 
 == Distinct products <sec-categories>
-About 36 distinct EPR products are in use across English trusts,
-including bespoke in-house builds. Beyond the EPR, the register tracks
-around 20 product categories per trust.
+The 6B list names 31 distinct systems across English trusts --- 24
+commercial products and seven bespoke in-house builds. Beyond the EPR,
+the register tracks around 20 product categories per trust.
 
-- #strong[EPR] --- electronic patient record
 - #strong[PAS] --- patient administration system
 - #strong[TIE] --- trust integration engine
 - #strong[ePMA] --- electronic prescribing and medicines administration
@@ -239,10 +246,10 @@ around 20 product categories per trust.
 - #strong[Diagnostic order communications]
 - #strong[Ophthalmology EPR] --- ophthalmology electronic patient record
 
-Categories are counted in tens and products in hundreds. Combining the
-two gives an order-of-magnitude estimate of a few hundred distinct products,
-about 20 categories with four to eight products each, deployed around
-44,000 times across 26,000 organisations. No published count exists.
+Combining the two gives an order-of-magnitude estimate of around a
+hundred distinct products --- about 20 categories with four to eight
+products each --- deployed around 44,000 times across 26,000
+organisations. No published count exists.
 #cite(<techregister-epr-list>, <techregister>)
 
 = Obligations of technology providers
