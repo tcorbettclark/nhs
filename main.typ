@@ -643,6 +643,30 @@ organisations that have not bought in --- coverage remains trust by
 trust, practice by practice, the same patchwork the SPR is meant to
 solve.
 
+== Contested ground
+Most of this note is descriptive, but three of its subjects are
+actively contested rather than settled.
+
+- #strong[The FDP and Palantir.] The published contract was heavily
+  redacted (@sec-systems), and the November 2026 extension drew
+  Commons criticism from the Science and Technology Committee chair,
+  who called it "deeply disappointing" and said it reinforced "vendor
+  lock-in" concerns; the government's answer was continuity of care
+  while a replacement is procured. #cite(<cw-fdp-2029>)
+- #strong[Scotland's Vision 3 rollout.] On one side of the record, GPs
+  describe the system as "not fit for purpose", an FOI response showed
+  a prescription default silently replacing a dosage, and the BMA is
+  "extremely concerned by the level of disruption". On the other, the
+  health secretary says the system is "performing safely for hundreds
+  of practices in Scotland" and that reported incidents are falling.
+  #cite(<bbc-scotland-vision3>)
+- #strong[The GP duopoly in England.] The critique that "the duopoly of
+  SystmOne and EMIS [is] unfit for purpose ... a barrier to change"
+  comes from inside government; NHS England's response is to widen the
+  market through the TIF and its first approval, Medicus Health,
+  rather than break it up. #cite(<gponline-duopoly>,
+  <gponline-medicus>)
+
 = Summary
 For a patient in England, "the NHS record" does not exist. Their data
 sits in a GP practice's system (one of two suppliers), in the EPR of
