@@ -453,8 +453,8 @@ standardising nursing documentation since 2021. #cite(<dhcw-wcp>,
 Wales is also plugged into England's Spine: the Electronic
 Prescription Service is live across Welsh health boards with full
 national GP implementation targeted for November 2026.
-#cite(<dhcw-annualreport>) Patients use the NHS Wales App --- more
-than three-quarters of a million registered users --- which
+#cite(<dhcw-annualreport>) Patients use the NHS Wales App --- DHCW
+reports more than three-quarters of a million registered users --- which
 authenticates through "NHS login ... provided by NHS England" and
 shows the practice's summary care record, medicines and allergies,
 with fuller record access where the practice enables it. PKB, the
@@ -499,9 +499,12 @@ supplier processing data on a trust's instructions is a processor.
 
 Standard trust--supplier contracts follow this, with "The Trust acts as
 the Data Controller" and the supplier as processor. A patient's Article
-15 request therefore goes to the practice or trust. The supplier has no
-freestanding duty to the patient and cannot lawfully answer as
-controller. #cite(<uhnm-dpa>)
+15 request therefore goes to the practice or trust. In the typical
+processor arrangement the supplier owes the patient no freestanding
+duty and is not the one to answer the request --- though controller
+status is decided case by case, and a supplier processing data for its
+own purposes would itself be a controller for that processing.
+#cite(<uhnm-dpa>, <nhsdigital-controllers>)
 
 #datatable("data/obligations.csv", (21%, 14%, 37%, 28%),
   caption: [Mechanisms that bind technology suppliers, directly or indirectly.
