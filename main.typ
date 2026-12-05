@@ -19,13 +19,13 @@
 )
 
 #heading(numbering: none)[Scope]
-Health and social care is devolved, and this note is about England: the
-NHS App, the Spine and the access regime described here are English
-services, and Wales and the Isle of Man appear only where they share the
-Spine. Scotland, Wales and Northern Ireland run their own record
-systems, apps and access rules. The subject throughout is the patient's
-record --- where it lives, who holds it, and what patients may see of it
---- and the funded attempts to change that sit at the end.
+Health and social care is devolved: the NHS is four systems, not
+one. The legal framework for access --- UK GDPR and the Data Protection
+Act 2018 --- is UK-wide; the systems are not, and each nation keeps its
+own record systems, apps and access arrangements. England is covered
+in the most detail, because it is the largest and the most fragmented;
+@sec-nations covers Scotland, Wales and Northern Ireland, and the Isle
+of Man appears wherever it shares England's Spine.
 
 = The NHS App <sec-app>
 The NHS App is a front-end. It holds no patient data itself: it renders
@@ -619,29 +619,38 @@ disappointing" and said it reinforced concerns about "vendor
 lock-in". #cite(<cw-fdp-2029>)
 
 = What this adds up to
-For a patient, "the NHS record" does not exist. A single patient's data
+For a patient in England, "the NHS record" does not exist. Their data
 sits in a GP practice's system (one of two suppliers), in the EPR of
 every trust they have used, in the national Spine services, and in
 pharmacy and laboratory systems --- and each holder is a separate
 controller, so each copy must be requested, viewed and corrected
 separately.
 
-Clinicians have had aggregated views of that data for years: the SCR
-nationally (96% of people, GP-sourced) and shared care records
-regionally. Patients have prospective GP entries in the App and, in
-secondary care, whatever their local trust has chosen to build. The
-rights regime matches the storage: Article 15 runs against each
-controller, with no obligation on anyone to aggregate.
+The devolved nations show the same problem producing different
+answers at a smaller scale. Wales and Scotland consolidated primary
+care --- Wales by migrating every practice to one system, Scotland by
+collapsing the market to a single supplier --- and Northern Ireland
+replaced its trusts' records with one national record, giving its
+patients, through My Care, the joined-up view English patients are
+promised from 2028. England, with 6,215 practices and 209 trusts, is
+attempting neither: the SPR sits above existing systems rather than
+consolidating them, while policy simultaneously works to widen the
+two-supplier market that Wales and Scotland have just eliminated.
 
-The funded initiatives are attempts to give patients the aggregation
-that clinicians already have, by sitting above existing systems rather
-than replacing them --- the approach the NHS has preferred since NPfIT.
+Within England, clinicians have had aggregated views of the data for
+years: the SCR nationally (96% of people, GP-sourced) and shared care
+records regionally. Patients have prospective GP entries in the App
+and, in secondary care, whatever their local trust has chosen to
+build. The rights regime matches the storage: Article 15 runs against
+each controller, with no obligation on anyone to aggregate.
+
 The risks visible today are the ones demonstrated above: concentration
-that fails publicly when a single vendor or laboratory is attacked,
-and standards that are mandated on paper but unevenly deployed in
-practice. By the published timeline, patients start seeing the result
-in 2028. Until then, no single system or organisation holds the
-complete record.
+that fails publicly when a single vendor or laboratory is attacked, and
+standards that are mandated on paper but unevenly deployed in
+practice. By the published timeline, patients in England start seeing
+the result in 2028. Until then, no single system or organisation holds
+the complete record --- except, for 1.9 million people, in Northern
+Ireland.
 
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)
