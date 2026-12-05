@@ -24,7 +24,7 @@ data fetched live from other systems (GP systems via GP Connect,
 national services on the Spine) behind an NHS login. Patients see a
 subset of their record.
 
-== Primary care data (GP systems)
+== Primary care
 NHS England Digital lists the patient-visible sections as:
 
 #datatable("data/nhsapp.csv", (25%, 75%))
@@ -38,7 +38,7 @@ health record and set how far back patients can view their record."
 GP records come from each practice's clinical system (EMIS Web or
 SystmOne, \~99% of the market), accessed through GP Connect. #cite(<nhs-spine>)
 
-== Secondary care (hospital systems)
+== Secondary care
 #strong[Documents.] Hospital and specialist documents can be viewed in
 the App: Documents → Hospital documents. #cite(<nhsapp-documents>)
 
@@ -125,8 +125,8 @@ the population; the 214 trusts hold episodic records. GP data is the
 only category with a contractual default-on route to patients (reg
 71ZA).
 
-== Secondary care --- EPRs by trust count, type and vintage <sec-epr-table>
-EPR products in use across 209 English trusts.
+== Secondary care <sec-epr-table>
+EPR products in use across 209 English trusts, by count, type and vintage.
 #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)
 
 #datatable("data/epr.csv", (16%, 7%, 14%, 63%), aligns: (col, _) => if col == 1 { right } else { left })
@@ -180,7 +180,7 @@ care", according to Imperial College research: systems that "cannot
 Staff needed "up to 15 different systems" / logins to do their job
 (ordering x-rays, lab results, A&E records, rotas). #cite(<bbc-15-logins>)
 
-== Primary care (practices)
+== Primary care
 #strong[6,215 GP practices] in England. "Around three in five …
 currently use EMIS IT systems, while around two in five use TPP
 (SystmOne)": approximately #strong[3,700 EMIS instances and 2,500
@@ -194,7 +194,7 @@ quarter of a century" --- #strong[Medicus Health] --- was approved in
 June 2025 and at that point ran at #strong[4 sites / 42,000 patients].
 #cite(<gponline-medicus>)
 
-== Secondary care (trusts)
+== Secondary care
 - #strong[\~209--214 EPR instances], one per trust, drawn from \~36
   products. For the supplier-and-vintage breakdown, see @sec-epr-table.
 - Largest deployments, as counts of trusts (derived from 6B's table):
