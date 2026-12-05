@@ -133,7 +133,7 @@ and objection (Article 21) --- are owed by the same controllers in the
 same way. #cite(<ico-rights>) Correcting an error therefore means
 identifying which system holds it and asking that organisation, not
 "the NHS": the rights regime matches the fragmented storage described
-in the next section.
+in @sec-systems.
 
 == Default-on digital access
 GP practices must give patients online access to new record information
@@ -179,7 +179,7 @@ problem is that no one owes them a joined-up view; for secondary uses,
 the joining-up is done nationally, and it is governed by opt-out
 rather than consent.
 
-= Major systems holding patient data today
+= Major systems holding patient data today <sec-systems>
 == Why the landscape looks like this
 The concentration has a history. The National Programme for IT,
 launched in 2002, was "designed to reform the way the NHS in England
@@ -188,10 +188,10 @@ small number of large contracts. #cite(<pac-npfit>) It was dismantled
 in 2011 having cost over £10 billion, and was described as "the
 biggest IT failure ever seen". #cite(<pac-npfit>, <guardian-npfit>)
 The programme's EPR products are still visible: Lorenzo, NPfIT-era
-and "famously delayed", remains in eight trusts (@sec-epr-table), and
-the memory of attempting replacement on that scale is why the national
-initiatives at the end of this note are built to sit above existing
-systems rather than replace them. #cite(<guardian-lorenzo>)
+and "famously delayed", remains in eight trusts (@sec-epr-table). The
+national initiatives at the end of this note, by contrast, are all
+built to sit above existing systems rather than replace them.
+#cite(<guardian-lorenzo>)
 
 == National platforms
 #datatable("data/platforms.csv", (17%, 37%, 16%, 30%),
