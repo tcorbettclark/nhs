@@ -61,6 +61,20 @@ including: Electronic Prescription Service (EPS), Personal Demographics
 Service (PDS), GP Connect, National Care Records Service (NCRS), Summary
 Care Record (SCR)". #cite(<nhs-spine>)
 
+Three of those services hold or show record data, and all are
+clinician-facing. The #strong[PDS] is the national demographics index:
+the NHS Number and the identity other systems key on. The #strong[SCR] is
+"a national database that holds electronic records of important patient
+information such as current medication, allergies and details of any
+previous bad reactions to medicines, created from GP medical records",
+visible "by authorised staff involved in the patient's direct care";
+over 96% of people in England have one, and patients may opt out of
+having one. #cite(<scr-service>, <scr-viewing>) The #strong[NCRS] is the
+viewer rather than the store: it "provides a quick, secure and free to
+use way for health and care workers to access national patient
+information". #cite(<ncrs-service>) None of this is what patients see
+in the App.
+
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against
 each organisation separately rather than against the NHS as a whole, it
@@ -140,10 +154,15 @@ management, digital triage and patient communication tools.
 #cite(<techregister>, <techregister-expansion>)
 
 == Shared care records
-Shared care records give clinicians a regional view of a patient's care,
-but "they only work at a regional level and do not connect nationally,
-and they do not give patients direct access to their own information".
-#cite(<spr-factsheet>, <fhi-epr-snapshot>)
+Shared care records give clinicians a regional view of a patient's care.
+"Responsibility for delivering shared care records sits with local
+Integrated Care Boards", and unlike the SCR, which "is created from GP
+medical records only", a shared care record "brings together data from
+the various sources involved in an individual's care".
+#cite(<nhsengland-sharedcare>) But "they only work at a regional level
+and do not connect nationally, and they do not give patients direct
+access to their own information". #cite(<spr-factsheet>,
+<fhi-epr-snapshot>)
 
 = How many systems are there?
 == Instances

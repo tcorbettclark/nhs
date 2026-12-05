@@ -265,6 +265,31 @@ spine-portal:
   title: "NHS Spine Portal"
   url: "https://digital.nhs.uk/services/care-identity-service/nhs-spine-portal"
 
+ncrs-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "National Care Records Service"
+  url: "https://digital.nhs.uk/services/national-care-records-service/"
+
+scr-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "Summary Care Record"
+  url: "https://digital.nhs.uk/services/summary-care-records-scr"
+
+scr-viewing:
+  type: Web
+  author: "NHS England Digital"
+  title: "Summary Care Record viewing guidance including Additional Information"
+  date: 2020-06
+  url: "https://digital.nhs.uk/services/summary-care-records-scr/viewing-guidance-including-additional-information"
+
+nhsengland-sharedcare:
+  type: Web
+  author: "NHS England"
+  title: "Shared care records — development and delivery"
+  url: "https://www.england.nhs.uk/digitaltechnology/connecteddigitalsystems/shared-care-records-development-and-delivery/"
+
 service-catalogue:
   type: Web
   author: "NHS England Digital"
