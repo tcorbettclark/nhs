@@ -208,6 +208,21 @@ the population, where the trusts hold episodic records. GP data is
 also the only category with a contractual default-on route to patients
 (reg 71ZA).
 
+== Moving and keeping GP records
+Longitudinality is maintained mechanically. When a patient changes
+practice, GP2GP --- "part of the Spine secure messaging platform" ---
+"allows healthcare workers to transfer patients' electronic health
+records securely and quickly between their old and new practices", and
+the GP contract "requires practices to use the GP2GP facility for the
+transfer of patient records between practices". #cite(<gp2gp>,
+<nhsengland-gp2gp-contract>) Retention is governed by the Records
+Management Code of Practice: GP records of living patients are kept for
+life ("continual retention") and for ten years after death, while
+adult hospital records are kept for at least eight years and
+children's records until the patient's 25th or 26th birthday.
+#cite(<records-retention>) The longitudinal GP record and the episodic
+trust records therefore differ in law as well as in practice.
+
 == Secondary care <sec-epr-table>
 #datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left },
   caption: [EPR products in use across 209 English trusts, by count, type and
