@@ -235,7 +235,9 @@ trusts recorded with no EPR.]
 Every trust also runs around nineteen further categories of system,
 from patient administration and diagnostics to document management and
 workforce management; @sec-categories lists them with their
-abbreviations expanded. GP practices separately run document
+abbreviations expanded. One of them is patient portals --- 29
+products in the register --- whose second most-used product is the
+patient-held record of @sec-phr. GP practices separately run document
 management, digital triage and patient communication tools.
 #cite(<techregister>, <techregister-expansion>)
 
@@ -477,8 +479,10 @@ national GP implementation targeted for November 2026.
 than three-quarters of a million registered users --- which
 authenticates through "NHS login ... provided by NHS England" and
 shows the practice's summary care record, medicines and allergies,
-with fuller record access where the practice enables it.
-#cite(<dhcw-annualreport>, <nhs-wales-app>, <nhs-wales-app-help>)
+with fuller record access where the practice enables it. PKB, the
+patient-held record of @sec-phr, is integrated into the NHS Wales App
+as well as England's. #cite(<dhcw-annualreport>, <nhs-wales-app>,
+<nhs-wales-app-help>, <pkb-1in6>)
 
 == Northern Ireland
 Northern Ireland is the counter-example: it replaced rather than
@@ -567,10 +571,10 @@ work seamlessly together]" an explicit requirement for the SPR.
 #cite(<spr-factsheet>)
 
 = Recent and current initiatives
-The gap described in @sec-rights, where access is owed by each controller
-separately, is the target of several initiatives already funded and
-under way. None replaces the existing records. Each is meant to sit
-above them.
+The gap described in @sec-rights, where access is owed by each
+controller separately, is the target of several initiatives: two
+national programmes and one patient-held (@sec-phr), all under way.
+None replaces the existing records. Each is meant to sit above them.
 
 == Single Patient Record
 The SPR will join patient data from existing source systems into one
@@ -618,7 +622,7 @@ Commons Science and Technology Committee called the decision "deeply
 disappointing" and said it reinforced concerns about "vendor
 lock-in". #cite(<cw-fdp-2029>)
 
-== Patient-held records
+== Patient-held records <sec-phr>
 The initiatives above are institutional: the SPR and FDP aggregate
 data that organisations hold. A third category puts the patient at the
 centre of the aggregation. Patients Know Best (PKB), a social
@@ -682,17 +686,19 @@ years: the SCR nationally (96% of people, GP-sourced) and shared care
 records regionally. Patients have prospective GP entries in the App
 and, in secondary care, whatever their local trust has chosen to
 build. A patient-held aggregate exists commercially --- PKB, with 8
-million registered --- but it reaches only the organisations that pay
-for it. The rights regime matches the storage: Article 15 runs against
-each controller, with no obligation on anyone to aggregate.
+million registered and the patient controlling the sharing --- but it
+reaches only the organisations that pay for it. The rights regime
+matches the storage: Article 15 runs against each controller, with no
+obligation on anyone to aggregate.
 
 The risks visible today are the ones demonstrated above: concentration
 that fails publicly when a single vendor or laboratory is attacked, and
 standards that are mandated on paper but unevenly deployed in
 practice. By the published timeline, patients in England start seeing
 the result in 2028. Until then, no single system or organisation holds
-the complete record --- except, for 1.9 million people, in Northern
-Ireland.
+the complete record --- except nationally, for 1.9 million people, in
+Northern Ireland, and commercially, in patches, for the one in six
+adults registered with PKB.
 
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)

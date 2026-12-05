@@ -22,7 +22,10 @@ It is robust, and does not geo
 
 It scales because it is distributed.
 
-
+Risks from having it held centrally:
+security
+used for nefarious purposes
+Leaked to AI providers or Palantir-like companies.
 
 Each patient has their patient notes.
 
@@ -34,3 +37,8 @@ There are existing standards for structuring patient data which all medical syst
 Is there a prototype or visual simulation to accompany this idea, help explain it, and show the weaknesses of the alternatives.
 
 Divolved differnces...
+
+
+
+
+What would a prototype look like?
