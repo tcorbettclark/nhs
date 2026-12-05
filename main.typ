@@ -18,7 +18,7 @@
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
 )
 
-= The NHS App
+= The NHS App <sec-app>
 The NHS App is a front-end. It holds no patient data itself and renders
 data fetched live from other systems (GP systems via GP Connect,
 national services on the Spine) behind an NHS login. Patients see a
@@ -102,7 +102,7 @@ triggers). #cite(<reg71za-openleg>, <reg71za-legislation>, <nhsengland-online-ac
 requires a subject access request.
 
 #strong[Hospital records] have no equivalent default-on obligation
-identified. Access is ad hoc, trust-by-trust (see #emph[The NHS App]).
+identified. Access is ad hoc, trust-by-trust (see @sec-app).
 
 #strong[House of Commons Library researchers] describe the position as
 legal rights plus "plans to improve data sharing in the NHS in England":
@@ -125,7 +125,7 @@ the population; the 214 trusts hold episodic records. GP data is the
 only category with a contractual default-on route to patients (reg
 71ZA).
 
-== Secondary care --- EPRs by trust count, type and vintage
+== Secondary care --- EPRs by trust count, type and vintage <sec-epr-table>
 EPR products in use across 209 English trusts.
 #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)
 
@@ -155,8 +155,8 @@ records." #cite(<spr-factsheet>, <fhi-epr-snapshot>)
 
 = How many systems are there?
 == Instances
-\~44,000 Spine-connected systems overall, comprising \~214 trust-level
-EPR instances, \~6,215 practice-level instances, plus
+\~44,000 Spine-connected systems overall, comprising \~6,215 practice-level
+instances, \~214 trust-level EPR instances, plus
 community/MH/ambulance/hospice/dentistry/optometry instances.
 
 "Spine supports the IT infrastructure for health and social care in
@@ -180,10 +180,23 @@ care", according to Imperial College research: systems that "cannot
 Staff needed "up to 15 different systems" / logins to do their job
 (ordering x-rays, lab results, A&E records, rotas). #cite(<bbc-15-logins>)
 
+== Primary care (practices)
+#strong[6,215 GP practices] in England. "Around three in five …
+currently use EMIS IT systems, while around two in five use TPP
+(SystmOne)": approximately #strong[3,700 EMIS instances and 2,500
+SystmOne instances]. #cite(<gponline-medicus>)
+
+A DHSC strategic advisor called "the duopoly of SystmOne and EMIS …
+unfit for purpose … a barrier to change". #cite(<gponline-duopoly>, <bjgp-ehr-market>)
+
+The first new entrant in "the first shake-up of the GP IT market in
+quarter of a century" --- #strong[Medicus Health] --- was approved in
+June 2025 and at that point ran at #strong[4 sites / 42,000 patients].
+#cite(<gponline-medicus>)
+
 == Secondary care (trusts)
 - #strong[\~209--214 EPR instances], one per trust, drawn from \~36
-  products. For the supplier-and-vintage breakdown, see #emph[Major
-  systems holding patient data today] above.
+  products. For the supplier-and-vintage breakdown, see @sec-epr-table.
 - Largest deployments, as counts of trusts (derived from 6B's table):
   Oracle Health/Cerner 41, Access Rio 26, SystmOne 24, Epic 18, System C
   17, Nervecentre 13, MEDITECH Expanse 11, Altera Sunrise 11, Dedalus
@@ -213,20 +226,6 @@ Intelligence's market snapshot. #cite(<fhi-epr-snapshot>, <dhn-94pc>)
 
 The trust total varies by source (209 / 214 / 208 / 203) because of
 mergers and reconfiguration, so any single denominator is approximate.
-
-== Primary care (practices)
-#strong[6,215 GP practices] in England. "Around three in five …
-currently use EMIS IT systems, while around two in five use TPP
-(SystmOne)": approximately #strong[3,700 EMIS instances and 2,500
-SystmOne instances]. #cite(<gponline-medicus>)
-
-A DHSC strategic advisor called "the duopoly of SystmOne and EMIS …
-unfit for purpose … a barrier to change". #cite(<gponline-duopoly>, <bjgp-ehr-market>)
-
-The first new entrant in "the first shake-up of the GP IT market in
-quarter of a century" --- #strong[Medicus Health] --- was approved in
-June 2025 and at that point ran at #strong[4 sites / 42,000 patients].
-#cite(<gponline-medicus>)
 
 == Community, mental health, and cross-setting
 SystmOne is used beyond general practice: TPP claims "#strong[over 7,000
