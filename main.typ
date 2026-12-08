@@ -132,24 +132,28 @@ including: Electronic Prescription Service (EPS), Personal Demographics
 Service (PDS), GP Connect, National Care Records Service (NCRS), Summary
 Care Record (SCR)". #cite(<nhs-spine>)
 
-Three of those services hold or show record data, and all are
-clinician-facing. The #strong[PDS] is the national demographics index:
-the NHS Number and the identity other systems key on. The #strong[SCR]
-is "a national database that holds electronic records of important
-patient information such as current medication, allergies and details of
-any previous bad reactions to medicines, created from GP medical
-records", visible "by authorised staff involved in the patient's direct
-care"; over 96% of people in England have one, and a patient can decline
-one by returning a form to the practice. #cite(<scr-service>,
-<scr-viewing>) The #strong[NCRS] is the viewer rather than the store. It
-"provides a quick, secure and free to use way for health and care
-workers to access national patient information". #cite(<ncrs-service>)
+Three of the listed services hold or show patient data. EPS and GP Connect
+carry prescriptions and GP records, and appear in @sec-plumbing. MESH is the
+file transport underneath all of them.
 
-Message Exchange for Social Care and Health (MESH) is the fourth kind of
-service on the Spine. It carries files between the other three, about 40
-million a month between more than 22,000 organisations. It is the
-mechanism by which a discharge summary reaches a practice.
-#cite(<mesh-service>, <spine-futures>)
+#strong[PDS.] The national demographics index, holding the NHS Number and
+the identity other systems key on. #cite(<pds-service>)
+
+#strong[SCR.] "A national database that holds electronic records of important
+patient information such as current medication, allergies and details of any
+previous bad reactions to medicines, created from GP medical records",
+visible "by authorised staff involved in the patient's direct care". Over 96%
+of people in England have one, and a patient can decline one by returning a
+form to the practice. #cite(<scr-service>, <scr-viewing>)
+
+#strong[NCRS.] It "provides a quick, secure and free to use way for health and
+care workers to access national patient information".
+#cite(<ncrs-service>)
+
+#strong[MESH.] Message Exchange for Social Care and Health carries files
+between the other three services, about 40 million a month between more than
+22,000 organisations. It is the mechanism by which a discharge summary
+reaches a practice. #cite(<mesh-service>, <spine-futures>)
 
 == Use cases and patterns <sec-app-sources>
 #datatable("data/appsources.csv", (17%, 27%, 13%, 11%, 32%),
