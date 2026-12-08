@@ -4,5 +4,5 @@ PDS,"Demographics, NHS Number",Long-standing,National
 EPS,Prescriptions,2000s–,National (~all pharmacies)
 SCR,Medications/allergies summary,2000s,National
 NCRS,National care records view,2010s–,National
-NHS App,Front-end only,2019–,"16.7m unique users in England in Sept 2026, up 24% year on year"
+NHS App,"Front-end only; keeps messages, not records",2019–,"16.7m unique users in England in Sept 2026, up 24% year on year"
 NHS FDP,Operational analytics platform,Awarded Dec 2023,"£182.2m contract, Palantir"

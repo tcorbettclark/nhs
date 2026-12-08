@@ -1,0 +1,8 @@
+Section,Comes from,How,Copy kept
+"GP record","EMIS Web or SystmOne through IM1; Medicus through the GP Connect Patient Facing APIs","Read at the moment of request","No; the record stays in the practice system"
+"GP documents","The same record, where the practice has uploaded a letter or a hospital has sent one","Read at the moment of request","No"
+"Prescriptions","The practice record for requests; EPS for status and the collection barcode","Read at the moment of request","No"
+"Test results","The practice record, including hospital-ordered results filed back by the trust","Read at the moment of request","No"
+"Appointments, referrals, waiting lists","e-Referral Service and the Patient Care Aggregator","Aggregated on request","No; transient at the aggregator"
+"Hospital letters and questionnaires","The trust's patient portal, opened from the App","Deep link","No; the letter stays in the portal"
+"Messages","NHS App Messaging Service","Pushed in by the sending organisation","Yes, for as long as the NHS login exists"

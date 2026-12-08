@@ -792,3 +792,91 @@ fhi-interop-pathways:
   title: "Pathways to interoperable electronic patient records, Part 2"
   date: 2023
   url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753212/"
+
+pds-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "Personal Demographics Service"
+  url: "https://digital.nhs.uk/services/personal-demographics-service"
+
+eps-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "Electronic Prescription Service"
+  url: "https://digital.nhs.uk/services/electronic-prescription-service"
+
+mesh-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "Message Exchange for Social Care and Health (MESH)"
+  url: "https://digital.nhs.uk/services/message-exchange-for-social-care-and-health-mesh"
+
+pca-how:
+  type: Web
+  author: "NHS England Digital"
+  title: "How the Patient Care Aggregator works"
+  url: "https://digital.nhs.uk/services/patient-care-aggregator/how-the-patient-care-aggregator-works"
+
+wayfinder-spec:
+  type: Web
+  author: "NHS England Digital"
+  title: "Technical Specification for NHS Wayfinder Services, v6.0"
+  date: 2025-06-19
+  url: "https://digital.nhs.uk/binaries/content/assets/website-assets/corporate-information/directions-and-data-provision-notices/secretary-of-state-directions/nhs-wayfinder-services-directions/nhs-wayfinder-services-technical-specification---v6.0-redacted.pdf"
+
+nhsapp-tech-spec:
+  type: Web
+  author: "NHS England Digital"
+  title: "NHS App technical specification"
+  date: 2026-07-02
+  url: "https://digital.nhs.uk/services/nhs-app/nhs-app-documents/nhs-app-technical-specification"
+
+nhsapp-messaging-privacy:
+  type: Web
+  author: "NHS"
+  title: "NHS App privacy notice: messaging services"
+  date: 2026-01-06
+  url: "https://www.nhs.uk/nhs-app/about/privacy-legal-information/privacy-notices/messaging-services/"
+
+nhsapp-ra-newsletter-apr26:
+  type: Web
+  author: "NHS England Digital"
+  title: "Referrals and appointments newsletter, April 2026"
+  url: "https://digital.nhs.uk/services/referrals-and-appointments/newsletters/april-2026"
+
+toc-discharge-standard:
+  type: Web
+  author: "NHS England"
+  title: "Transfer of Care: Acute Inpatient Discharge Standard"
+  date: 2022-02-03
+  url: "https://standards.nhs.uk/published-standards/transfer-of-care-acute-inpatient-discharge-standard"
+
+nrl-service:
+  type: Web
+  author: "NHS England Digital"
+  title: "National Record Locator (NRL)"
+  url: "https://digital.nhs.uk/services/national-record-locator"
+
+nhse-epr-integration:
+  type: Web
+  author: "NHS England Digital"
+  title: "EPR integration with the NHS App"
+  url: "https://github.com/NHSDigital/nhse-epr-integration"
+
+gpconnect-pfs:
+  type: Web
+  author: "NHS England Digital"
+  title: "GP Connect: Patient Facing APIs"
+  url: "https://digital.nhs.uk/services/gp-connect/implementation-and-integration/patient-facing-apis"
+
+gpconnect-send-document:
+  type: Web
+  author: "NHS England Digital"
+  title: "GP Connect: Send Document"
+  url: "https://digital.nhs.uk/services/gp-connect/implementation-and-integration/send-document"
+
+im1-standards:
+  type: Web
+  author: "NHS England Digital"
+  title: "Interface Mechanism 1 API standards"
+  url: "https://digital.nhs.uk/developer/api-catalogue/interface-mechanism-1-standards"

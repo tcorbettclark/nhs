@@ -25,6 +25,7 @@ This document addresses the following questions:
 + What rights do patients have to see their data?
 + What are the major systems holding patient records today?
 + How many systems are there? Products? Instances?
++ How does data move between them, and where are the copies kept?
 + What are the differences among the devolved nations?
 + What are the obligations of the providers?
 + What are the relevant standards?
@@ -34,10 +35,19 @@ Health and social care is devolved; access law is UK-wide, but the systems
 are not. England is covered in the most detail.
 
 = The NHS App <sec-app>
-The NHS App is a front-end. It holds no patient data itself: it renders
-data from other systems behind an NHS login, drawing on GP systems
-through GP Connect and on national services hosted on the Spine. Patients
-see a subset of their record.
+The NHS App is a front-end. It holds no clinical record of its own: it
+renders data from other systems behind an NHS login, reading GP systems
+through IM1 and national services hosted on the Spine, and it keeps only
+the messages sent to it. Patients see a subset of their record.
+
+What they see depends on their trust as well as their practice. In April
+2026 every acute and specialist acute trust in England --- 134 of 134 ---
+was connected to the App for referrals and appointments, and 149 trusts
+were live with some feature, 14 of them mental health trusts. Documents,
+letters and questionnaires are a separate feature that a trust enables,
+and the patient help pages still say that "some healthcare providers do
+not share hospital documents and questionnaires in the app".
+#cite(<nhsapp-ra-newsletter-apr26>, <nhsapp-documents>)
 
 == Getting in
 The App authenticates through #strong[NHS login], which "provides
@@ -74,13 +84,30 @@ The record itself comes from the practice's clinical system, EMIS Web or
 SystmOne, which together cover about 99% of the market --- a share that
 has risen from 73% in 2011 as competitors were squeezed out; Vision
 (Cegedim), once the third major system, was down to nine practices
-(0.1% of the total) by 2024. #cite(<bjgp-ehr-market>, <nhs-spine>) The
-App reads it through GP Connect.
+(0.1% of the total) by 2024. #cite(<bjgp-ehr-market>, <nhs-spine>)
+
+The App reads that record through #strong[IM1], the direct supplier
+interface, for practices on either of the two. Practices on Medicus ---
+the first new entrant, approved in June 2025 --- are served through the
+GP Connect Patient Facing APIs instead, which NHS England restricts to
+new market entrants and which are "in use with the NHS App as the
+consumer". #cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>)
 
 == Secondary care
-#datatable("data/hospital.csv", (26%, 46%, 28%),
-  caption: [Hospital and specialist data available in the App.
-  #cite(<nhsapp-documents>, <nhsapp-appointments>, <icb-westnorthlondon>, <glos-portal>)])
+#datatable("data/hospital.csv", (20%, 38%, 19%, 23%),
+  caption: [Hospital and specialist data available in the App, and where
+  the copy sits. #cite(<nhsapp-documents>, <nhsapp-appointments>,
+  <pca-how>, <icb-westnorthlondon>, <glos-portal>)])
+
+Two of those rows are not reads of a hospital record. Appointments,
+referrals and waiting lists come from the e-Referral Service and the
+Patient Care Aggregator: the App asks, the aggregator asks the trust's
+booking system, the answers are merged and returned, and the merged
+answer is not kept. Letters and questionnaires work the same way --- the
+aggregator returns a flag and a link, and the App opens the trust's
+patient portal, which is where the letter actually sits. The hospital's
+record itself does not appear in the App at any point.
+#cite(<pca-how>, <wayfinder-spec>, <nhsapp-documents>)
 
 == National data (the Spine)
 The Spine "provides a hosting platform for critical national services,
@@ -101,6 +128,12 @@ viewer rather than the store: it "provides a quick, secure and free to
 use way for health and care workers to access national patient
 information". #cite(<ncrs-service>) None of this is what patients see
 in the App.
+
+MESH is the fourth kind of service on the Spine: neither a store nor a
+viewer but the transport between them, carrying about 40 million files a
+month between more than 22,000 organisations, and the mechanism by which
+a discharge summary reaches a practice. @sec-plumbing sets the nine
+systems out side by side. #cite(<mesh-service>, <spine-futures>)
 
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against
@@ -394,6 +427,158 @@ failed in public.
 Single vendors, single databases and single laboratories are single
 points of failure. Each incident hit one organisation and stopped
 clinical work everywhere its systems were depended on.
+
+= Stores, indexes and pipes <sec-plumbing>
+The counts in @sec-systems say how many systems there are, not what they
+do. Nine systems carry most of the movement of a patient record in
+England, and each does one of five jobs. A #strong[store] holds the
+record. A #strong[copy] holds some of it nationally. An #strong[index]
+knows where it is. A #strong[viewer] shows it without holding it. A
+#strong[pipe] moves it between holders. Most of the difficulty in this
+subject comes from treating one job as another.
+
+Each system below is described on the same five points: what it
+#emph[stores], what it #emph[accepts], what it #emph[serves], the
+#emph[direction] the data travels in, and whether it holds a #emph[copy]
+or a pointer.
+
+#datatable("data/plumbing.csv", (17%, 28%, 19%, 21%, 15%),
+  caption: [Nine systems, by role. #cite(<pds-service>, <scr-service>,
+  <mesh-service>, <pca-how>, <wayfinder-spec>)])
+
+== The nine
+#strong[EMIS Web.] #emph[Stores] the longitudinal GP record for about
+three practices in five --- roughly 3,700 instances --- covering
+consultations, coded entries, test results, documents and appointments.
+#emph[Accepts] entries from practice staff; transfers by GP2GP when a
+patient changes practice; letters and discharge summaries arriving over
+MESH; pathology results; repeat-prescription requests sent from the App.
+#emph[Serves] the App and PKB through IM1, the SCR by upload, GP Connect,
+e-RS and MESH. #emph[Direction] both. #emph[Copy] none beyond itself:
+it is the system of record, and everything else here derives from it or
+points at it. #cite(<gponline-medicus>, <nhsapp-tech-spec>)
+
+#strong[SystmOne.] #emph[Stores] the same, in one shared database rather
+than a server per practice. TPP puts it at "61 million electronic health
+records", "more than 300,000 users and 7,800 NHS organisations"; it
+covers about two practices in five (roughly 2,500), 24 trusts, and much
+community and mental health care. #emph[Accepts] as EMIS Web.
+#emph[Serves] as EMIS Web, the App reading through IM1. #emph[Direction]
+both. #emph[Copy] none beyond itself: the system of record.
+#cite(<tpp-uk-figures>, <gponline-medicus>, <nhsapp-tech-spec>)
+
+#strong[SCR.] #emph[Stores] a national copy of the parts of the GP record
+a clinician may need in a hurry: current medication, allergies and
+adverse reactions, plus additional information where the patient has
+agreed. Over 96% of people in England have one and a patient may opt out.
+#emph[Accepts] from GP clinical systems, by automatic upload.
+#emph[Serves] clinicians in direct care, through NCRS, trust portals, 111
+and out-of-hours services. #emph[Direction] push in, pull out.
+#emph[Copy] yes: GP data under a controller other than the practice that
+wrote it, kept nationally as a summary and not as the record.
+#cite(<scr-service>, <scr-viewing>)
+
+#strong[PDS.] #emph[Stores] demographics and nothing clinical: NHS
+number, name, address, date of birth, contact details, registered GP and
+nominated pharmacy, across 80 million records, 60 million of them for
+people currently registered with a GP. #emph[Accepts] registrations and
+amendments from practices and trusts, and bulk extracts over PDS MESH.
+#emph[Serves] every other system here, the App and the NHS account.
+#emph[Direction] in by push, out by pull. #emph[Copy] yes, of
+demographics only: it is the national index and the only national
+identifier, with no user interface and no record of care.
+#cite(<pds-service>)
+
+#strong[PCA.] #emph[Stores] record locators, which say which booking
+system knows which NHS number so that it can ask only the relevant ones.
+Appointments, referrals, documents and questionnaires are recorded as
+#emph[transient] in NHS England's specification for the service: they
+pass through and are not kept. #emph[Accepts] from the e-Referral Service
+and from trust booking systems and patient portals. #emph[Serves] the
+NHS App and nothing else --- "the patient-facing Patient Care Aggregator
+API can only be used by our own NHS App". #emph[Direction] pull on
+request, push for locators and notifications. #emph[Copy] no: an index of
+locators. #cite(<pca-how>, <wayfinder-spec>)
+
+A second index is being built for documents. The National Record Locator
+holds a DocumentReference for each shared document --- what it is, who
+holds it and how to fetch it --- so that a consumer can ask what exists
+without the content moving. Under the EPR integration programme a trust
+publishes that pointer, through the Booking and Referral Standard,
+instead of handing over a copy. #cite(<nrl-service>,
+<nhse-epr-integration>)
+
+#strong[NCRS.] #emph[Stores] nothing. It is the viewer over the SCR and
+the other national services, giving a clinician "a quick, secure and
+free to use way ... to access national patient information" in one
+screen instead of five logins. #emph[Accepts] nothing. #emph[Serves]
+clinicians in direct care. #emph[Direction] pull. #emph[Copy] none: a
+viewer, not a holder. #cite(<ncrs-service>)
+
+#strong[MESH.] #emph[Stores] message files in mailboxes until the
+recipient collects them: up to 50GB per file, a non-delivery report to
+the sender if nothing collects them within five days, and delivery
+status the sender can track. #emph[Accepts] any file from any connected
+organisation --- about 22,000 of them, moving about 40 million files a
+month. #emph[Serves] the same. #emph[Direction] push, store and forward.
+#emph[Copy] none: a pipe rather than an archive, and it carries the GP2GP
+transfer of a record between practices, the discharge summary to the
+practice, the pathology result back to the GP and the PDS bulk extract.
+#cite(<mesh-service>, <spine-futures>, <gp2gp>)
+
+Discharge summaries are the one push to be near-universal. The Transfer
+of Care standard for acute inpatient discharge governs "the creation and
+issue of ... discharge documents from acute trusts to GP Practice
+systems", and conformance with it "is a requirement of the NHS Standard
+Contract, Service Condition 11" for every acute trust and independent
+provider of day-case care. The document lands in the GP record, not in
+the patient's App. #cite(<toc-discharge-standard>)
+
+#strong[GP Connect.] #emph[Stores] nothing. It is a set of APIs and a
+mediation service in front of the practice system. #emph[Accepts]
+requests from approved consumers. #emph[Serves] clinicians, through
+Access Record, and patients, through the Patient Facing APIs used by the
+App. #emph[Direction] pull, except for Send Document, which pushes a PDF
+the other way into the practice. #emph[Copy] none: the response is
+assembled from the practice's own system at the time of the call.
+#cite(<nhsdigital-gpconnect>, <gpconnect-pfs>, <gpconnect-send-document>)
+
+#strong[EPS.] #emph[Stores] the prescription and its outcome: items,
+prescriber, nominated dispenser, dispensing status and the token the
+patient presents. NHS England is explicit that it "is not a clinical
+prescribing system", only "responsible for managing the workflow of
+prescriptions from prescribers to dispensers". #emph[Accepts] from
+prescribers in general practice and, increasingly, in hospitals and
+community services.
+#emph[Serves] pharmacy systems, the NHSBSA for payment, and the App for
+status and the barcode. #emph[Direction] push out to the dispenser, pull
+for status. #emph[Copy] the dispense record, which persists because
+payment depends on it; over 95% of prescriptions in England are
+electronic. #cite(<eps-service>, <nhsbsa-gphs>)
+
+== The App is a window, not a copy
+#datatable("data/appcopy.csv", (19%, 34%, 16%, 31%),
+  caption: [What each part of the App shows, and whether a copy is kept.
+  #cite(<nhsapp-tech-spec>, <nhsapp-messaging-privacy>, <pca-how>,
+  <wayfinder-spec>)])
+
+Six of the seven rows are reads. The record is queried, formatted and
+discarded at the end of the request; no screen of the App is a copy of a
+hospital's record or of a practice's. The seventh is a store in its own
+right. The NHS App Messaging Service holds "a secure repository of the
+messages" and keeps them "for as long as your NHS login exists", and NHS
+England is a controller for them. @sec-app says the App holds no patient
+data. That is true of the record and false of the mail.
+
+The distinction matters for rights. A view confers no holding: the letter
+in the App is the trust's letter, in the trust's portal, and it leaves
+the App's view when the trust stops showing it --- which is why the help
+pages tell a patient who cannot find a document to go back to the
+provider, and why some documents show as "unavailable". A copy does
+confer a holding. Three of them are national: the SCR, the EPS dispense
+record and the message inbox. Each is held by an organisation other than
+the one that wrote it, and a subject access request lies against that
+holder as well.
 
 = The devolved nations <sec-nations>
 The counts above are England's. The same problems --- many systems,
@@ -690,7 +875,9 @@ Within England, clinicians have had aggregated views of the data for
 years: the SCR nationally (96% of people, GP-sourced) and shared care
 records regionally. Patients have prospective GP entries in the App
 and, in secondary care, whatever their local trust has chosen to
-build. A patient-held aggregate exists commercially --- PKB, with 8
+build. Nothing the App shows in secondary care is a copy of a hospital
+record, and the only content the App stores is the messages sent to it.
+A patient-held aggregate exists commercially --- PKB, with 8
 million registered and the patient controlling the sharing --- but it
 reaches only the organisations that pay for it. The rights regime
 matches the storage: Article 15 runs against each controller, with no
