@@ -83,7 +83,7 @@ comments on this note.
 | **The maintenance count.** "Nine systems carry most of the movement" | Becomes false the moment a system is added or merged | "System responsibilities: a store holds the record, a copy holds some of it nationally, …" |
 | **The characterisation of a number.** "The figure is a floor rather than a total, because … are not counted" | Qualifies the figure instead of stating its scope; the reader has to work out what is in it | "… are not counted in these figures": name the excluded set, and let the number stand |
 | **The interrogative opener in a caption or heading.** "Where the record sits, and for how long." | Reads as a question the section then answers; "where" plus a vague verb ("sits") carries less than the noun | "Location and retention of GP records": subject first, noun phrase |
-| **The meta-sentence.** "This document answers the following questions, in order" *(history)* | Announces structure the headings already show | "This document addresses the following questions" |
+| **The meta-sentence.** "This document answers the following questions, in order" *(history)* | Announces structure the headings already show | "This document addresses the following questions", once, in About, where it is a list of contents by other means |
 | **The flourish in a title.** "What this adds up to" *(history)* | Summary dressed as a conclusion | "Summary" |
 | **The flat legal claim.** "cannot lawfully answer as controller" *(history)* | Stronger than the evidence supports | "In the typical processor arrangement the supplier owes the patient no freestanding duty … though controller status is decided case by case" |
 | **The unhelpful hedge.** "may potentially", "can often" | Not falsifiable, so not checkable | Say when, how many, or under which condition. If unknown, say unknown |
@@ -91,7 +91,7 @@ comments on this note.
 | **"It is worth noting", "Importantly", "Crucially", "Notably"** | Tells the reader what to feel | Delete. If the sentence matters, it matters without the flag |
 | **"ecosystem", "journey", "delve", "unpack", "harness", "leverage", "robust", "at scale"** | Imported vocabulary; each one displaces a concrete word | Name the systems, the number, the mechanism |
 | **"not just X but Y"** | Same as the reversal, in list form | State Y |
-| **Rhetorical questions** | The document asks questions only in the Scope, where they are real | State the answer |
+| **Rhetorical questions** | The document asks questions only in About, where they are a contents list and are answered in order | State the answer |
 | **The summary of the summary.** "In conclusion, X, Y and Z" | Repeats the section the reader just read | Delete, or leave one sentence that adds a fact |
 | **Metaphor in the text.** postbox, switchboard, whiteboard, filing cabinet | Useful in conversation; in the note it substitutes for the mechanism | Describe the mechanism, then the reader can invent the metaphor |
 | **Personification with a verb of intent.** "the system wants", "the platform decides" | Hides who decided | Name the organisation or the rule |
@@ -109,6 +109,10 @@ with an actor and a number.
   definition paragraph.
 - Table captions are noun phrases, no colon: "Location and retention of
   GP records."
+- About is passed to the report template as `about:` and set on the title
+  page, which then breaks to the contents. Its heading is `outlined:
+  false`, so it is not listed in the contents. The parameter name and the
+  heading text are the same word; rename both or neither.
 - Numbers under ten spelled out when they are counts of things in prose;
   figures for measurements, money and years.
 - A five-field pattern for system descriptions (*Stores*, *Accepts*,

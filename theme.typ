@@ -16,7 +16,7 @@
   else { ks.map(k => base-cite(k)).join([, ]) }
 }
 
-#let report(title: "", author: "", date: "", body) = {
+#let report(title: "", author: "", date: "", about: none, body) = {
   set document(title: title, author: author)
 
   set page(
@@ -61,7 +61,8 @@
   // a long table is pushed whole to the next page and strands its caption.
   show table: set block(breakable: true)
 
-  // Title page, with the contents on the same page.
+  // Title page: title, author, date and About, then the contents on their
+  // own page.
   v(5em)
   align(center)[
     #text(font: sans, size: 18pt, weight: "bold")[#title]
@@ -73,6 +74,13 @@
     #text(size: 11.5pt, fill: luma(70))[#date]
   ]
   v(4em)
+
+  // About carries its own heading and is set on the title page, which then
+  // breaks to the contents.
+  if about != none {
+    about
+  }
+  pagebreak()
 
   outline(
     title: text(font: sans, size: 13pt, weight: "bold")[Contents],

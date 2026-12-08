@@ -16,23 +16,24 @@
   title: "Research on Patient Records in the NHS",
   author: "TCC",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
+  about: [
+    #heading(numbering: none, outlined: false)[About]
+    This document addresses the following questions:
+
+    + What is in the NHS App, and where does the data come from?
+    + What rights do patients have to see their data?
+    + What are the major systems holding patient records today?
+    + How many systems are there? Products? Instances?
+    + How does data move between them, and where are the copies kept?
+    + What are the differences among the devolved nations?
+    + What are the obligations of the providers?
+    + What are the relevant standards?
+    + What are the recent and current initiatives?
+
+    Health and social care is devolved; access law is UK-wide, but the
+    systems are not. England is covered in the most detail.
+  ],
 )
-
-#heading(numbering: none)[Scope]
-This document addresses the following questions:
-
-+ What is in the NHS App, and where does the data come from?
-+ What rights do patients have to see their data?
-+ What are the major systems holding patient records today?
-+ How many systems are there? Products? Instances?
-+ How does data move between them, and where are the copies kept?
-+ What are the differences among the devolved nations?
-+ What are the obligations of the providers?
-+ What are the relevant standards?
-+ What are the recent and current initiatives?
-
-Health and social care is devolved; access law is UK-wide, but the systems
-are not. England is covered in the most detail.
 
 = The NHS App <sec-app>
 The NHS App is a front-end. It holds no clinical record of its own: it
