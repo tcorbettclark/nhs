@@ -634,8 +634,7 @@ one screen instead of five logins. #emph[Accepts] nothing. #emph[Serves]
 clinicians in direct care. #emph[Direction] pull. #emph[Copy] none: a
 portal, not a holder. #cite(<ncrs-service>)
 
-The App reads rather than holds. @sec-app-sources sets out where each
-screen comes from: eight of the nine rows leave no copy in the App,
+@sec-app-sources sets out where each screen comes from: eight of the nine rows leave no copy in the App,
 because the record is queried, formatted and discarded at the end of the
 request, and no screen of the App is a copy of a hospital's record or of a
 practice's. The ninth is a store in its own right. The NHS App Messaging Service holds "a secure repository of the

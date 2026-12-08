@@ -26,6 +26,41 @@ Read this before changing `main.typ`, `refs.yml` or `data/*.csv`.
 - Sentence-initial "But" and "And" are fine. The document uses them.
 - A section can be one paragraph. A paragraph can be one sentence.
 
+## Prose & Style Constraints
+
+Rules for new prose. The table after them gives the failures actually
+seen in this repository.
+
+1. **Zero throat-clearing:** Start sentence 1 with the core answer or
+   claim. Cut meta-openers ("Here is...", "It is important to note...",
+   "In today's landscape...").
+2. **Ban negative parallelism:** Never define something by rejecting a
+   strawman first ("It's not about X; it's about Y" or "This isn't just
+   A—it's B"). State what it is directly.
+3. **Break the metronome:** Vary sentence length deliberately. Follow a
+   long, multi-clause explanation with a blunt 4–6 word sentence. Never
+   stack three parallel fragments in a row.
+4. **Cut participial tack-ons:** Do not end declarative sentences with
+   trailing "-ing" clauses that assert significance (e.g., "...
+   underscoring the importance of...", "...paving the way for...").
+5. **Show mechanism, ban significance claims:** Never assert that
+   something is "crucial," "vital," "key," or "a testament to." State the
+   concrete causal effect instead.
+6. **No rhetorical scaffolding:** Do not use rhetorical questions to
+   transition between paragraphs, and do not announce your own candor
+   ("Honestly,", "To be clear,").
+7. **Punctuation discipline:** Avoid em-dashes for dramatic pauses and
+   mid-sentence colons used for theatrical reveals. Use periods, commas,
+   or parentheses.
+8. **Zero-fluff endings:** Stop when the final point is made. Never add a
+   concluding summary paragraph starting with "In summary,", "Ultimately,"
+   or "Moving forward."
+
+Local calibration: the note uses `---` for appositive asides ("...the
+SCR --- 96% of people, GP-sourced --- and shared care records..."). That
+is not a dramatic pause, but keep it to one or two a page. Quotations
+keep the punctuation of their source.
+
 ## Tells to avoid
 
 This is the list of habits to watch for, with the replacement. Examples
