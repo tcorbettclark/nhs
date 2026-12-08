@@ -234,24 +234,30 @@ API management platform, which handles authentication with NHS login,
 and third-party services send messages through the NHS App API, which is
 how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
 
-== Limits of the App <sec-app-limits>
-#strong[GP appointments.] A practice decides which appointments to make
-available to App users, so the list differs from practice to practice.
-#cite(<nhsapp-tech-spec>)
+== What is not in the App <sec-app-limits>
+#strong[Hospital records.] The App does not show them. A letter or a
+questionnaire appears only when the trust publishes it, and then as a link
+to the trust's portal; the document stays there.
+#cite(<nhsapp-documents>, <nhse-epr-integration>)
+
+#strong[The older GP record.] The App shows entries added after the
+practice switched access on. It shows nothing from before that date unless the
+patient asks for the detailed coded record; the practice then sets what it
+contains.
+#cite(<gp-records-app>, <nhsapp-tech-spec>)
+
+#strong[Mental health records.] A mental health trust joins the App the
+same way an acute trust does. Of the 149 trusts live with some feature in
+April 2026, 14 were mental health trusts.
+#cite(<nhsapp-ra-newsletter-apr26>)
 
 #strong[Prescription tracking.] 3,376 pharmacy sites were live with the
-national tracking service in October 2026, 32% of the total. A site
-outside it shows the request and not how far the request has got.
-#cite(<nhsapp-stats-oct26>)
+national tracking service in October 2026, 32% of the total. The rest had
+no tracking. #cite(<nhsapp-stats-oct26>)
 
 #strong[Vaccination booking.] The App stopped taking COVID-19 and flu
 vaccination bookings in September 2026. NHS England has published no
 reason. #cite(<nhsapp-release-notes>)
-
-#strong[Desktop.] Some features of the mobile app are absent from the
-browser version, among them the ones that use the device: biometric
-login, notifications and the camera at registration.
-#cite(<nhsapp-tech-spec>)
 
 == Release history <sec-app-history>
 The App was in private beta by September 2018 and in the Apple and
@@ -544,9 +550,8 @@ twenty categories with four to eight products each --- deployed around
 
 == Outages and ransomware attacks
 - In August 2022, ransomware at Advanced --- whose products include the
-  CareNotes EPR in @sec-epr-table --- took hosted NHS software offline.
-  111 call handlers were reduced to "pen and paper", and data theft was
-  later confirmed. #cite(<register-advanced>, <cw-advanced>)
+  CareNotes EPR in @sec-epr-table --- took hosted NHS software offline,
+  including 111, and data was stolen. #cite(<cw-advanced>)
 - On 4 November 2024, an EMIS outage left practices on a system used at
   "more than half of practices across the country" unable to see records
   or book appointments; one GP described "a recurrent issue, with the

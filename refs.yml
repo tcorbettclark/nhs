@@ -95,7 +95,7 @@ govuk-duaa:
   author: "GOV.UK"
   title: "Data (Use and Access) Act 2025: data protection and privacy changes"
   date: 2025-06-27
-  url: "https://www.gov.uk/government/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes"
+  url: "https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes"
 
 ico-guide-subject-access:
   type: Web
@@ -382,13 +382,6 @@ bbc-15-logins:
   title: "'Outdated' IT leaves NHS staff with 15 different computer logins"
   date: 2020-01-04
   url: "https://www.bbc.co.uk/news/health-50972123"
-
-register-advanced:
-  type: Web
-  author: "The Register"
-  title: "Major outage at IT service provider that hosts NHS 111"
-  date: 2022-08-05
-  url: "https://www.theregister.com/on-prem/2022/08/05/major-outage-at-it-service-provider-that-hosts-nhs-111/"
 
 cw-advanced:
   type: Web
@@ -861,7 +854,7 @@ nhse-epr-integration:
   type: Web
   author: "NHS England Digital"
   title: "EPR integration with the NHS App"
-  url: "https://github.com/NHSDigital/nhse-epr-integration"
+  url: "https://web.archive.org/web/20260502004935/https://github.com/NHSDigital/nhse-epr-integration"
 
 gpconnect-pfs:
   type: Web
