@@ -55,6 +55,13 @@ seen in this repository.
 8. **Zero-fluff endings:** Stop when the final point is made. Never add a
    concluding summary paragraph starting with "In summary,", "Ultimately,"
    or "Moving forward."
+9. **Report what a count includes, not what kind of number it is:** Never
+   call a figure "a floor", "a minimum", "conservative", "an
+   underestimate" or "approximate" as a way of qualifying it. State what
+   is counted and what is excluded: "Systems without a Spine connection
+   are not counted in these figures", not "The figure is a floor rather
+   than a total, because ... are not counted". The characterisation is
+   something the reader has to decode; the exclusion is the content.
 
 Local calibration: the note uses `---` for appositive asides ("...the
 SCR --- 96% of people, GP-sourced --- and shared care records..."). That
@@ -74,6 +81,7 @@ comments on this note.
 | **The opinion in a heading.** "The systems that matter" | The document does not have opinions about importance; it has a scope | "The major systems", or name the set: "Stores, copies, indexes, pipes and portals" |
 | **The inflated title.** "The specifications these are built to" | Grand; describes the author's arrangement of the material, not the material | "Relevant specifications" |
 | **The maintenance count.** "Nine systems carry most of the movement" | Becomes false the moment a system is added or merged | "System responsibilities: a store holds the record, a copy holds some of it nationally, …" |
+| **The characterisation of a number.** "The figure is a floor rather than a total, because … are not counted" | Qualifies the figure instead of stating its scope; the reader has to work out what is in it | "… are not counted in these figures": name the excluded set, and let the number stand |
 | **The interrogative opener in a caption or heading.** "Where the record sits, and for how long." | Reads as a question the section then answers; "where" plus a vague verb ("sits") carries less than the noun | "Location and retention of GP records": subject first, noun phrase |
 | **The meta-sentence.** "This document answers the following questions, in order" *(history)* | Announces structure the headings already show | "This document addresses the following questions" |
 | **The flourish in a title.** "What this adds up to" *(history)* | Summary dressed as a conclusion | "Summary" |
@@ -149,4 +157,5 @@ with an actor and a number.
 - No adjective that is not measured.
 - No sentence that exists only to introduce the next sentence.
 - Counts are absent or derived from a cited table.
+- No figure is called a floor, a minimum or an estimate; its exclusions are named.
 - `typst compile main.typ` exits clean.

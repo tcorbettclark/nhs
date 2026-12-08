@@ -313,10 +313,9 @@ The system count has grown by half again since 2016 (28,000 to
 
 Those systems comprise roughly 6,215 practice-level instances,
 209--214 trust-level EPR instances, and further community, mental health,
-ambulance, hospice, dentistry and optometry systems. The figure is a
-floor rather than a total, because systems without a Spine connection,
-including local departmental tools, spreadsheets, imaging archives and
-rota systems, are not counted.
+ambulance, hospice, dentistry and optometry systems. Systems without a Spine connection, including local departmental tools,
+spreadsheets, imaging archives and rota systems, are not counted in
+these figures.
 
 England had 10,388 community pharmacies
 open at 31 March 2026 --- each one a Spine-connected organisation, since
@@ -389,7 +388,7 @@ trusts (91%) with an active EPR, and Future Health Intelligence puts the
 acute figure at 94%. #cite(<bbh-foi-epr>, <dhn-94pc>, <fhi-epr-snapshot>)
 
 The trust total varies with source (209, 214, 208, 203) because of
-mergers and reconfiguration, so any single denominator is approximate.
+mergers and reconfiguration.
 
 == Community and mental health
 SystmOne is used well beyond general practice. TPP claims its systems
@@ -426,8 +425,7 @@ the register tracks around 20 product categories per trust.
 - #strong[Diagnostic order communications]
 - #strong[Ophthalmology EPR] --- ophthalmology electronic patient record
 
-Combining the two gives an order-of-magnitude estimate of around a
-hundred distinct products --- about 20 categories with four to eight
+Combining the two gives around a hundred distinct products --- about 20 categories with four to eight
 products each --- deployed around 44,000 times across 26,000
 organisations. No published count exists.
 #cite(<techregister-epr-list>, <techregister>)
