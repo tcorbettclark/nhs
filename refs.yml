@@ -880,3 +880,22 @@ im1-standards:
   author: "NHS England Digital"
   title: "Interface Mechanism 1 API standards"
   url: "https://digital.nhs.uk/developer/api-catalogue/interface-mechanism-1-standards"
+
+nhsapp-api:
+  type: Web
+  author: "NHS England Digital"
+  title: "NHS App API"
+  date: 2025-09-30
+  url: "https://digital.nhs.uk/developer/api-catalogue/nhs-app"
+
+eps-tracker-api:
+  type: Web
+  author: "NHS England Digital"
+  title: "Electronic Prescription Service Tracker - REST API"
+  url: "https://digital.nhs.uk/developer/api-catalogue/spine-electronic-prescription-service-tracker-rest"
+
+im1-mechanisms:
+  type: Web
+  author: "NHS England Digital"
+  title: "Interface mechanisms guidance"
+  url: "https://digital.nhs.uk/services/digital-services-for-integrated-care/im1-pairing-integration/interface-mechanisms-guidance"

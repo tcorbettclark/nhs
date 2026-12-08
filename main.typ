@@ -37,7 +37,7 @@ are not. England is covered in the most detail.
 = The NHS App <sec-app>
 The NHS App is a front-end. It holds no clinical record of its own: it
 renders data from other systems behind an NHS login, reading GP systems
-through IM1 and national services hosted on the Spine, and it keeps only
+directly and national services hosted on the Spine, and it keeps only
 the messages sent to it. Patients see a subset of their record.
 
 What they see depends on their trust as well as their practice. In April
@@ -86,12 +86,18 @@ has risen from 73% in 2011 as competitors were squeezed out; Vision
 (Cegedim), once the third major system, was down to nine practices
 (0.1% of the total) by 2024. #cite(<bjgp-ehr-market>, <nhs-spine>)
 
-The App reads that record through #strong[IM1], the direct supplier
-interface, for practices on either of the two. Practices on Medicus ---
-the first new entrant, approved in June 2025 --- are served through the
-GP Connect Patient Facing APIs instead, which NHS England restricts to
-new market entrants and which are "in use with the NHS App as the
-consumer". #cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>)
+The App reads that record through #strong[IM1], #emph[Interface
+Mechanism 1]: the supplier's own interface into its system, specified
+under the Digital Care Services framework that replaced GP Systems of
+Choice (GPSoC) in 2020.
+There is no single national endpoint. Each supplier publishes its own, a
+consumer application pairs with each one separately, and each practice
+authorises the pairing locally --- which is why access is arranged
+practice by practice. Practices on Medicus --- the first new entrant,
+approved in June 2025 --- are served through the GP Connect Patient
+Facing APIs instead, which NHS England restricts to new market entrants
+and which are "in use with the NHS App as the consumer".
+#cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>, <im1-mechanisms>)
 
 == Secondary care
 #datatable("data/hospital.csv", (20%, 38%, 19%, 23%),
@@ -99,15 +105,15 @@ consumer". #cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>)
   the copy sits. #cite(<nhsapp-documents>, <nhsapp-appointments>,
   <pca-how>, <icb-westnorthlondon>, <glos-portal>)])
 
-Two of those rows are not reads of a hospital record. Appointments,
-referrals and waiting lists come from the e-Referral Service and the
-Patient Care Aggregator: the App asks, the aggregator asks the trust's
-booking system, the answers are merged and returned, and the merged
-answer is not kept. Letters and questionnaires work the same way --- the
-aggregator returns a flag and a link, and the App opens the trust's
-patient portal, which is where the letter actually sits. The hospital's
-record itself does not appear in the App at any point.
-#cite(<pca-how>, <wayfinder-spec>, <nhsapp-documents>)
+Two of those rows are not reads of a hospital record. Appointments and
+referrals come from the e-Referral Service (e-RS) and the Patient Care
+Aggregator (PCA), which asks the trust's booking system, merges the
+answers and keeps none of them. Waiting-list positions and estimated waits come from
+a national store built from trusts' statutory returns, so those are a
+copy rather than a query. Letters and questionnaires work the same way:
+the aggregator returns a flag and a link, and the App opens the trust's
+portal, where the letter sits. The hospital's record itself never appears
+in the App. #cite(<pca-how>, <wayfinder-spec>, <nhsapp-documents>)
 
 == National data (the Spine)
 The Spine "provides a hosting platform for critical national services,
@@ -129,11 +135,42 @@ use way for health and care workers to access national patient
 information". #cite(<ncrs-service>) None of this is what patients see
 in the App.
 
-MESH is the fourth kind of service on the Spine: neither a store nor a
+Message Exchange for Social Care and Health (MESH) is the fourth kind of
+service on the Spine: neither a store nor a
 viewer but the transport between them, carrying about 40 million files a
 month between more than 22,000 organisations, and the mechanism by which
-a discharge summary reaches a practice. @sec-plumbing sets the nine
-systems out side by side. #cite(<mesh-service>, <spine-futures>)
+a discharge summary reaches a practice. @sec-plumbing sets the systems out side by side. #cite(<mesh-service>, <spine-futures>)
+
+== Where each screen comes from <sec-app-sources>
+#datatable("data/appsources.csv", (18%, 32%, 20%, 30%),
+  caption: [What the App shows, where it comes from, and whether a copy is
+  kept. #cite(<nhsapp-tech-spec>, <nhsapp-documents>, <pca-how>)])
+
+The App is not one feed. It has about twenty integrations, and they
+arrive in four ways.
+
+- #strong[API, rendered in the App.] The App calls the NHS API platform,
+  which calls the producer, with the NHS login ID token as the claim, and
+  formats the answer for the screen.
+- #strong[API, direct to the supplier.] The GP record, its documents, test
+  results, appointments and prescription requests go through IM1 to the
+  practice's system, with the NHS login credentials handed over.
+- #strong[Embedded web application.] The App frames another
+  organisation's site and signs the patient in once through NHS login. The
+  data never passes through the App.
+- #strong[Link out.] The App opens a browser window.
+
+Most of the App is the last two kinds. Health information, service search,
+111, online consultation, vaccination booking, the national data opt-out,
+Be Part of Research, the proxy-application pilot and the Digital Health
+Check are other people's web pages, embedded or opened in a browser. Only
+the two API routes put NHS data on a screen the App controls.
+
+Two absences are worth stating. The SCR and NCRS are clinician-facing and
+have no patient route, so a medication list in the App came from the
+practice's system rather than from the national summary. The Federated
+Data Platform appears only as a destination: the App sends anonymised
+analytics to it.
 
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against
@@ -145,14 +182,16 @@ access.
 personal information a health and care organisation holds about you."
 #cite(<sar-patients>)
 
-#strong[Legal basis.] The right derives from UK GDPR Article 15 and the
-Data Protection Act 2018. #cite(<sar-nhsengland>, <ico-health-info>)
+#strong[Legal basis.] The right derives from the UK General Data
+Protection Regulation (UK GDPR), Article 15, and the Data Protection
+Act 2018. #cite(<sar-nhsengland>, <ico-health-info>)
 
 #strong[Practical terms.] Access is normally free, must be answered
 within one calendar month, and can be extended by two further months for
 complex requests. #cite(<ico-getting-copies>, <ashfords-duaa>)
 
-#strong[Exemptions.] The ICO recognises an exemption where disclosure
+#strong[Exemptions.] The Information Commissioner's Office (ICO)
+recognises an exemption where disclosure
 "would likely cause serious harm to the physical or mental health of any
 person". This is the #strong[serious harm test], available only to
 health professionals or to those under their direction. There are
@@ -192,13 +231,14 @@ implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
 
 = Major systems holding patient data today <sec-systems>
 == Why the landscape looks like this
-The concentration has a history. The National Programme for IT,
-launched in 2002, was "designed to reform the way the NHS in England
+The concentration has a history. The National Programme for IT
+(NPfIT), launched in 2002, was "designed to reform the way the NHS in England
 uses information" through centrally specified systems bought under a
 small number of large contracts. #cite(<pac-npfit>) It was dismantled
 in 2011 having cost over £10 billion, and was described as "the
 biggest IT failure ever seen". #cite(<pac-npfit>, <guardian-npfit>)
-The programme's EPR products are still visible: Lorenzo, NPfIT-era
+The programme's electronic patient record (EPR) products are still
+visible: Lorenzo, NPfIT-era
 and "famously delayed", remains in eight trusts (@sec-epr-table). The
 national initiatives at the end of this note, by contrast, are all
 built to sit above existing systems rather than replace them.
@@ -346,7 +386,7 @@ in June 2025 and then ran at four sites covering 42,000 patients.
   Integrated Care 5, Children's 3, Women's and Children's 1, Women's 1
   (total 209).
 
-6B's FOI- and news-derived list covers "all 214 NHS Trusts in England
+6B's Freedom of Information (FOI) and news-derived list covers "all 214 NHS Trusts in England
 and the Electronic Patient Record (EPR) they have implemented (as of
 February 2026)". #cite(<epr-list-6b>)
 
@@ -428,32 +468,33 @@ Single vendors, single databases and single laboratories are single
 points of failure. Each incident hit one organisation and stopped
 clinical work everywhere its systems were depended on.
 
-= Stores, indexes and pipes <sec-plumbing>
+= Stores, copies, indexes, pipes and portals <sec-plumbing>
 The counts in @sec-systems say how many systems there are, not what they
-do. Nine systems carry most of the movement of a patient record in
-England, and each does one of five jobs. A #strong[store] holds the
-record. A #strong[copy] holds some of it nationally. An #strong[index]
-knows where it is. A #strong[viewer] shows it without holding it. A
-#strong[pipe] moves it between holders. Most of the difficulty in this
-subject comes from treating one job as another.
+do.
 
-Each system below is described on the same five points: what it
-#emph[stores], what it #emph[accepts], what it #emph[serves], the
-#emph[direction] the data travels in, and whether it holds a #emph[copy]
-or a pointer.
+#strong[System responsibilities:] a store holds the record, a copy
+holds some of it nationally, an index knows where it is, a pipe moves it
+between holders, and a portal shows it to a person.
 
-#datatable("data/plumbing.csv", (17%, 28%, 19%, 21%, 15%),
-  caption: [Nine systems, by role. #cite(<pds-service>, <scr-service>,
-  <mesh-service>, <pca-how>, <wayfinder-spec>)])
+Each system is described once, under its responsibility, on the same five
+points: what it #emph[stores], what it #emph[accepts], what it
+#emph[serves], the #emph[direction] the data travels in, and whether it
+holds a #emph[copy] or a pointer. One appears twice: EPS, because it
+leaves a dispense record behind.
 
-== The nine
+== Stores and copies
+Two systems hold the record.
+#datatable("data/stores.csv", (14%, 40%, 14%, 18%, 14%),
+  caption: [Location and retention of GP records.
+  #cite(<records-retention>, <gponline-medicus>, <tpp-uk-figures>)])
+
 #strong[EMIS Web.] #emph[Stores] the longitudinal GP record for about
 three practices in five --- roughly 3,700 instances --- covering
 consultations, coded entries, test results, documents and appointments.
 #emph[Accepts] entries from practice staff; transfers by GP2GP when a
 patient changes practice; letters and discharge summaries arriving over
 MESH; pathology results; repeat-prescription requests sent from the App.
-#emph[Serves] the App and PKB through IM1, the SCR by upload, GP Connect,
+#emph[Serves] the App through IM1, the SCR by upload, GP Connect,
 e-RS and MESH. #emph[Direction] both. #emph[Copy] none beyond itself:
 it is the system of record, and everything else here derives from it or
 points at it. #cite(<gponline-medicus>, <nhsapp-tech-spec>)
@@ -467,6 +508,11 @@ community and mental health care. #emph[Accepts] as EMIS Web.
 both. #emph[Copy] none beyond itself: the system of record.
 #cite(<tpp-uk-figures>, <gponline-medicus>, <nhsapp-tech-spec>)
 
+Three national services hold copies of parts of it.
+#datatable("data/copies.csv", (16%, 34%, 20%, 18%, 12%),
+  caption: [National services that hold part of the record.
+  #cite(<scr-service>, <eps-service>, <nhsapp-messaging-privacy>)])
+
 #strong[SCR.] #emph[Stores] a national copy of the parts of the GP record
 a clinician may need in a hurry: current medication, allergies and
 adverse reactions, plus additional information where the patient has
@@ -477,6 +523,15 @@ and out-of-hours services. #emph[Direction] push in, pull out.
 #emph[Copy] yes: GP data under a controller other than the practice that
 wrote it, kept nationally as a summary and not as the record.
 #cite(<scr-service>, <scr-viewing>)
+
+The inbox and the dispense record are described elsewhere: the inbox in
+@sec-portals, the dispense record with the pipes in @sec-pipes.
+
+== Indexes
+An index holds no record. It holds the fact that one exists, and where.
+#datatable("data/indexes.csv", (12%, 40%, 24%, 24%),
+  caption: [What each index points at, and what it never holds.
+  #cite(<pds-service>, <pca-how>, <wayfinder-spec>, <nrl-service>)])
 
 #strong[PDS.] #emph[Stores] demographics and nothing clinical: NHS
 number, name, address, date of birth, contact details, registered GP and
@@ -508,12 +563,33 @@ publishes that pointer, through the Booking and Referral Standard,
 instead of handing over a copy. #cite(<nrl-service>,
 <nhse-epr-integration>)
 
-#strong[NCRS.] #emph[Stores] nothing. It is the viewer over the SCR and
-the other national services, giving a clinician "a quick, secure and
-free to use way ... to access national patient information" in one
-screen instead of five logins. #emph[Accepts] nothing. #emph[Serves]
-clinicians in direct care. #emph[Direction] pull. #emph[Copy] none: a
-viewer, not a holder. #cite(<ncrs-service>)
+== Pipes <sec-pipes>
+#datatable("data/pipes.csv", (14%, 30%, 18%, 22%, 16%),
+  caption: [What each pipe carries, and whether it keeps it.
+  #cite(<im1-standards>, <mesh-service>, <gpconnect-pfs>, <eps-service>)])
+
+#strong[IM1.] #emph[Stores] nothing; it is the supplier's own interface into
+the system that does. #emph[Accepts] requests from a consumer application
+that has paired with that supplier and been assured --- the Pairing
+Integration Pack is supplier-specific, and the practice authorises the
+pairing locally. #emph[Serves] patient-facing applications through its
+Patient suite, and practice-side products through Transaction and Bulk;
+EMIS adds a Partner API. #emph[Direction] pull, with write paths in the
+Patient and Transaction suites --- booking, repeat requests, filing a
+document. #emph[Copy] none: the Patient API "cannot be used by the
+consuming system to view, retain, cache, analyse, process, or store any of
+the data displayed to the user". #cite(<im1-standards>, <im1-mechanisms>)
+
+#strong[GP Connect.] #emph[Stores] nothing. It is the national counterpart
+to IM1: a set of APIs and a mediation service in front of the same
+practice system, so that a consumer integrates once rather than once per
+supplier. #emph[Accepts] requests from approved consumers. #emph[Serves]
+clinicians, through Access Record, and patients, through the Patient
+Facing APIs used by the App. #emph[Direction] pull, except for Send
+Document, which pushes a PDF the other way into the practice. #emph[Copy]
+none: the response is assembled from the practice's own system at the
+time of the call. #cite(<nhsdigital-gpconnect>, <gpconnect-pfs>,
+<gpconnect-send-document>)
 
 #strong[MESH.] #emph[Stores] message files in mailboxes until the
 recipient collects them: up to 50GB per file, a non-delivery report to
@@ -534,41 +610,45 @@ Contract, Service Condition 11" for every acute trust and independent
 provider of day-case care. The document lands in the GP record, not in
 the patient's App. #cite(<toc-discharge-standard>)
 
-#strong[GP Connect.] #emph[Stores] nothing. It is a set of APIs and a
-mediation service in front of the practice system. #emph[Accepts]
-requests from approved consumers. #emph[Serves] clinicians, through
-Access Record, and patients, through the Patient Facing APIs used by the
-App. #emph[Direction] pull, except for Send Document, which pushes a PDF
-the other way into the practice. #emph[Copy] none: the response is
-assembled from the practice's own system at the time of the call.
-#cite(<nhsdigital-gpconnect>, <gpconnect-pfs>, <gpconnect-send-document>)
-
 #strong[EPS.] #emph[Stores] the prescription and its outcome: items,
 prescriber, nominated dispenser, dispensing status and the token the
 patient presents. NHS England is explicit that it "is not a clinical
 prescribing system", only "responsible for managing the workflow of
 prescriptions from prescribers to dispensers". #emph[Accepts] from
 prescribers in general practice and, increasingly, in hospitals and
-community services.
-#emph[Serves] pharmacy systems, the NHSBSA for payment, and the App for
-status and the barcode. #emph[Direction] push out to the dispenser, pull
-for status. #emph[Copy] the dispense record, which persists because
-payment depends on it; over 95% of prescriptions in England are
-electronic. #cite(<eps-service>, <nhsbsa-gphs>)
+community services. #emph[Serves] pharmacy systems, the NHSBSA for
+payment, and the App for status and the barcode. #emph[Direction] push
+out to the dispenser, pull for status. #emph[Copy] the dispense record,
+which persists because payment depends on it; over 95% of prescriptions
+in England are electronic. #cite(<eps-service>, <nhsbsa-gphs>)
 
-== The App is a window, not a copy
-#datatable("data/appcopy.csv", (19%, 34%, 16%, 31%),
-  caption: [What each part of the App shows, and whether a copy is kept.
-  #cite(<nhsapp-tech-spec>, <nhsapp-messaging-privacy>, <pca-how>,
-  <wayfinder-spec>)])
+== Portals <sec-portals>
+A portal renders other systems' data for a person. Two are described here,
+and neither adds a copy of the record: NCRS for clinicians, the NHS App
+for patients. A trust's patient engagement portal is a third kind, and it
+does hold the letters it is sent.
 
-Six of the seven rows are reads. The record is queried, formatted and
-discarded at the end of the request; no screen of the App is a copy of a
-hospital's record or of a practice's. The seventh is a store in its own
-right. The NHS App Messaging Service holds "a secure repository of the
+#strong[NCRS.] #emph[Stores] nothing. It gives a clinician "a quick,
+secure and free to use way ... to access national patient information" in
+one screen instead of five logins. #emph[Accepts] nothing. #emph[Serves]
+clinicians in direct care. #emph[Direction] pull. #emph[Copy] none: a
+portal, not a holder. #cite(<ncrs-service>)
+
+The App reads rather than holds. @sec-app-sources sets out where each
+screen comes from: eight of the nine rows leave no copy in the App,
+because the record is queried, formatted and discarded at the end of the
+request, and no screen of the App is a copy of a hospital's record or of a
+practice's. The ninth is a store in its own right. The NHS App Messaging Service holds "a secure repository of the
 messages" and keeps them "for as long as your NHS login exists", and NHS
-England is a controller for them. @sec-app says the App holds no patient
-data. That is true of the record and false of the mail.
+England is a controller for them; the NHS App API is how a sender reaches
+it. #cite(<nhsapp-messaging-privacy>, <nhsapp-api>) @sec-app says the App
+holds no patient data. That is true of the record and false of the mail.
+
+The same rule is written into the interface the App uses. Under IM1, a
+consuming application "cannot be used ... to view, retain, cache, analyse,
+process, or store any of the data displayed to the user". The restriction
+is contractual as well as architectural.
+#cite(<im1-mechanisms>)
 
 The distinction matters for rights. A view confers no holding: the letter
 in the App is the trust's letter, in the trust's portal, and it leaves
@@ -579,6 +659,38 @@ confer a holding. Three of them are national: the SCR, the EPS dispense
 record and the message inbox. Each is held by an organisation other than
 the one that wrote it, and a subject access request lies against that
 holder as well.
+
+== Relevant specifications <sec-interfaces>
+A standard says what a record must contain and how it is encoded
+(@sec-standards). An interface specification says how one system asks
+another for something. Most of these specifications are Fast Healthcare Interoperability
+Resources (FHIR) APIs. They are published in three places --- the API
+catalogue for interfaces, the Standards Directory for mandated standards,
+and programme papers for architecture --- and which of the three a claim
+rests on decides how much weight it will bear.
+
+#datatable("data/interfaces.csv", (34%, 44%, 22%), bold-first: false,
+  caption: [Specifications behind the systems in this section.
+  #cite(<nhsdigital-api-catalogue>, <standards-directory>)])
+
+One programme paper does more work in this note than the rest. The
+Technical Specification for NHS Wayfinder Services, v6.0, approved on
+19 June 2025, sets out the logical architecture, the data exchanged and
+the security of the Patient Care Aggregator and its reporting service. It
+is marked OFFICIAL and partly redacted, it names its reviewers by role
+--- cyber security, information governance, legal --- and it is the only
+public document I found that states, flow by flow, whether data is stored
+in a database, held in a cache or transient. The retention column in
+@sec-plumbing rests on it. #cite(<wayfinder-spec>)
+
+None of these specifications is local. What varies is who must implement
+it and who is permitted to. Send Document is "no longer onboarding
+suppliers"; the Patient Facing APIs are open to new market entrants only,
+which is why they serve Medicus and not the 99% of practices on IM1; the
+REST prescription tracker is deprecated in favour of a FHIR
+replacement. The interface layer is national and uniform. What differs is
+what suppliers have built behind it, and who is allowed to connect.
+#cite(<gpconnect-send-document>, <gpconnect-pfs>, <eps-tracker-api>)
 
 = The devolved nations <sec-nations>
 The counts above are England's. The same problems --- many systems,
@@ -628,8 +740,8 @@ Wales has 368 GP practices, and since June 2026 every one of them
 uses EMIS Web: 193 practices were migrated from Vision to complete
 "the move to a single clinical system across Welsh primary care",
 with 1.75 million patient records moved. #cite(<bma-wales-practices>,
-<dhcw-emis-wales>) Digital Health and Care Wales runs the national
-services above them: the Welsh Clinical Portal, which "gives NHS
+<dhcw-emis-wales>) Digital Health and Care Wales (DHCW) runs the
+national services above them: the Welsh Clinical Portal, which "gives NHS
 health professionals in Wales access to patients' digital health
 records in one place", and the Welsh Nursing Care Record,
 standardising nursing documentation since 2021. #cite(<dhcw-wcp>,
@@ -642,8 +754,9 @@ national GP implementation targeted for November 2026.
 reports more than three-quarters of a million registered users --- which
 authenticates through "NHS login ... provided by NHS England" and
 shows the practice's summary care record, medicines and allergies,
-with fuller record access where the practice enables it. PKB, the
-patient-held record of @sec-phr, is integrated into the NHS Wales App
+with fuller record access where the practice enables it. Patients Know
+Best (PKB), the patient-held record of @sec-phr, is integrated into the
+NHS Wales App
 as well as England's. #cite(<dhcw-annualreport>, <nhs-wales-app>,
 <nhs-wales-app-help>, <pkb-1in6>)
 
@@ -704,13 +817,16 @@ long; it "blocks out significant parts of the content, including most of
 the information under the heading 'protection of personal data'".
 #cite(<fdp-award>, <dhn-fdp-contract>, <fdp-explainer>)
 
-= Patient data standards
+= Patient data standards <sec-standards>
 Over a hundred published standards are listed in a national directory,
 and several carry legal force under s.250 of the Health and Social Care
-Act 2012. The binding core for records is #strong[SNOMED CT] for clinical
-coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
+Act 2012. The binding core for records is #strong[SNOMED CT] (Systematized Nomenclature of Medicine Clinical Terms)
+for clinical coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
 Number for identity, #strong[dm+d] for medicines, and the
-#strong[DSPT] for security.
+#strong[DSPT] (Data Security and Protection Toolkit) for security. How
+those standards travel between systems
+is in @sec-interfaces; this section is about what a record must contain,
+not how one system asks another for it.
 
 The #strong[NHS Standards Directory] lists them, promising standards that
 "help data work together for users in health and adult social care
@@ -733,7 +849,8 @@ same tension appears in a 2023 review of pathways to interoperable
 records. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>)
 
 The Health Bill makes "#strong[interoperable by design, so NHS systems
-work seamlessly together]" an explicit requirement for the SPR.
+work seamlessly together]" an explicit requirement for the Single
+Patient Record (SPR).
 #cite(<spr-factsheet>)
 
 = Recent and current initiatives
@@ -840,8 +957,9 @@ actively contested rather than settled.
   while a replacement is procured. #cite(<cw-fdp-2029>)
 - #strong[Scotland's Vision 3 rollout.] On one side of the record, GPs
   describe the system as "not fit for purpose", an FOI response showed
-  a prescription default silently replacing a dosage, and the BMA is
-  "extremely concerned by the level of disruption". On the other, the
+  a prescription default silently replacing a dosage, and the British
+  Medical Association (BMA) is "extremely concerned by the level of
+  disruption". On the other, the
   health secretary says the system is "performing safely for hundreds
   of practices in Scotland" and that reported incidents are falling.
   #cite(<bbc-scotland-vision3>)

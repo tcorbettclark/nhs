@@ -1,5 +1,5 @@
 Topic,What it shows,In the App,Where the copy sits
 "Documents","Letters and questionnaires from hospitals and specialists","Yes, where the trust has enabled it","The trust's patient portal, opened from the App"
 "Appointments, referrals and waiting lists","From the NHS e-Referral Service and the Patient Care Aggregator","Yes","The trust's booking system; aggregated per request"
-"The hospital clinical record (EPR)","The trust's own record of care","No","The trust's EPR"
+"The hospital clinical record","The trust's own record of care, in its electronic patient record","No","The trust's system"
 "Local patient portals","Trust-run record access","Linked, not merged","The trust's portal"

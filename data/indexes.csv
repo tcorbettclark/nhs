@@ -1,0 +1,4 @@
+Index,Points at,Asked by,Never holds
+PDS,"The patient: NHS number, demographics, registered GP, nominated pharmacy","Every system in this section; the App","Clinical data"
+PCA,"Which booking system knows which NHS number; flags for documents and questionnaires","The App","The appointment, the letter, the questionnaire"
+National Record Locator (NRL),"A DocumentReference for each shared document","Clinicians; the App under EPR integration","The document"

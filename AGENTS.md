@@ -1,0 +1,117 @@
+# Notes for editing this repository
+
+A research note on patient records in the NHS, written in Typst. The
+subject is factual and cited; the prose is plain.
+
+Read this before changing `main.typ`, `refs.yml` or `data/*.csv`.
+
+## What the document is
+
+- A description of how records are held and moved, with sources. Not
+  advocacy, not a proposal.
+- The reader is technical and will check claims. Every factual statement
+  carries `#cite(<key>)`.
+- Where the evidence is thin, say so in the sentence. Examples in the
+  text: "The figures have limits", "Most of this note is descriptive,
+  but three of its subjects are actively contested".
+
+## Voice
+
+- Short declaratives. Subject, verb, object. One claim per sentence.
+- Concrete nouns and numbers instead of adjectives. "About 3,700
+  practices", not "a large number of practices".
+- Attribute contested figures to whoever published them: "DHCW reports
+  more than three-quarters of a million registered users".
+- British spelling: organisation, programme, licence (noun), centre.
+- Sentence-initial "But" and "And" are fine. The document uses them.
+- A section can be one paragraph. A paragraph can be one sentence.
+
+## Tells to avoid
+
+This is the list of habits to watch for, with the replacement. Examples
+marked *history* come from the commit log; the rest are from review
+comments on this note.
+
+| Tells | What is wrong with it | Write instead |
+|---|---|---|
+| **The reversal in a heading.** "The App is a window, not a copy" | Wit, not a category. The reader has to decode it before they know what the section is | "Portals": name the thing. The same contrast inside a sentence is fine when it carries information ("the viewer rather than the store") |
+| **The upgrade.** "not only an architectural choice; it is a licence condition" | Same reversal with extra ceremony | "The restriction is contractual as well as architectural" |
+| **The opinion in a heading.** "The systems that matter" | The document does not have opinions about importance; it has a scope | "The major systems", or name the set: "Stores, copies, indexes, pipes and portals" |
+| **The inflated title.** "The specifications these are built to" | Grand; describes the author's arrangement of the material, not the material | "Relevant specifications" |
+| **The maintenance count.** "Nine systems carry most of the movement" | Becomes false the moment a system is added or merged | "System responsibilities: a store holds the record, a copy holds some of it nationally, …" |
+| **The interrogative opener in a caption or heading.** "Where the record sits, and for how long." | Reads as a question the section then answers; "where" plus a vague verb ("sits") carries less than the noun | "Location and retention of GP records": subject first, noun phrase |
+| **The meta-sentence.** "This document answers the following questions, in order" *(history)* | Announces structure the headings already show | "This document addresses the following questions" |
+| **The flourish in a title.** "What this adds up to" *(history)* | Summary dressed as a conclusion | "Summary" |
+| **The flat legal claim.** "cannot lawfully answer as controller" *(history)* | Stronger than the evidence supports | "In the typical processor arrangement the supplier owes the patient no freestanding duty … though controller status is decided case by case" |
+| **The unhelpful hedge.** "may potentially", "can often" | Not falsifiable, so not checkable | Say when, how many, or under which condition. If unknown, say unknown |
+| **The triad.** "faster, safer and more joined up" | Three adjectives where one measurement belongs | One number, or nothing |
+| **"It is worth noting", "Importantly", "Crucially", "Notably"** | Tells the reader what to feel | Delete. If the sentence matters, it matters without the flag |
+| **"ecosystem", "journey", "delve", "unpack", "harness", "leverage", "robust", "at scale"** | Imported vocabulary; each one displaces a concrete word | Name the systems, the number, the mechanism |
+| **"not just X but Y"** | Same as the reversal, in list form | State Y |
+| **Rhetorical questions** | The document asks questions only in the Scope, where they are real | State the answer |
+| **The summary of the summary.** "In conclusion, X, Y and Z" | Repeats the section the reader just read | Delete, or leave one sentence that adds a fact |
+| **Metaphor in the text.** postbox, switchboard, whiteboard, filing cabinet | Useful in conversation; in the note it substitutes for the mechanism | Describe the mechanism, then the reader can invent the metaphor |
+| **Personification with a verb of intent.** "the system wants", "the platform decides" | Hides who decided | Name the organisation or the rule |
+| **Em dashes in every paragraph** | The note uses em dashes (`---`) for asides; three in a paragraph is a tic | Full stop, or a colon |
+
+The test: read the sentence aloud. If it sounds like a brochure, a
+consultancy deck or a press release, rewrite it as a statement of fact
+with an actor and a number.
+
+## Things that look odd but are deliberate
+
+- `---` renders an em dash. Straight quotes in the source; Typst
+  converts them.
+- Bold run-in labels: `#strong[Legal right.]` for the fields of a
+  definition paragraph.
+- Table captions are noun phrases, no colon: "Location and retention of
+  GP records."
+- Numbers under ten spelled out when they are counts of things in prose;
+  figures for measurements, money and years.
+- A five-field pattern for system descriptions (*Stores*, *Accepts*,
+  *Serves*, *Direction*, *Copy*). Keep the order and the wording.
+
+## Initialisms
+
+- Expand at first use, either in running text or in the table cell where
+  the term first appears. "Message Exchange for Social Care and Health
+  (MESH) is the fourth kind of service on the Spine"; "NHS England; the
+  NHS Business Services Authority (NHSBSA) for payment".
+- If a term first appears in a table, expand it in that cell. Do not let
+  the acronym arrive in a table and the definition arrive two pages later.
+- In general use, left alone: API, CSV, PDF, URL, ID, IT, REST, UK, NHS,
+  GP, A&E.
+- Names are not initialisms: EMIS Web, SystmOne, TPP, GP2GP, INPS,
+  MEDITECH, HIVE, INTEROPen, 6B. Specification names are used as
+  published: HL7, ITK3, BaRS, dm+d.
+
+## Repository mechanics
+
+- Build: `make`. The output is `nhs_YYYY-MM-DD.pdf`, stamped by the
+  `date` input. PDFs are gitignored; do not commit them.
+- Tables: CSV in `data/`, first row is the header, rendered with
+  `#datatable(path, widths, caption: [...])`. Widths are percentages and
+  should sum to 100. The first column is bold unless `bold-first: false`.
+- References: add to `refs.yml` with `type`, `author`, `title`, `url`,
+  and `date` where known. Cite as `#cite(<key>)`; several keys are
+  allowed. IEEE style, numbered by first citation, so keys can be added
+  anywhere in the file.
+- Cross-references: put `<sec-name>` on a heading and use `@sec-name`.
+  Prefer the label over a typed section number.
+- Do not add manual page breaks, `#block(breakable: false)` wrappers or
+  spacing hacks to fix pagination. Typst handles it; the text is still
+  moving. Build with `typst compile` to catch errors and unresolved
+  labels. Read the text with `pdftotext` when checking content. Do not
+  inspect rendered pages for layout.
+- One claim, one citation. If a sentence combines two sources, split it
+  or cite both.
+
+## Before finishing a change
+
+- Every new factual statement has a citation, or says it is an estimate.
+- No initialism appears before its expansion.
+- No heading states an opinion.
+- No adjective that is not measured.
+- No sentence that exists only to introduce the next sentence.
+- Counts are absent or derived from a cited table.
+- `typst compile main.typ` exits clean.
