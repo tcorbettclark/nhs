@@ -262,7 +262,7 @@ only category that practices must open to patients without being asked
   caption: [EPR products in use across 209 English trusts, by count, type and
   vintage. #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)])
 #tablenote[Counts and type bands are derived from 6B's published table,
-which lists 209 trusts --- its text says "all 214" --- and includes two
+which lists 209 trusts --- its text gives "all 214" --- and includes two
 trusts recorded with no EPR.]
 
 == Moving and keeping health records
@@ -311,9 +311,9 @@ access to their own information". #cite(<spr-factsheet>,
 
 = Counts of systems, products and instances
 == Instances
-The Spine page says the service joins "over 44,000 healthcare IT systems
-in 26,000 organisations" across England, Wales and the Isle of Man; the
-Spine Portal page gives the same two numbers for England alone.
+NHS England reports that the Spine joins "over 44,000 healthcare IT
+systems in 26,000 organisations" across England, Wales and the Isle of
+Man; the Spine Portal page gives the same two numbers for England alone.
 #cite(<nhs-spine>, <spine-portal>) Nothing published defines what counts
 as a "system" or lists the organisations.
 
@@ -398,8 +398,8 @@ implemented (as of February 2026)". #cite(<epr-list-6b>)
 
 The figures have limits. 6B calls the list "our best attempt at
 gathering data from a mix of Freedom Of Information logs and news
-articles" and warns that it "might not be completely accurate". It lists
-one EPR per trust though "Sometimes a NHS Trust will be running multiple
+articles" and that it "might not be completely accurate". It lists one
+EPR per trust though "Sometimes a NHS Trust will be running multiple
 EPRs", and it records the incoming system where a trust has signed a new
 contract, so it reflects intention as well as current use.
 
@@ -509,7 +509,6 @@ The dispense record is described with the transfer mechanisms in
 @sec-pipes.
 
 == Indexes
-An index holds no record. It holds the fact that one exists, and where.
 #datatable("data/indexes.csv", (12%, 40%, 24%, 24%),
   caption: [Index pointers and exclusions.
   #cite(<pds-service>, <pca-how>, <wayfinder-spec>, <nrl-service>)])
@@ -596,7 +595,7 @@ record, not in the patient's App. #cite(<toc-discharge-standard>)
 
 #strong[EPS.] #emph[Stores] the prescription and its outcome: items,
 prescriber, nominated dispenser, dispensing status and the token the
-patient presents. NHS England is explicit that it "is not a clinical
+patient presents. NHS England states that it "is not a clinical
 prescribing system", only "responsible for managing the workflow of
 prescriptions from prescribers to dispensers". #emph[Accepts] from
 prescribers in general practice and, increasingly, in hospitals and
@@ -607,9 +606,6 @@ which persists because payment depends on it; over 95% of prescriptions
 in England are electronic. #cite(<eps-service>, <nhsbsa-gphs>)
 
 == Portals <sec-portals>
-A portal surfaces data from other systems. For example, NCRS surfaces
-data for clinicians and the NHS App surfaces data for patients.
-
 #strong[NCRS.] #emph[Stores] nothing. It gives a clinician "a quick,
 secure and free to use way ... to access national patient information"
 in one screen instead of five logins. #emph[Accepts] nothing.
@@ -623,12 +619,10 @@ in one screen instead of five logins. #emph[Accepts] nothing.
 
 
 == Relevant specifications <sec-interfaces>
-A standard says what a record must contain and how it is encoded
-(@sec-standards). An interface specification says how one system asks
-another for something. Most of these specifications are Fast Healthcare
-Interoperability Resources (FHIR) APIs. They are published in three
-places --- the API catalogue for interfaces, the Standards Directory for
-mandated standards, and programme papers for architecture.
+Most of these specifications are Fast Healthcare Interoperability
+Resources (FHIR) APIs. They are published in three places --- the API
+catalogue for interfaces, the Standards Directory for mandated
+standards, and programme papers for architecture.
 
 #datatable("data/interfaces.csv", (34%, 44%, 22%), bold-first: false,
   caption: [Specifications behind the systems.
@@ -783,25 +777,25 @@ coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
 Number for identity, #strong[dm+d] for medicines, and the
 #strong[DSPT] (Data Security and Protection Toolkit) for security. @sec-interfaces covers how those standards travel between systems.
 
-The #strong[NHS Standards Directory] lists the standards, promising that
-they "help data work together for users in health and adult social care
-within England". Its roughly 90 topics run from access to records and
-continuity of care through coding, demographics, messaging and referrals
-to security, vaccination and women's health.
+NHS England publishes the #strong[NHS Standards Directory], which lists
+standards that "help data work together for users in health and adult
+social care within England". Its roughly 90 topics run from access to
+records and continuity of care through coding, demographics, messaging
+and referrals to security, vaccination and women's health.
 #cite(<standards-directory>)
 
 #datatable("data/standards.csv", (22%, 36%, 42%),
   caption: [Main standards relating to patient records.
   #cite(<standards-fhir>, <standards-ukcore>, <dapb4020>, <hl7-fhir-overview>, <nhs-service-standard>, <nhsdigital-info-standards>, <nhsdigital-standards-collections>, <nhsdigital-api-catalogue>, <interopen-fhir-openehr>)])
 
-The INTEROPen and Ripple Foundation paper describes the position. "Poor
-interoperability between health and social care applications remains a
-critical barrier to the effective digitisation of health and social
-care. Whilst HL7 FHIR is rapidly becoming established as the preferred
-data exchange standard in the UK, a number of NHS organisations and
-vendors are deploying applications built \[on other approaches\]." The
-same tension appears in a 2023 review of pathways to interoperable
-records. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>)
+INTEROPen and the Ripple Foundation state that "Poor interoperability
+between health and social care applications remains a critical barrier
+to the effective digitisation of health and social care. Whilst HL7 FHIR
+is rapidly becoming established as the preferred data exchange standard
+in the UK, a number of NHS organisations and vendors are deploying
+applications built \[on other approaches\]." The same tension appears in
+a 2023 review of pathways to interoperable records.
+#cite(<interopen-fhir-openehr>, <fhi-interop-pathways>)
 
 The Health Bill makes "#strong[interoperable by design, so NHS systems
 work seamlessly together]" an explicit requirement for the Single
@@ -936,7 +930,7 @@ at a smaller scale. Wales and Scotland consolidated primary care ---
 Wales by migrating every practice to one system, Scotland by collapsing
 the market to a single supplier --- and Northern Ireland replaced its
 trusts' records with one national record, giving its patients, through
-My Care, the joined-up view English patients are promised from 2028.
+My Care, the joined-up view scheduled for English patients from 2028.
 England, with 6,215 practices and 209 trusts, is attempting neither. The
 SPR sits above existing systems rather than consolidating them, while
 policy simultaneously works to widen the two-supplier market that Wales

@@ -66,10 +66,17 @@ New prose fails if it trips any of these.
    carry most of the movement").
 10. **Concrete actor.** Describe the mechanism and name the organisation
     or the rule. No metaphor (postbox, switchboard, filing cabinet), no
-    "the system wants", "the platform decides".
+    "the system wants", "the platform decides". A document does not
+    say, promise or decide either; the organisation that published it
+    states, reports or lists. Write "NHS England states", not "the
+    page says".
 11. **Section scope.** A section describes its own subject, not another
     section's table and not the argument its descriptions make. Point at
     another section with a label; do not recite it.
+12. **Dictionary definition.** No sentence explains a word the reader
+    already has: what a standard is, what an index holds, what a portal
+    does. Start with the claim about the specific system, and cut the
+    opener that defines the category.
 
 The test: read the sentence aloud. If it sounds like a brochure, a
 consultancy deck or a press release, rewrite it as a statement of fact
