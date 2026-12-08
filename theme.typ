@@ -59,6 +59,9 @@
 
   // Tables are allowed to break across pages (the header repeats), otherwise
   // a long table is pushed whole to the next page and strands its caption.
+  // The figure is what has to be breakable: setting it on the table alone
+  // clips a table taller than the page instead of splitting it.
+  show figure: set block(breakable: true)
   show table: set block(breakable: true)
 
   // Title page: title, author, date and About, then the contents on their
@@ -91,6 +94,28 @@
   body
 }
 
+// Table frame shared by the CSV tables and the glossary.
+#let table-frame(header, body, widths, aligns: auto) = {
+  table(
+    columns: widths,
+    // Horizontal alignment only; vertical is always top-aligned, so a short
+    // cell does not float in the middle of a tall row.
+    align: (col, row) => {
+      let a = if aligns == auto { left } else { aligns(col, row) }
+      a + top
+    },
+    inset: (x: 4pt, y: 2.5pt),
+    fill: (x, y) => if y > 0 and calc.odd(y) { rgb("#0000000c") } else { none },
+    stroke: (x, y) => if y == 0 {
+      (top: 0.8pt + rule, bottom: 0.5pt + rule)
+    } else {
+      none
+    },
+    table.header(..header.map(c => text(weight: "bold")[#c])),
+    ..body.flatten(),
+  )
+}
+
 // Table from a CSV whose first row is the header. `widths` and `aligns` are
 // per-column; the first column is set in bold.
 #let datatable(
@@ -115,26 +140,87 @@
     caption: caption,
     {
       set text(size: size, hyphenate: false)
-      table(
-        columns: widths,
-        align: if aligns == auto {
-          (col, _) => left
-        } else {
-          aligns
-        },
-        inset: (x: 4pt, y: 2.5pt),
-        fill: (x, y) => if y > 0 and calc.odd(y) { rgb("#0000000c") } else { none },
-        stroke: (x, y) => if y == 0 {
-          (top: 0.8pt + rule, bottom: 0.5pt + rule)
-        } else {
-          none
-        },
-        table.header(..header.map(c => text(weight: "bold")[#c])),
-        ..body.flatten(),
-      )
+      table-frame(header, body, widths, aligns: aligns)
+    },
+  )
+}
+
+// Glossary. One row per term in data/glossary.csv: identity only, so the
+// prose keeps its own wording and the checker enforces that they agree.
+#let gloss-rows = {
+  let rows = csv("data/glossary.csv")
+  let hdr = rows.first()
+  rows.slice(1).map(r => hdr.zip(r).to-dict())
+}
+
+#let gl(key) = gloss-rows.find(r => r.term == key)
+#let glexp(key) = gl(key).expansion
+
+#let gl-title = (
+  term: "Term",
+  expansion: "Expansion",
+  type: "Type",
+  what: "What it is",
+  pedigree: "Pedigree",
+  scope: "Scope",
+  cite: "Refs",
+)
+
+// A cell that may hyphenate. Tables are set with hyphenation off because they
+// hold names and codes; the glossary's prose columns are ordinary English.
+#let hyph(body) = block(above: 0pt, below: 0pt, width: 100%, {
+  set text(hyphenate: true)
+  body
+})
+
+#let gl-cell(row, col) = {
+  if col == "term" { hyph(strong(row.at(col))) }
+  else if col == "cite" {
+    let ks = row.at(col).split(";").map(s => s.trim()).filter(s => s != "")
+    if ks.len() == 0 { [] } else {
+      set text(size: 7.5pt)
+      cite(..ks.map(k => label(k)))
+    }
+  }
+  else if col in ("type", "expansion", "term") { row.at(col) }
+  else { hyph(row.at(col)) }
+}
+
+#let gloss-table(
+  rows,
+  cols: ("term", "expansion", "what", "pedigree", "scope", "cite"),
+  widths: (12%, 20%, 26%, 20%, 18%, 4%),
+  caption: none,
+) = {
+  let head = cols.map(c => gl-title.at(c))
+  let body = rows.map(r => cols.map(c => gl-cell(r, c)))
+  figure(
+    kind: table,
+    gap: 7pt,
+    caption: caption,
+    {
+      set text(size: 8pt, hyphenate: false)
+      table-frame(head, body, widths)
     },
   )
 }
 
 // Caption line that belongs to the table below it.
 #let tablenote(body) = block(above: 0pt, below: 2pt)[#text(size: 8.5pt, style: "italic")[#body]]
+
+// Table of terms read from a glossary, with the expansion looked up rather
+// than copied. data/categories.csv holds one term per row.
+#let termtable(path, widths, caption: none, size: 8.5pt) = {
+  let terms = csv(path).slice(1).map(r => r.at(0))
+  let head = ("Term", "Category")
+  let body = terms.map(t => (strong(t), [#glexp(t)]))
+  figure(
+    kind: table,
+    gap: 7pt,
+    caption: caption,
+    {
+      set text(size: size, hyphenate: false)
+      table-frame(head, body, widths)
+    },
+  )
+}

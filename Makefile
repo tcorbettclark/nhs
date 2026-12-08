@@ -7,6 +7,11 @@ DEPS := main.typ theme.typ refs.yml $(wildcard data/*.csv)
 $(PDF): $(DEPS)
 	typst compile main.typ $@ --input date=$(DATE)
 
+# Glossary rows must cover every term in the prose and agree with every
+# expansion written there. Run before a release build.
+check:
+	python3 tools/glossary.py
+
 watch:
 	typst watch main.typ nhs.pdf --input date=$(DATE)
 
@@ -16,4 +21,4 @@ preview: $(PDF)
 clean:
 	rm -f nhs_*.pdf data.pdf
 
-.PHONY: watch preview clean
+.PHONY: check watch preview clean

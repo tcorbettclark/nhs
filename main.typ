@@ -425,9 +425,9 @@ The 6B list names 31 distinct systems across English trusts --- 24
 commercial products and seven bespoke in-house builds. Beyond the EPR,
 the register tracks around 20 product categories per trust.
 
-#datatable("data/categories.csv", (22%, 78%),
-  caption: [Categories of system tracked per trust in the 6B register, with
-  abbreviations expanded. #cite(<techregister>, <techregister-expansion>)])
+#termtable("data/categories.csv", (22%, 78%),
+  caption: [Categories of system tracked per trust in the 6B register.
+  #cite(<techregister>, <techregister-expansion>)])
 
 Combining the two gives around a hundred distinct products --- about
 twenty categories with four to eight products each --- deployed around
@@ -953,6 +953,32 @@ in 2028. Until then, no single system or organisation holds the complete
 record --- except nationally, for 1.9 million people, in Northern
 Ireland, and commercially, in patches, for the one in six adults
 registered with PKB.
+
+= Glossary
+#gloss-table(
+  gloss-rows,
+  cols: ("term", "expansion", "type", "what", "pedigree", "scope", "cite"),
+  widths: (15%, 14%, 8%, 21%, 16%, 21%, 5%),
+  caption: [Terms used in this document, in alphabetical order.],
+)
+
+#let gloss-groups = (
+  ("Organisations", "Organisation"),
+  ("Programmes", "Programme"),
+  ("Systems", "System"),
+  ("Interfaces", "Interface"),
+  ("Standards", "Standard"),
+  ("Terminology", "Terminology"),
+  ("Law", "Law"),
+)
+
+#for (title, kind) in gloss-groups [
+  #heading(level: 2)[#title]
+  #gloss-table(
+    gloss-rows.filter(r => r.type == kind),
+    widths: (15%, 19%, 26%, 18%, 17%, 5%),
+  )
+]
 
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)

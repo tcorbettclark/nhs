@@ -124,6 +124,13 @@ These look like errors; they are not.
 - Tables: CSV in `data/`, first row the header, rendered with
   `#datatable(path, widths, caption: [...])`. Widths are percentages
   summing to 100. First column bold unless `bold-first: false`.
+- Glossary: `data/glossary.csv` is the single source for identity facts
+  (term, expansion, type, what, pedigree, scope, nations, status, cite).
+  The body keeps its own wording and its own five-field descriptions; the
+  glossary holds identity only, so neither restates the other. Tables that
+  need an expansion look it up with `#glexp("KEY")` rather than copying it
+  (`data/categories.csv` holds bare terms for this reason). `make check`
+  fails if a term is missing or an expansion in the text disagrees.
 - References: add to `refs.yml` with `type`, `author`, `title`, `url`,
   and `date` where known. Cite as `#cite(<key>)`; several keys allowed.
   IEEE style, numbered by first citation, so keys can go anywhere in the
@@ -138,5 +145,5 @@ These look like errors; they are not.
 
 ## Before finishing
 
-Run `typst compile main.typ`; it must exit clean. Then re-read Rules and
+Run `make check` and `typst compile main.typ`; both must exit clean. Then re-read Rules and
 Banned words once against the new prose.
