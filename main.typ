@@ -2,6 +2,10 @@
 // Formatting: theme.typ. Bibliography: refs.yml. Large tables: data/*.csv.
 
 #import "theme.typ": *
+#import "figs/fig-app.typ": fig as fig-app
+#import "figs/fig-im1.typ": fig as fig-im1
+#import "figs/fig-plumbing.typ": fig as fig-plumbing
+#import "figs/fig-counts.typ": fig as fig-counts
 
 // The build date is supplied by the Makefile (--input date=YYYY-MM-DD) and
 // drives both the title page and the output filename.
@@ -173,6 +177,8 @@ The SCR and NCRS are clinician-facing and have no patient route, so a
 medication list in the App came from the practice's system rather than
 from the national summary. The Federated Data Platform appears only as a
 destination. The App sends anonymised analytics to it.
+
+#figure(fig-app, caption: [Routes by which data reaches the NHS App.])
 
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against
@@ -396,6 +402,9 @@ in June 2025 and then ran at four sites covering 42,000 patients.
   Integrated Care 5, Children's 3, Women's and Children's 1, Women's 1
   (total 209).
 
+#figure(fig-counts, caption: [EPR products by number of English trusts.
+  #cite(<techregister-epr-list>, <epr-list-6b>)])
+
 6B's Freedom of Information (FOI) and news-derived list covers "all 214
 NHS Trusts in England and the Electronic Patient Record (EPR) they have
 implemented (as of February 2026)". #cite(<epr-list-6b>)
@@ -459,12 +468,19 @@ twenty categories with four to eight products each --- deployed around
 #strong[System responsibilities:] a store holds the record, a copy
 holds some of it nationally, an index knows where it is, a transfer
 mechanism moves it between holders, and a portal shows it to a person.
+A transaction keeps one kind of record for itself: a referral in e-RS, a
+call and its assessment in 111.
 
 Each system is described once, under its responsibility, on the same
 five points: what it #emph[stores], what it #emph[accepts], what it
 #emph[serves], the #emph[direction] the data travels in, and whether it
 holds a #emph[copy] or a pointer. One appears twice: EPS, because it
 leaves a dispense record behind.
+
+#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers and
+  portals. #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
+  <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
+  <nhsapp-tech-spec>)])
 
 == Stores and copies
 Two systems hold the record.
@@ -567,6 +583,9 @@ booking, repeat requests, filing a document. #emph[Copy] none: the
 Patient API "cannot be used by the consuming system to view, retain,
 cache, analyse, process, or store any of the data displayed to the
 user". #cite(<im1-standards>, <im1-mechanisms>)
+
+#figure(fig-im1, caption: [The App reading a GP record and sending a
+  request through IM1. #cite(<im1-standards>, <im1-mechanisms>)])
 
 #strong[GP Connect.] #emph[Stores] nothing. It is the national counterpart
 to IM1: a set of APIs and a mediation service in front of the same
@@ -960,10 +979,11 @@ registered with PKB.
 
 = Glossary
 == All terms
-#block(above: 0pt, below: 8pt)[
+Every term used in this document, in alphabetical order.
+#block(above: 6pt, below: 8pt)[
   #set text(size: 8.5pt)
-  Type codes: Or organisation, Pr programme, Sy system, In interface,
-  St standard, Te terminology, La law.
+  Type codes: Or organisation, Pr programme, Se service, Sy system,
+  In interface, St standard, Te terminology, La law.
 ]
 #gloss-table(
   gloss-rows,
@@ -972,17 +992,27 @@ registered with PKB.
 )
 
 #let gloss-groups = (
-  ("Organisations", "Organisation"),
-  ("Programmes", "Programme"),
-  ("Systems", "System"),
-  ("Interfaces", "Interface"),
-  ("Standards", "Standard"),
-  ("Terminology", "Terminology"),
-  ("Law", "Law"),
+  ("Organisations", "Organisation",
+    [Bodies that own, operate or regulate a system, a service or a standard.]),
+  ("Programmes", "Programme",
+    [Work with a start and a finish, run by an organisation.]),
+  ("Services", "Service",
+    [National functions shared by many organisations and run by a public body; the function outlasts the software that provides it.]),
+  ("Systems", "System",
+    [Software an organisation buys or builds to hold or show records on its behalf.]),
+  ("Interfaces", "Interface",
+    [Specifications for how one system asks another for something.]),
+  ("Standards", "Standard",
+    [Published rules for what a record contains, how it is encoded and how it is kept secure.]),
+  ("Terminology", "Terminology",
+    [Controlled vocabularies for coding clinical content.]),
+  ("Law", "Law",
+    [Statutes and regulations that create duties over records.]),
 )
 
-#for (title, kind) in gloss-groups [
+#for (title, kind, note) in gloss-groups [
   #heading(level: 2)[#title]
+  #par(note)
   #gloss-table(
     gloss-rows.filter(r => r.type == kind),
     widths: (15%, 19%, 26%, 18%, 17%, 5%),

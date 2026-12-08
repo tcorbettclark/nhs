@@ -61,7 +61,9 @@
   // a long table is pushed whole to the next page and strands its caption.
   // The figure is what has to be breakable: setting it on the table alone
   // clips a table taller than the page instead of splitting it.
-  show figure: set block(breakable: true)
+  // Tables may break; a diagram may not, or the caption can be stranded on
+  // one page with the drawing on the next.
+  show figure.where(kind: table): set block(breakable: true)
   show table: set block(breakable: true)
 
   // Title page: title, author, date and About, then the contents on their
@@ -161,6 +163,7 @@
 #let gl-type-code = (
   Organisation: "Or",
   Programme: "Pr",
+  Service: "Se",
   System: "Sy",
   Interface: "In",
   Standard: "St",

@@ -132,8 +132,19 @@ These look like errors; they are not.
   need an expansion look it up with `#glexp("KEY")` rather than copying it
   (`data/categories.csv` holds bare terms for this reason). `make check`
   fails if a term is missing or an expansion in the text disagrees. The
-  glossary prints the type as a two-letter code (Or, Pr, Sy, In, St, Te,
-  La) with a legend above the table; the CSV holds the full word.
+  glossary prints the type as a two-letter code (Or, Pr, Se, Sy, In, St,
+  Te, La) with a legend above the table, and each type section opens with one
+  sentence saying what that type of thing is; the CSV holds the full word.
+- Figures: `figs/fig-*.typ`, each exporting `fig`, imported by `main.typ`
+  and wrapped in `#figure` with a noun-phrase caption. The lane diagram uses
+  `figs/lib.typ`, where a dot marks the end that asks first, an arrowhead in
+  the middle marks the direction the data travels, and a dotted line means a
+  link is opened and nothing passes through. The plumbing graph colours each
+  node by class (store, copy, index, transfer, portal, transaction) and keys the
+  classes under the drawing. Charts read their numbers from
+  the CSV the table already uses. `make figs` builds each figure alone.
+  Packages are pinned (`@preview/cetz`, `diagraph`, `merman`, `primaviz`), so
+  the first build on a clean machine needs network once.
 - References: add to `refs.yml` with `type`, `author`, `title`, `url`,
   and `date` where known. Cite as `#cite(<key>)`; several keys allowed.
   IEEE style, numbered by first citation, so keys can go anywhere in the
@@ -148,5 +159,7 @@ These look like errors; they are not.
 
 ## Before finishing
 
-Run `make check` and `typst compile main.typ`; both must exit clean. Then re-read Rules and
+Run `make check` and `typst compile main.typ`; both must exit clean. Figures
+are the one exception to checking with `pdftotext`: render the pages and look
+at them, because a diagram's faults do not appear in the text. Then re-read Rules and
 Banned words once against the new prose.

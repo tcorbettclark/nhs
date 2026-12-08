@@ -8,3 +8,6 @@ data.pdf
 
 # Preview renders
 *.png
+
+# Draft figure output
+figs/*.pdf

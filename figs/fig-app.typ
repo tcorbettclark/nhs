@@ -1,0 +1,19 @@
+// Figure: the four routes by which data reaches the NHS App.
+// Convention: a dot marks the end that asks first, an arrowhead in the middle
+// marks the direction the data travels, and a dotted line means a link is
+// opened and nothing passes through the App.
+#import "lib.typ": arch
+#let fig = arch(
+  left: (title: [NHS App], note: [front-end only]),
+  lanes: (
+    (gate: [API platform], note: [FHIR over HTTPS], source: [PDS, EPS, PCA]),
+    (gate: [IM1 or GP Connect], note: [supplier API], source: [GP system], write: true),
+    (gate: [Trust portal], note: [deep link, HTML: letters and questionnaires], link: true, span: true),
+    (gate: [Messaging service], note: [push · stored in the App], source: [sending organisation], push: true),
+  ),
+)
+
+// Standalone preview: a module's content is not laid out when imported.
+#set page(width: 14.2cm, height: auto, margin: 0.4cm)
+#set text(font: "Libertinus Serif", size: 8pt)
+#fig
