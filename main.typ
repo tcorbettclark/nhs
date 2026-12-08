@@ -960,11 +960,16 @@ Ireland, and commercially, in patches, for the one in six adults
 registered with PKB.
 
 = Glossary
+== All terms
+#block(above: 0pt, below: 8pt)[
+  #set text(size: 8.5pt)
+  Type codes: Or organisation, Pr programme, Sy system, In interface,
+  St standard, Te terminology, La law.
+]
 #gloss-table(
   gloss-rows,
   cols: ("term", "expansion", "type", "what", "pedigree", "scope", "cite"),
-  widths: (15%, 14%, 8%, 21%, 16%, 21%, 5%),
-  caption: [Terms used in this document, in alphabetical order.],
+  widths: (15%, 14%, 6%, 22%, 16%, 22%, 5%),
 )
 
 #let gloss-groups = (

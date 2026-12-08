@@ -131,7 +131,9 @@ These look like errors; they are not.
   glossary holds identity only, so neither restates the other. Tables that
   need an expansion look it up with `#glexp("KEY")` rather than copying it
   (`data/categories.csv` holds bare terms for this reason). `make check`
-  fails if a term is missing or an expansion in the text disagrees.
+  fails if a term is missing or an expansion in the text disagrees. The
+  glossary prints the type as a two-letter code (Or, Pr, Sy, In, St, Te,
+  La) with a legend above the table; the CSV holds the full word.
 - References: add to `refs.yml` with `type`, `author`, `title`, `url`,
   and `date` where known. Cite as `#cite(<key>)`; several keys allowed.
   IEEE style, numbered by first citation, so keys can go anywhere in the

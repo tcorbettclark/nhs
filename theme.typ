@@ -156,6 +156,18 @@
 #let gl(key) = gloss-rows.find(r => r.term == key)
 #let glexp(key) = gl(key).expansion
 
+// Type codes keep the column narrow: "Organisation" is 42.6pt at 8pt but the
+// code is under 9pt. Single letters collide (System and Standard both S).
+#let gl-type-code = (
+  Organisation: "Or",
+  Programme: "Pr",
+  System: "Sy",
+  Interface: "In",
+  Standard: "St",
+  Terminology: "Te",
+  Law: "La",
+)
+
 #let gl-title = (
   term: "Term",
   expansion: "Expansion",
@@ -182,7 +194,8 @@
       cite(..ks.map(k => label(k)))
     }
   }
-  else if col in ("type", "expansion", "term") { row.at(col) }
+  else if col == "type" { gl-type-code.at(row.at(col)) }
+  else if col in ("expansion", "term") { row.at(col) }
   else { hyph(row.at(col)) }
 }
 
