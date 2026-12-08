@@ -25,7 +25,7 @@
   "digraph {",
   "  rankdir=TB",
   "  nodesep=0.22",
-  "  ranksep=0.42",
+  "  ranksep=0.36",
   "  graph [fontname=\"Libertinus Serif\", pad=0.12]",
   "  node [shape=box, fontname=\"Libertinus Serif\", fontsize=9, margin=0.07, style=\"rounded,filled\"]",
   "  edge [penwidth=0.6, arrowhead=normal, fontname=\"Libertinus Serif\", fontsize=8]",

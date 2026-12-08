@@ -438,7 +438,7 @@ The 6B list names 31 distinct systems across English trusts --- 24
 commercial products and seven bespoke in-house builds. Beyond the EPR,
 the register tracks around 20 product categories per trust.
 
-#termtable("data/categories.csv", (22%, 78%),
+#termtable("data/categories.csv", (17%, 27%, 56%), what: true,
   caption: [Categories of system tracked per trust in the 6B register.
   #cite(<techregister>, <techregister-expansion>)])
 
@@ -477,10 +477,11 @@ five points: what it #emph[stores], what it #emph[accepts], what it
 holds a #emph[copy] or a pointer. One appears twice: EPS, because it
 leaves a dispense record behind.
 
-#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers and
-  portals. #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
-  <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
-  <nhsapp-tech-spec>)])
+#place(top, float: true, scope: "parent", block(width: 16cm,
+  figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
+    and transactions. #cite(<nhs-spine>, <scr-service>, <eps-service>,
+    <pds-service>, <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
+    <nhsapp-tech-spec>)])))
 
 == Stores and copies
 Two systems hold the record.

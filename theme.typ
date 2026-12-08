@@ -226,10 +226,14 @@
 
 // Table of terms read from a glossary, with the expansion looked up rather
 // than copied. data/categories.csv holds one term per row.
-#let termtable(path, widths, caption: none, size: 8.5pt) = {
+#let termtable(path, widths, caption: none, size: 8.5pt, what: false) = {
   let terms = csv(path).slice(1).map(r => r.at(0))
-  let head = ("Term", "Category")
-  let body = terms.map(t => (strong(t), [#glexp(t)]))
+  let head = if what { ("Term", "Expansion", "What it does") } else { ("Term", "Category") }
+  let body = terms.map(t => if what {
+    (strong(t), [#glexp(t)], [#gl(t).what])
+  } else {
+    (strong(t), [#glexp(t)])
+  })
   figure(
     kind: table,
     gap: 7pt,
