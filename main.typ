@@ -28,6 +28,8 @@
         About
       ]
     ]
+    This document addresses the following questions:
+
     + What is in the NHS App, and where does the data come from?
     + What rights do patients have to see their data?
     + What are the major systems holding patient records today?

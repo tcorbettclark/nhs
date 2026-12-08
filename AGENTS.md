@@ -33,7 +33,10 @@ New prose fails if it trips any of these.
    order"), no rhetorical-question transitions (the document asks
    questions only in About, as a contents list), no "Honestly," or "To be
    clear,", and no "In summary," "Ultimately," or "Moving forward,"
-   endings. Start with the claim; stop at the last point.
+   endings. Start with the claim; stop at the last point. The one
+   exception is the About list on the title page, which is a contents
+   list and needs a lead-in: "This document addresses the following
+   questions:" is allowed there and nowhere else.
 2. **Negative definition.** State what something is; never reach it by
    rejecting a strawman ("It's not about X; it's about Y", "not just A
    but B"). Headings too: "The App is a window, not a copy" → "Portals".
@@ -103,7 +106,9 @@ These look like errors; they are not.
 - About is passed to the template as `about:` and set on the title page.
   Its label is 14pt bold sans, centred, and is a block rather than a
   heading, so it never reaches the contents. The parameter name and the
-  label text are the same word; rename both or neither.
+  label text are the same word; rename both or neither. About may refer
+  to the document itself: it is the only section exempt from the
+  meta-talk ban in Rule 1.
 - Numbers under ten are spelled out as counts in prose; figures for
   measurements, money and years.
 - System descriptions use a five-field pattern (*Stores*, *Accepts*,
