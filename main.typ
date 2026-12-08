@@ -17,7 +17,12 @@
   author: "TCC",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
   about: [
-    #heading(numbering: none, outlined: false)[About]
+    #block(above: 0pt, below: 0.9em, width: 100%)[
+      #align(center)[
+        #set text(font: sans, size: 14pt, weight: "bold")
+        About
+      ]
+    ]
     + What is in the NHS App, and where does the data come from?
     + What rights do patients have to see their data?
     + What are the major systems holding patient records today?

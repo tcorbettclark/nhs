@@ -101,8 +101,9 @@ These look like errors; they are not.
 - Table captions are noun phrases, no colon: "Location and retention of
   GP records."
 - About is passed to the template as `about:` and set on the title page.
-  Its heading is `outlined: false`. The parameter name and heading text
-  are the same word; rename both or neither.
+  Its label is 14pt bold sans, centred, and is a block rather than a
+  heading, so it never reaches the contents. The parameter name and the
+  label text are the same word; rename both or neither.
 - Numbers under ten are spelled out as counts in prose; figures for
   measurements, money and years.
 - System descriptions use a five-field pattern (*Stores*, *Accepts*,
