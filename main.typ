@@ -88,7 +88,9 @@ Access covers entries added since the practice switched the feature on,
 not the historic record. NHS England Digital states that this applies to
 "future (prospective) record entries and not historic data", and
 practices choose what patients can see and how far back they can see it.
-#cite(<gp-records-app>)
+#cite(<gp-records-app>) A patient who wants more requests the detailed
+coded record, which the practice also controls, down to the date range and
+the level of detail. #cite(<nhsapp-tech-spec>)
 
 The record itself comes from the practice's clinical system, EMIS Web or
 SystmOne, which together cover about 99% of the market.
@@ -196,6 +198,80 @@ destination. The App sends anonymised analytics to it.
 
 #figure(fig-app, caption: [Patterns of exchange between the NHS App and
   the organisations behind it.]) <fig-patterns>
+
+== How the App is built <sec-app-built>
+NHS England runs the App as one of the National Digital Channels.
+#cite(<nhsapp-tech-spec>) The Department of Health and Social Care
+announced the App in July 2018. NHS Digital and NHS England developed it,
+and Kainos worked on design and delivery from 2017, through the beta and
+after launch. #cite(<dhhs-nhsapp-2018>, <kainos-nhsapp>)
+
+The iOS and Android apps are native shells around a web application. The
+web layer holds the business logic, and the native shell supplies
+biometrics, notifications, file storage, the calendar, and the camera
+used at registration. The same web layer serves a browser, so the App
+runs on a desktop, with some features mobile only.
+#cite(<nhsapp-tech-spec>)
+
+The service runs on Microsoft Azure in two UK regions, mostly on Azure
+Kubernetes Service, with serverless components for the rest. Traffic
+arrives through Akamai and a Kona web application firewall, and Azure
+Traffic Manager. Capacity is added and removed as load changes.
+#cite(<nhsapp-tech-spec>)
+
+Login hands off to NHS login over OAuth. #cite(<nhsapp-tech-spec>)
+Registration checks a passport or driving licence and a liveness test
+through iProov. Accounts are proofed to p0, p5 or p9. p5 proves identity
+from answers to questions; p9 proves it by matching the person to the
+photo on their document. The App accepts
+p5 and p9, and calls IM1 to check GP linkage details, which lifts an
+account to p9. #cite(<nhsapp-tech-spec>)
+
+NHS England counts three integration patterns: API, responsive web and
+link out. #cite(<nhsapp-tech-spec>) The matrix in @sec-app-sources splits
+the API pattern by which organisation holds the interface. Most APIs are reached through the NHS
+API management platform, which handles authentication with NHS login,
+and third-party services send messages through the NHS App API, which is
+how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
+
+== Limits of the App <sec-app-limits>
+#strong[GP appointments.] A practice decides which appointments to make
+available to App users, so the list differs from practice to practice.
+#cite(<nhsapp-tech-spec>)
+
+#strong[Prescription tracking.] 3,376 pharmacy sites were live with the
+national tracking service in October 2026, 32% of the total. A site
+outside it shows the request and not how far the request has got.
+#cite(<nhsapp-stats-oct26>)
+
+#strong[Vaccination booking.] The App stopped taking COVID-19 and flu
+vaccination bookings in September 2026. NHS England has published no
+reason. #cite(<nhsapp-release-notes>)
+
+#strong[Desktop.] Some features of the mobile app are absent from the
+browser version, among them the ones that use the device: biometric
+login, notifications and the camera at registration.
+#cite(<nhsapp-tech-spec>)
+
+== Release history <sec-app-history>
+The App was in private beta by September 2018 and in the Apple and
+Google stores in December 2018. #cite(<kainos-nhsapp>) NHS England began
+the public rollout on 23 January 2019, with most practices live between
+April and June and all of them by 1 July 2019.
+#cite(<nhse-app-rollout>)
+
+By December 2023, its fifth anniversary, 33.6 million people had
+registered, and 25.8 million logged in that month.
+#cite(<nhse-app-five-years>)
+
+NHS England's release notes list 113 releases between 10 January 2023,
+version 2.26, and 7 December 2026, version 4.88. Thirty-seven of them fall
+in 2026, about one a week. Most fix bugs, change wording, or widen accessibility; features
+arrive between them. #cite(<nhsapp-release-notes>)
+
+In October 2026 the App had 39.6 million registered users, 101.8 million
+login sessions, and 8.0 million repeat prescription orders.
+#cite(<nhsapp-stats-oct26>)
 
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against

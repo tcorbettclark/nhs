@@ -899,3 +899,45 @@ im1-mechanisms:
   author: "NHS England Digital"
   title: "Interface mechanisms guidance"
   url: "https://digital.nhs.uk/services/digital-services-for-integrated-care/im1-pairing-integration/interface-mechanisms-guidance"
+
+dhhs-nhsapp-2018:
+  type: Web
+  author: "Department of Health and Social Care"
+  title: "New NHS app will make it quicker and easier to access health services"
+  date: 2018-07-02
+  url: "https://www.gov.uk/government/news/new-nhs-app-will-make-it-quicker-and-easier-to-access-health-services"
+
+nhse-app-rollout:
+  type: Web
+  author: "NHS England"
+  title: "NHS App begins public rollout"
+  date: 2019-01-23
+  url: "https://www.england.nhs.uk/2019/01/nhs-app-begins-public-rollout/"
+
+kainos-nhsapp:
+  type: Web
+  author: "Kainos"
+  title: "NHS App: a game-changing approach to digital health"
+  date: 2024-02-07
+  url: "https://www.kainos.com/insights/success-stories/nhs-app"
+
+nhse-app-five-years:
+  type: Web
+  author: "NHS England"
+  title: "NHS App reaches record users on fifth anniversary"
+  date: 2023-12-27
+  url: "https://www.england.nhs.uk/2023/12/nhs-app-reaches-record-users-on-fifth-anniversary/"
+
+nhsapp-release-notes:
+  type: Web
+  author: "NHS"
+  title: "NHS App release notes"
+  date: 2026-12-07
+  url: "https://www.nhs.uk/nhs-app/about/nhs-app-release-notes/"
+
+nhsapp-stats-oct26:
+  type: Web
+  author: "NHS England Digital"
+  title: "NHS App Management Information — October 2026"
+  date: 2026-11-27
+  url: "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/october-2026"
