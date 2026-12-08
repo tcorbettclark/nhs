@@ -25,7 +25,7 @@
     numbering: "1",
   )
 
-  set text(font: "New Computer Modern", size: 9.5pt, lang: "en", hyphenate: true)
+  set text(font: "Libertinus Serif", size: 10pt, lang: "en", hyphenate: true)
   set par(justify: false, leading: 0.6em, spacing: 1.05em)
 
   set heading(numbering: "1.1.1")
@@ -34,15 +34,15 @@
   // Gaps are absolute, not em: an em below a heading resolves against the
   // body size, which made headings tighter than the space between paragraphs.
   show heading.where(level: 1): it => block(above: 24pt, below: 10pt)[
-    #set text(font: sans, size: 15pt, weight: "bold")
+    #set text(font: sans, size: 16pt, weight: "bold")
     #it
   ]
   show heading.where(level: 2): it => block(above: 18pt, below: 7pt)[
-    #set text(font: sans, size: 11.5pt, weight: "bold")
+    #set text(font: sans, size: 12.5pt, weight: "bold")
     #it
   ]
   show heading.where(level: 3): it => block(above: 15pt, below: 6pt)[
-    #set text(font: sans, size: 10pt, weight: "bold", style: "italic")
+    #set text(font: sans, size: 10.5pt, weight: "bold", style: "italic")
     #it
   ]
 
@@ -98,7 +98,7 @@
   widths,
   caption: none,
   aligns: auto,
-  size: 8pt,
+  size: 8.5pt,
   bold-first: true,
 ) = {
   let rows = csv(path)
