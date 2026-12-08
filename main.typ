@@ -3,7 +3,8 @@
 
 #import "theme.typ": *
 #import "figs/fig-app.typ": fig as fig-app
-#import "figs/fig-im1.typ": fig as fig-im1
+#import "figs/fig-prescription.typ": fig as fig-prescription
+#import "figs/fig-booking.typ": fig as fig-booking
 #import "figs/fig-plumbing.typ": fig as fig-plumbing
 #import "figs/fig-counts.typ": fig as fig-counts
 
@@ -148,19 +149,28 @@ million a month between more than 22,000 organisations. It is the
 mechanism by which a discharge summary reaches a practice.
 #cite(<mesh-service>, <spine-futures>)
 
-== Sources for each screen <sec-app-sources>
-#datatable("data/appsources.csv", (18%, 32%, 20%, 30%),
-  caption: [Sources and copies for each App screen.
-  #cite(<nhsapp-tech-spec>, <nhsapp-documents>, <pca-how>)])
+== Use cases and patterns <sec-app-sources>
+#datatable("data/appsources.csv", (17%, 27%, 13%, 11%, 32%),
+  caption: [Use cases in the NHS App, with the pattern each one follows and
+  whether it reads or writes. #cite(<nhsapp-tech-spec>, <nhsapp-documents>,
+  <pca-how>)])
 
-The App has about twenty integrations, and they arrive in four ways.
+#tablenote[The slots come from the aggregator. The booking itself is a
+  write: IM1's Patient suite carries booking as well as repeat requests and
+  document filing. #cite(<im1-standards>)]
 
-- #strong[API, rendered in the App.] The App calls the NHS API platform,
-  which calls the producer, with the NHS login ID token as the claim, and
-  formats the answer for the screen.
-- #strong[API, direct to the supplier.] The GP record, its documents, test
-  results, appointments and prescription requests go through IM1 to the
-  practice's system, with the NHS login credentials handed over.
+The App has about twenty integrations, and they exchange in five patterns,
+drawn in @fig-patterns on #ref(<fig-patterns>, form: "page").
+
+- #strong[National API.] The App calls the NHS API platform, which calls
+  the producer, with the NHS login ID token as the claim, and formats the
+  answer for the screen.
+- #strong[Supplier interface.] The GP record, its documents and test
+  results, and the repeat request go through IM1 to the practice's system,
+  with the NHS login credentials handed over.
+- #strong[Aggregator.] The Patient Care Aggregator asks the e-Referral
+  Service and the trust's booking system, merges the answers and keeps none
+  of them.
 - #strong[Embedded web application.] The App frames another
   organisation's site and signs the patient in once through NHS login. The
   data never passes through the App.
@@ -170,15 +180,16 @@ Most screens are the last two kinds. Health information, service search,
 111, online consultation, vaccination booking, the national data
 opt-out, Be Part of Research, the proxy-application pilot and the
 Digital Health Check are other people's web pages, embedded or opened in
-a browser. Only the two API routes put NHS data on a screen the App
-controls.
+a browser. Only the first three patterns put NHS data on a screen the
+App controls.
 
 The SCR and NCRS are clinician-facing and have no patient route, so a
 medication list in the App came from the practice's system rather than
 from the national summary. The Federated Data Platform appears only as a
 destination. The App sends anonymised analytics to it.
 
-#figure(fig-app, caption: [Routes by which data reaches the NHS App.])
+#figure(fig-app, caption: [Patterns of exchange between the NHS App and
+  the organisations behind it.]) <fig-patterns>
 
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against
@@ -402,8 +413,10 @@ in June 2025 and then ran at four sites covering 42,000 patients.
   Integrated Care 5, Children's 3, Women's and Children's 1, Women's 1
   (total 209).
 
+The nine largest are drawn in @fig-counts on #ref(<fig-counts>, form: "page").
+
 #figure(fig-counts, caption: [EPR products by number of English trusts.
-  #cite(<techregister-epr-list>, <epr-list-6b>)])
+  #cite(<techregister-epr-list>, <epr-list-6b>)]) <fig-counts>
 
 6B's Freedom of Information (FOI) and news-derived list covers "all 214
 NHS Trusts in England and the Electronic Patient Record (EPR) they have
@@ -477,11 +490,6 @@ five points: what it #emph[stores], what it #emph[accepts], what it
 holds a #emph[copy] or a pointer. One appears twice: EPS, because it
 leaves a dispense record behind.
 
-#place(top, float: true, scope: "parent", block(width: 16cm,
-  figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
-    and transactions. #cite(<nhs-spine>, <scr-service>, <eps-service>,
-    <pds-service>, <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
-    <nhsapp-tech-spec>)])))
 
 == Stores and copies
 Two systems hold the record.
@@ -555,6 +563,11 @@ Service and from trust booking systems and patient portals.
 Patient Care Aggregator API can only be used by our own NHS App".
 #emph[Direction] pull on request, push for locators and notifications.
 #emph[Copy] no: an index of locators. #cite(<pca-how>, <wayfinder-spec>)
+One lookup runs as @fig-booking on #ref(<fig-booking>, form: "page").
+
+#figure(fig-booking, caption: [An appointment lookup through the Patient
+  Care Aggregator, which asks, merges and keeps nothing. #cite(<pca-how>,
+  <wayfinder-spec>)]) <fig-booking>
 
 A second index is being built for documents. #strong[NRL.] #emph[Stores]
 a DocumentReference for each shared document --- what it is, who holds
@@ -584,9 +597,6 @@ booking, repeat requests, filing a document. #emph[Copy] none: the
 Patient API "cannot be used by the consuming system to view, retain,
 cache, analyse, process, or store any of the data displayed to the
 user". #cite(<im1-standards>, <im1-mechanisms>)
-
-#figure(fig-im1, caption: [The App reading a GP record and sending a
-  request through IM1. #cite(<im1-standards>, <im1-mechanisms>)])
 
 #strong[GP Connect.] #emph[Stores] nothing. It is the national counterpart
 to IM1: a set of APIs and a mediation service in front of the same
@@ -628,6 +638,11 @@ payment, and the App for status and the barcode. #emph[Direction] push
 out to the dispenser, pull for status. #emph[Copy] the dispense record,
 which persists because payment depends on it; over 95% of prescriptions
 in England are electronic. #cite(<eps-service>, <nhsbsa-gphs>)
+One prescription runs end to end in @fig-prescription on #ref(<fig-prescription>, form: "page").
+
+#figure(fig-prescription, caption: [A repeat prescription from request to
+  collection, and the dispense record that payment depends on.
+  #cite(<im1-standards>, <eps-service>, <nhsbsa-gphs>)]) <fig-prescription>
 
 == Portals <sec-portals>
 #strong[NCRS.] #emph[Stores] nothing. It gives a clinician "a quick,
@@ -670,6 +685,12 @@ IM1; the REST prescription tracker is deprecated in favour of a FHIR
 replacement. Suppliers differ in what they have built behind them, and
 in who is allowed to connect.
 #cite(<gpconnect-send-document>, <gpconnect-pfs>, <eps-tracker-api>)
+The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form: "page").
+
+#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
+  and transactions. #cite(<nhs-spine>, <scr-service>, <eps-service>,
+  <pds-service>, <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
+  <nhsapp-tech-spec>)]) <fig-plumbing>
 
 = The devolved nations <sec-nations>
 The counts above are England's. The other three nations answer the same

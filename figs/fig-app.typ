@@ -6,10 +6,11 @@
 #let fig = arch(
   left: (title: [NHS App], note: [front-end only]),
   lanes: (
-    (gate: [API platform], note: [FHIR over HTTPS], source: [PDS, EPS, PCA]),
-    (gate: [IM1 or GP Connect], note: [supplier API], source: [GP system], write: true),
-    (gate: [Trust portal], note: [deep link, HTML: letters and questionnaires], link: true, span: true),
-    (gate: [Messaging service], note: [push · stored in the App], source: [sending organisation], push: true),
+    (gate: [NHS API platform], note: [national API, FHIR], source: [PDS, EPS]),
+    (gate: [IM1 or GP Connect], note: [supplier interface], source: [GP system], write: true),
+    (gate: [Patient Care Aggregator], note: [aggregator], source: [e-RS, booking system], write: true),
+    (gate: [Trust portal], note: [embedded or link out: letters, questionnaires], link: true, span: true),
+    (gate: [Messaging service], note: [push, stored in the App], source: [sending organisation], push: true),
   ),
 )
 
