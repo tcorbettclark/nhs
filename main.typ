@@ -1086,8 +1086,8 @@ record --- except nationally, for 1.9 million people, in Northern
 Ireland, and commercially, in patches, for the one in six adults
 registered with PKB.
 
-= Glossary
-== All terms
+= Glossary <sec-glossary>
+#heading(level: 2, outlined: false)[All terms]
 Every term used in this document, in alphabetical order.
 #block(above: 6pt, below: 8pt)[
   #set text(size: 8.5pt)
@@ -1120,7 +1120,7 @@ Every term used in this document, in alphabetical order.
 )
 
 #for (title, kind, note) in gloss-groups [
-  #heading(level: 2)[#title]
+  #heading(level: 2, outlined: false)[#title]
   #par(note)
   #gloss-table(
     gloss-rows.filter(r => r.type == kind),
