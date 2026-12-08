@@ -44,14 +44,13 @@ renders data from other systems behind an NHS login, reading GP systems
 directly and national services hosted on the Spine, and it keeps only
 the messages sent to it. Patients see a subset of their record.
 
-Patients see different amounts depending on their trust and their
-practice. In April 2026 every acute and specialist acute trust in
-England --- 134 of 134 --- was connected to the App for referrals and
-appointments, and 149 trusts were live with some feature, 14 of them
-mental health trusts. Documents, letters and questionnaires are a
-separate feature that a trust enables, and the patient help pages still
-say that "some healthcare providers do not share hospital documents and
-questionnaires in the app".
+Their trust and their practice decide what a patient sees. In April 2026
+every acute and specialist acute trust in England --- 134 of 134 --- was
+connected to the App for referrals and appointments, and 149 trusts were
+live with some feature, 14 of them mental health trusts. Trusts choose
+whether to provide letters and questionnaires in the App, and the
+patient help pages still say that "some healthcare providers do not
+share hospital documents and questionnaires in the app".
 #cite(<nhsapp-ra-newsletter-apr26>, <nhsapp-documents>)
 
 == NHS login
@@ -227,8 +226,8 @@ Historic GP entries are not covered, and a patient obtains them with a
 subject access request. #cite(<nhsengland-online-access>)
 
 No equivalent obligation applies to hospital records, as far as I could
-identify. Access is ad hoc and organised trust by trust, as @sec-app
-shows.
+identify. Each trust decides which parts of a record to show, as
+@sec-app shows.
 
 The House of Commons Library describes the position as legal rights plus
 "plans to improve data sharing in the NHS in England", not yet
