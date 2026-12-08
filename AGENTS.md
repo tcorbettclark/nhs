@@ -71,6 +71,12 @@ seen in this repository.
    "because" clause is fine when the main clause names its subject.
    Question-marked headings and the About list are exempt.
 
+11. **Keep to the subject.** A section describes its own subject: not
+   another section's table ("eight of the nine rows leave no copy in the
+   App"), and not the argument its own descriptions already make ("A view
+   confers no holding. A copy does confer a holding."). Point at another
+   section with a label; do not recite it.
+
 Local calibration: the note uses `---` for appositive asides ("...the
 SCR --- 96% of people, GP-sourced --- and shared care records..."). That
 is not a dramatic pause, but keep it to one or two a page. Quotations
@@ -91,6 +97,7 @@ comments on this note.
 | **The maintenance count.** "Nine systems carry most of the movement" | Becomes false the moment a system is added or merged | "System responsibilities: a store holds the record, a copy holds some of it nationally, …" |
 | **The characterisation of a number.** "The figure is a floor rather than a total, because … are not counted" | Qualifies the figure instead of stating its scope; the reader has to work out what is in it | "… are not counted in these figures": name the excluded set, and let the number stand |
 | **The placeholder opener.** "Where the record sits, and for how long"; "What crosses is limited to …"; "Where each screen comes from" | The subject arrives after the verb, or never; the reader holds a blank until the noun turns up | "Location and retention of GP records"; "This is limited to …"; "Sources for each screen" |
+| **The borrowed detail.** "Section 1.6 sets out … eight of the nine rows leave no copy"; **the restated thesis.** "A view confers no holding. A copy does confer a holding." | The first asks the reader to hold another section's table in mind, and they will not turn back; the second re-argues what the descriptions have just shown | Keep the detail in the section that owns it; stop when the description ends |
 | **The meta-sentence.** "This document answers the following questions, in order" *(history)* | Announces structure the headings already show | "This document addresses the following questions", once, in About, where it is a list of contents by other means |
 | **The flourish in a title.** "What this adds up to" *(history)* | Summary dressed as a conclusion | "Summary" |
 | **The flat legal claim.** "cannot lawfully answer as controller" *(history)* | Stronger than the evidence supports | "In the typical processor arrangement the supplier owes the patient no freestanding duty … though controller status is decided case by case" |

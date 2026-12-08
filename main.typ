@@ -283,16 +283,12 @@ years after death, while adult hospital records are kept for at least
 eight years and children's records until the patient's 25th or 26th
 birthday. #cite(<records-retention>)
 
-The longitudinal GP record and the episodic trust records therefore
-differ in law as well as in practice.
-
 == Other categories of system
 Every trust also runs around nineteen further categories of system,
 from patient administration and diagnostics to document management and
 workforce management; @sec-categories lists them with their
-abbreviations expanded. One of them is patient portals --- 29
-products in the register --- whose second most-used product is the
-patient-held record of @sec-phr. GP practices separately run document
+abbreviations expanded. One of them is patient portals, whose
+second most-used product is the patient-held record of @sec-phr. GP practices separately run document
 management, digital triage and patient communication tools.
 #cite(<techregister>, <techregister-expansion>)
 
@@ -457,10 +453,8 @@ organisations. No published count exists.
   by Guy's and St Thomas' and King's College Hospital trusts, disrupted
   blood testing across south-east London and postponed thousands of
   appointments and procedures across the affected trusts.
-  #cite(<nhsengland-synnovis>)
+    #cite(<nhsengland-synnovis>)
 
-Each incident hit one organisation and stopped clinical work at the
-others that relied on it.
 
 = Stores, copies, indexes, pipes and portals <sec-plumbing>
 @sec-systems counts the systems. This section describes what each one
@@ -518,8 +512,7 @@ and out-of-hours services. #emph[Direction] push in, pull out.
 wrote it, kept nationally as a summary and not as the record.
 #cite(<scr-service>, <scr-viewing>)
 
-The inbox and the dispense record are described elsewhere: the inbox in
-@sec-portals, the dispense record with the pipes in @sec-pipes.
+The dispense record is described with the pipes in @sec-pipes.
 
 == Indexes
 An index holds no record. It holds the fact that one exists, and where.
@@ -616,10 +609,8 @@ which persists because payment depends on it; over 95% of prescriptions
 in England are electronic. #cite(<eps-service>, <nhsbsa-gphs>)
 
 == Portals <sec-portals>
-A portal renders other systems' data for a person. NCRS does it for
-clinicians and the NHS App for patients; neither adds a copy of the
-record. A trust's patient engagement portal does hold the letters it is
-sent.
+A portal surfaces data from other systems. For example, NCRS surfaces
+data for clinicians and the NHS App surfaces data for patients.
 
 #strong[NCRS.] #emph[Stores] nothing. It gives a clinician "a quick,
 secure and free to use way ... to access national patient information" in
@@ -627,28 +618,11 @@ one screen instead of five logins. #emph[Accepts] nothing. #emph[Serves]
 clinicians in direct care. #emph[Direction] pull. #emph[Copy] none: a
 portal, not a holder. #cite(<ncrs-service>)
 
-@sec-app-sources sets out where each screen comes from: eight of the nine rows leave no copy in the App,
-because the record is queried, formatted and discarded at the end of the
-request, and no screen of the App is a copy of a hospital's record or of a
-practice's. The ninth is a store in its own right. The NHS App Messaging Service holds "a secure repository of the
-messages" and keeps them "for as long as your NHS login exists", and NHS
-England is a controller for them; the NHS App API is how a sender reaches
-it. #cite(<nhsapp-messaging-privacy>, <nhsapp-api>)
 
-Under IM1, a consuming application "cannot be used ... to view, retain, cache, analyse,
-process, or store any of the data displayed to the user". The restriction
-is contractual as well as architectural.
-#cite(<im1-mechanisms>)
 
-A view confers no holding: the letter
-in the App is the trust's letter, in the trust's portal, and it leaves
-the App's view when the trust stops showing it --- which is why the help
-pages tell a patient who cannot find a document to go back to the
-provider, and why some documents show as "unavailable". A copy does
-confer a holding. Three of them are national: the SCR, the EPS dispense
-record and the message inbox. Each is held by an organisation other than
-the one that wrote it, and a subject access request lies against that
-holder as well.
+
+
+
 
 == Relevant specifications <sec-interfaces>
 A standard says what a record must contain and how it is encoded
