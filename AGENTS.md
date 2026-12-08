@@ -63,6 +63,14 @@ seen in this repository.
    than a total, because ... are not counted". The characterisation is
    something the reader has to decode; the exclusion is the content.
 
+10. **Name the subject first.** A clause is not the subject of a sentence
+   or the head of a heading. "What crosses is limited to …" → "This is
+   limited to …"; "What varies is who must implement them" →
+   "Implementation is mandatory for some and optional for others"; "Where
+   each screen comes from" → "Sources for each screen". A fronted "when" or
+   "because" clause is fine when the main clause names its subject.
+   Question-marked headings and the About list are exempt.
+
 Local calibration: the note uses `---` for appositive asides ("...the
 SCR --- 96% of people, GP-sourced --- and shared care records..."). That
 is not a dramatic pause, but keep it to one or two a page. Quotations
@@ -82,7 +90,7 @@ comments on this note.
 | **The inflated title.** "The specifications these are built to" | Grand; describes the author's arrangement of the material, not the material | "Relevant specifications" |
 | **The maintenance count.** "Nine systems carry most of the movement" | Becomes false the moment a system is added or merged | "System responsibilities: a store holds the record, a copy holds some of it nationally, …" |
 | **The characterisation of a number.** "The figure is a floor rather than a total, because … are not counted" | Qualifies the figure instead of stating its scope; the reader has to work out what is in it | "… are not counted in these figures": name the excluded set, and let the number stand |
-| **The interrogative opener in a caption or heading.** "Where the record sits, and for how long." | Reads as a question the section then answers; "where" plus a vague verb ("sits") carries less than the noun | "Location and retention of GP records": subject first, noun phrase |
+| **The placeholder opener.** "Where the record sits, and for how long"; "What crosses is limited to …"; "Where each screen comes from" | The subject arrives after the verb, or never; the reader holds a blank until the noun turns up | "Location and retention of GP records"; "This is limited to …"; "Sources for each screen" |
 | **The meta-sentence.** "This document answers the following questions, in order" *(history)* | Announces structure the headings already show | "This document addresses the following questions", once, in About, where it is a list of contents by other means |
 | **The flourish in a title.** "What this adds up to" *(history)* | Summary dressed as a conclusion | "Summary" |
 | **The flat legal claim.** "cannot lawfully answer as controller" *(history)* | Stronger than the evidence supports | "In the typical processor arrangement the supplier owes the patient no freestanding duty … though controller status is decided case by case" |
@@ -90,6 +98,7 @@ comments on this note.
 | **The triad.** "faster, safer and more joined up" | Three adjectives where one measurement belongs | One number, or nothing |
 | **"It is worth noting", "Importantly", "Crucially", "Notably"** | Tells the reader what to feel | Delete. If the sentence matters, it matters without the flag |
 | **"ecosystem", "journey", "delve", "unpack", "harness", "leverage", "robust", "at scale"** | Imported vocabulary; each one displaces a concrete word | Name the systems, the number, the mechanism |
+| **"default-on", "opt-out"** | A compound coined for a slide; it names the setting, not the behaviour | "Practices must open it to patients without being asked" |
 | **"not just X but Y"** | Same as the reversal, in list form | State Y |
 | **Rhetorical questions** | The document asks questions only in About, where they are a contents list and are answered in order | State the answer |
 | **The summary of the summary.** "In conclusion, X, Y and Z" | Repeats the section the reader just read | Delete, or leave one sentence that adds a fact |
@@ -157,6 +166,7 @@ with an actor and a number.
 
 - Every new factual statement has a citation, or says it is an estimate.
 - No initialism appears before its expansion.
+- No sentence makes a clause its subject, and no heading lacks a head noun.
 - No heading states an opinion.
 - No adjective that is not measured.
 - No sentence that exists only to introduce the next sentence.

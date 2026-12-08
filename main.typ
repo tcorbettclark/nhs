@@ -41,7 +41,8 @@ renders data from other systems behind an NHS login, reading GP systems
 directly and national services hosted on the Spine, and it keeps only
 the messages sent to it. Patients see a subset of their record.
 
-What they see depends on their trust as well as their practice. In April
+Patients see different amounts depending on their trust and their
+practice. In April
 2026 every acute and specialist acute trust in England --- 134 of 134 ---
 was connected to the App for referrals and appointments, and 149 trusts
 were live with some feature, 14 of them mental health trusts. Documents,
@@ -139,7 +140,7 @@ about 40 million a month between more than 22,000 organisations, and it
 is the mechanism by which a discharge summary reaches a practice.
 #cite(<mesh-service>, <spine-futures>)
 
-== Where each screen comes from <sec-app-sources>
+== Sources for each screen <sec-app-sources>
 #datatable("data/appsources.csv", (18%, 32%, 20%, 30%),
   caption: [What the App shows, where it comes from, and whether a copy is
   kept. #cite(<nhsapp-tech-spec>, <nhsapp-documents>, <pca-how>)])
@@ -208,7 +209,7 @@ identifying which system holds it and asking that organisation, not
 "the NHS": the rights regime matches the fragmented storage described
 in @sec-systems.
 
-== Default-on digital access
+== Automatic online access
 GP practices must give patients online access to new record information
 under #strong[regulation 71ZA] of the GP Contracts Regulations 2015, as
 inserted by a 2023 amendment. #cite(<reg71za-openleg>, <reg71za-legislation>, <nhsengland-online-access>, <nhsdigital-nhsapp-access>)
@@ -216,7 +217,7 @@ inserted by a 2023 amendment. #cite(<reg71za-openleg>, <reg71za-legislation>, <n
 Historic GP entries are not covered. Obtaining those requires a subject
 access request.
 
-Hospital records have no equivalent default-on obligation that I could
+No equivalent obligation applies to hospital records, as far as I could
 identify. Access is ad hoc and organised trust by trust, as @sec-app
 shows.
 
@@ -225,7 +226,7 @@ The House of Commons Library describes the position as legal rights plus
 implemented. #cite(<commons-sn07103>, <commons-cbp10686>)
 
 = Major systems holding patient data today <sec-systems>
-== Why the landscape looks like this
+== The NPfIT inheritance
 The National Programme for IT (NPfIT), launched in 2002, was "designed to reform the way the NHS in England
 uses information" through centrally specified systems bought under a
 small number of large contracts. #cite(<pac-npfit>) It was dismantled
@@ -249,22 +250,8 @@ rather than replace them.
 
 The EMIS and SystmOne instances hold longitudinal records for most of
 the population; the trusts hold episodic records. GP data is
-also the only category with a contractual default-on route to patients
-(reg 71ZA).
-
-== Moving and keeping GP records
-When a patient changes practice, GP2GP --- "part of the Spine secure messaging platform" ---
-"allows healthcare workers to transfer patients' electronic health
-records securely and quickly between their old and new practices", and
-the GP contract "requires practices to use the GP2GP facility for the
-transfer of patient records between practices". #cite(<gp2gp>,
-<nhsengland-gp2gp-contract>) Retention is governed by the Records
-Management Code of Practice: GP records of living patients are kept for
-life ("continual retention") and for ten years after death, while
-adult hospital records are kept for at least eight years and
-children's records until the patient's 25th or 26th birthday.
-#cite(<records-retention>) The longitudinal GP record and the episodic
-trust records therefore differ in law as well as in practice.
+also the only category that practices must open to patients without
+being asked (reg 71ZA).
 
 == Secondary care <sec-epr-table>
 #datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left },
@@ -273,6 +260,31 @@ trust records therefore differ in law as well as in practice.
 #tablenote[Counts and type bands are derived from 6B's published table,
 which lists 209 trusts --- its text says "all 214" --- and includes two
 trusts recorded with no EPR.]
+
+== Moving and keeping health records
+GP records move with the patient. When a patient changes practice, GP2GP
+--- "part of the Spine secure messaging platform" --- "allows healthcare
+workers to transfer patients' electronic health records securely and
+quickly between their old and new practices", and the GP contract
+"requires practices to use the GP2GP facility for the transfer of
+patient records between practices". #cite(<gp2gp>,
+<nhsengland-gp2gp-contract>)
+
+Nothing plays that part for hospital records: a trust's record stays in
+its own EPR, one per trust (@sec-epr-table), and a second trust treating
+the same patient builds its own. This is limited to the discharge summary, which the NHS Standard Contract requires the trust to send to
+the GP (@sec-pipes), and, under the EPR integration programme, document
+pointers that let a clinician ask where a record is instead of receiving
+a copy. #cite(<toc-discharge-standard>, <nhse-epr-integration>)
+
+Retention is set by the Records Management Code of Practice: GP records
+of living patients are kept for life ("continual retention") and for ten
+years after death, while adult hospital records are kept for at least
+eight years and children's records until the patient's 25th or 26th
+birthday. #cite(<records-retention>)
+
+The longitudinal GP record and the episodic trust records therefore
+differ in law as well as in practice.
 
 == Other categories of system
 Every trust also runs around nineteen further categories of system,
@@ -660,12 +672,12 @@ public document I found that states, flow by flow, whether data is stored
 in a database, held in a cache or transient. The retention column in
 @sec-plumbing rests on it. #cite(<wayfinder-spec>)
 
-All of these specifications are national. What varies is who must
-implement them and who is permitted to. Send Document is "no longer onboarding
+All of these specifications are national. Implementation is mandatory for
+some and optional for others. Send Document is "no longer onboarding
 suppliers"; the Patient Facing APIs are open to new market entrants only,
 which is why they serve Medicus and not the 99% of practices on IM1; the
 REST prescription tracker is deprecated in favour of a FHIR
-replacement. What differs is what suppliers have built behind them, and who is
+replacement. Suppliers differ in what they have built behind them, and in who is
 allowed to connect.
 #cite(<gpconnect-send-document>, <gpconnect-pfs>, <eps-tracker-api>)
 
@@ -785,8 +797,8 @@ own purposes would itself be a controller for that processing.
 Patient-facing access is a product feature and a decision for each
 trust, not a contractual requirement. #cite(<icb-westnorthlondon>, <glos-portal>)
 
-Where suppliers hold national-scale data, contractual transparency is
-contested. NHS England published the Palantir FDP contract at 586 pages
+Contractual transparency is contested where suppliers hold national-scale
+data. NHS England published the Palantir FDP contract at 586 pages
 long; it "blocks out significant parts of the content, including most of
 the information under the heading 'protection of personal data'".
 #cite(<fdp-award>, <dhn-fdp-contract>, <fdp-explainer>)
@@ -797,7 +809,7 @@ and several carry legal force under s.250 of the Health and Social Care
 Act 2012. The binding core for records is #strong[SNOMED CT] (Systematized Nomenclature of Medicine Clinical Terms)
 for clinical coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
 Number for identity, #strong[dm+d] for medicines, and the
-#strong[DSPT] (Data Security and Protection Toolkit) for security. How those standards travel between systems is in @sec-interfaces.
+#strong[DSPT] (Data Security and Protection Toolkit) for security. @sec-interfaces covers how those standards travel between systems.
 
 The #strong[NHS Standards Directory] lists the standards, promising that
 they "help data work together for users in health and adult social care
@@ -909,8 +921,8 @@ million citizens of Lagos State, Nigeria". #cite(<pkb-1in6>)
 The difference from the SPR is custody. The SPR will show patients a
 view of data that others hold; PKB makes the patient the point of
 aggregation and sharing, and has done since before either national
-programme existed. What it cannot do is reach the records of organisations that have not
-bought in: coverage remains trust by trust and practice by practice.
+programme existed. It cannot reach the records of organisations that have
+not bought in: coverage remains trust by trust and practice by practice.
 
 == Contested ground
 Most of this note is descriptive, but three of its subjects are
