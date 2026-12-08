@@ -1,6 +1,6 @@
 Section in App,What it shows
-Prescriptions,"""Medicines record"" — items prescribed, prescription type"
-Appointments,"""Appointment notes and other updates"" — consultation notes and events"
+Prescriptions,"""Medicines record"", covering items prescribed and prescription type"
+Appointments,"""Appointment notes and other updates"", covering consultation notes and events"
 Test results,"Some GP- and hospital-ordered results, with graphs over time"
 Health conditions,"Allergies, adverse reactions, health conditions (depends on clinical system)"
 Documents,"Uploaded/pushed documents, plus hospital letters"

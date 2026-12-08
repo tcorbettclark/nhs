@@ -6,5 +6,5 @@ Section,Comes from,Arrival,Copy kept
 "Appointments, referrals, waiting lists","e-Referral Service and the Patient Care Aggregator; national waiting-list returns","API, aggregated on request","No at the aggregator; the waiting list is a national copy"
 "Hospital letters and questionnaires","The trust's patient portal, opened from the App","Deep link","No; the letter stays in the portal"
 "Nominated pharmacy","PDS, with NHS Service Search for the choice","API","No in the App; it is a PDS record"
-"Organ donation decision","NHS Blood and Transplant","API","No in the App; held by NHSBT"
+"Organ donation decision","NHS Blood and Transplant","API","No in the App; held by NHS Blood and Transplant"
 "Messages","NHS App Messaging Service","Push, by the sending organisation","Yes, for as long as the NHS login exists"

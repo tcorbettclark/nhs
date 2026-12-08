@@ -1,4 +1,4 @@
-Pipe,Carries,Direction,Latency,Keeps content
+Mechanism,Carries,Direction,Latency,Keeps content
 IM1,"Queries and writes against a GP system","Pull, with write paths","Real time","No: a licence condition"
 "GP Connect","Queries against a GP system; Send Document pushes in","Pull, one push path","Real time","No"
 MESH,"Files between organisations","Push, store and forward","Until collected; non-delivery after five days","Until collected"

@@ -1,16 +1,16 @@
 Standard,Role,Legal basis
 "HL7 FHIR (""a standard for health care data exchange, published by HL7®"")",The modern exchange standard,Listed in NHS Standards Directory
-UK Core FHIR Release 4,"The UK profile of FHIR — ""Underpins the development, maintenance and publication of the UK Core Fast Healthcare Interoperability Resources (FHIR) standard""","DAPB4020 Amd 33/2021 — approved by the Data Alliance Partnership Board ""under section 250 of the Health and Social Care Act 2012"""
+UK Core FHIR Release 4,"The UK profile of FHIR. ""Underpins the development, maintenance and publication of the UK Core Fast Healthcare Interoperability Resources (FHIR) standard""","DAPB4020 Amd 33/2021, approved by the Data Alliance Partnership Board ""under section 250 of the Health and Social Care Act 2012"""
 HL7 v2,Legacy messaging,Not mandated
 SNOMED CT,Clinical terminology/coding,National information standard
 dm+d,Dictionary of medicines and devices,National standard
 PDS / NHS Number,Identity and demographics,National service + standard
-OPCS-4 / ICD-10,Secondary-care procedure/diagnosis coding,National standards
+OPCS-4 (Office of Population Censuses and Surveys Classification of Surgical Operations and Procedures) and ICD-10 (International Classification of Diseases),Secondary-care procedure/diagnosis coding,National standards
 GP Connect,GP data access APIs,National service + assurance regime
 BaRS (Booking and Referral Standard),Referrals,National standard
 NCRS / SCR,National care records views,National services
 MESH,National messaging,National service
-Data Security & Protection Toolkit,Cyber/IG assurance,Contractual/regulatory
+Data Security & Protection Toolkit,Cyber security and information governance assurance,Contractual/regulatory
 NHS Service Standard point 17,"""Make your service interoperable""",Mandatory for NHS-built services
-openEHR,Clinical modelling approach — used by some NHS organisations/vendors,Not a mandated national standard
-PRSB record standards (e.g. About Me),Record content/care-set models,Published standards
+openEHR,"Clinical modelling approach, used by some NHS organisations and vendors",Not a mandated national standard
+"Professional Record Standards Body (PRSB) record standards, such as About Me",Record content/care-set models,Published standards
