@@ -269,7 +269,9 @@
 }
 
 // Caption line that belongs to the table below it.
-#let tablenote(body) = block(above: 3pt, below: 4pt)[#text(size: 8.5pt, style: "italic")[#body]]
+// A note on the table it follows. The space below is the larger, because the
+// next thing is prose and the note belongs to the table.
+#let tablenote(body) = block(above: 4pt, below: 8pt)[#text(size: 8.5pt, style: "italic")[#body]]
 
 // Table of terms read from a glossary, with the expansion looked up rather
 // than copied. data/categories.csv holds one term per row.
