@@ -945,6 +945,14 @@ nao-npfit:
   date: 2013-09-18
   url: "https://www.nao.org.uk/reports/the-dismantled-national-programme-for-it-in-the-nhs/"
 
+si-2020-226:
+  type: Web
+  author: "legislation.gov.uk"
+  title: "The National Health Service (General Medical Services Contracts and Personal Medical Services Agreements) (Amendment) Regulations 2020 (S.I. 2020/226)"
+  date: 2020-04-01
+  url: "https://www.legislation.gov.uk/uksi/2020/226/contents"
+  note: "Inserted regulation 71ZA into S.I. 2015/1862; in force 1 April 2020."
+
 si-2023-449:
   type: Web
   author: "legislation.gov.uk"

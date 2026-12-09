@@ -4,7 +4,7 @@
 // opened and nothing passes through the App.
 #import "lib.typ": arch
 #let fig = arch(
-  left: (title: [NHS App], note: [shows data held by other systems]),
+  left: (title: [NHS App], note: [no record of its own]),
   lanes: (
     (gate: [NHS API platform], note: [national API, FHIR], source: [PDS, EPS]),
     (gate: [IM1 or GP Connect], note: [supplier interface], source: [GP system], write: true),

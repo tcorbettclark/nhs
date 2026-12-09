@@ -128,8 +128,9 @@ five … currently use EMIS IT systems, while around two in five use TPP
 (SystmOne)", so about 60% of practices use EMIS Web and about 40%
 SystmOne. The two products cover about 99% of the market, up from 73%
 in 2011 as competitors left. Vision, from INPS, was down to nine
-practices by 2024, 0.1% of the total. INPS is a Cegedim subsidiary that
-OneAdvanced bought in 2025. Those nine practices sit outside the two
+practices by 2024, 0.1% of the total. INPS, a Cegedim subsidiary, went
+into administration in December 2024, and OneAdvanced bought the Vision
+business from it in 2025. Those nine practices sit outside the two
 shares.
 #cite(<gponline-medicus>, <bjgp-ehr-market>, <dhn-vision-scotland>)
 
@@ -216,10 +217,8 @@ categories, the EPR and the 19 others.
   caption: [Categories of system tracked per trust in the 6B register.
   #cite(<techregister>, <techregister-expansion>)])
 
-Combining the two gives around a hundred distinct products, four to
-eight in each category, deployed around
-44,000 times across 26,000 organisations. No published count exists.
-#cite(<techregister-epr-list>, <techregister>)
+The register as a whole tracks 416 technology products across 36,166
+recorded implementations. #cite(<techregister>)
 
 == Shared care records
 Shared care records give clinicians a regional view of a patient's care.
@@ -324,12 +323,13 @@ The dispense record appears with the transfer mechanisms in @sec-pipes.
 number, name, address, date of birth, contact details, registered GP and
 nominated pharmacy, across 80 million records, 60 million of them for
 people currently registered with a GP. #emph[Accepts] registrations and
-amendments from practices and trusts, and bulk extracts over PDS MESH.
+amendments from practices and trusts, and trace requests over PDS MESH.
+A trace request arrives as a file. PDS returns a reply.
 #emph[Serves] every other system here, the App and the NHS account.
 #emph[Direction] in by push, out by pull. #emph[Copy] yes, of
 demographics only. It is the national index and the only national
 identifier. It has no user interface and no record of care.
-#cite(<pds-service>)
+#cite(<pds-service>, <pds-mesh-api>)
 
 #strong[PCA.] #emph[Stores] record locators, which say which booking
 system knows which NHS number so that it can ask only the relevant ones.
@@ -344,10 +344,9 @@ Patient Care Aggregator API can only be used by our own NHS App".
 One lookup runs as @fig-booking on #ref(<fig-booking>, form: "page").
 
 #figure(fig-booking, caption: [An appointment lookup through the Patient
-  Care Aggregator, which asks, merges and keeps nothing. #cite(<pca-how>,
-  <wayfinder-spec>)]) <fig-booking>
+  Care Aggregator. #cite(<pca-how>, <wayfinder-spec>)]) <fig-booking>
 
-A second index is being built for documents. #strong[NRL.] #emph[Stores]
+A second index covers documents. #strong[NRL.] #emph[Stores]
 a DocumentReference for each shared document --- what it is, who holds
 it and how to fetch it. #emph[Accepts] pointers that provider
 organisations publish, including a trust's document pointers under the
@@ -440,10 +439,12 @@ One prescription runs end to end in @fig-prescription on #ref(<fig-prescription>
   #cite(<im1-standards>, <eps-service>, <nhsbsa-gphs>)]) <fig-prescription>
 
 == Portals <sec-portals>
-#strong[NCRS.] #emph[Stores] nothing. It gives a clinician "a quick,
-secure and free to use way ... to access national patient information"
-in a single view. #emph[Accepts] birth notifications and chargeable
-status, which it writes to PDS.
+#strong[NCRS.] #emph[Stores] chargeable-status records created by overseas
+visitor managers. Everything else it shows comes from another service.
+It gives a clinician "a quick, secure and free to use way ... to access
+national patient information" in a single view. #emph[Accepts] birth
+notifications, which it writes to PDS, and chargeable status, which it
+keeps.
 #emph[Serves] clinicians in direct care. #emph[Direction] pull.
 #emph[Copy] none: a portal. #cite(<ncrs-service>)
 
@@ -656,8 +657,9 @@ national tracking service in October 2026, 32% of the total. The rest had
 no tracking. #cite(<nhsapp-stats-oct26>)
 
 #strong[Vaccination booking.] The App stopped taking COVID-19 and flu
-vaccination bookings in September 2026. NHS England has published no
-reason. #cite(<nhsapp-release-notes>)
+vaccination bookings in September 2026 and restored flu booking on
+7 December 2026. The release note of 24 September 2026 records the removal
+without giving a reason. #cite(<nhsapp-release-notes>)
 
 == Release history <sec-app-history>
 The App was in private beta by September 2018 and in the Apple and
@@ -701,9 +703,11 @@ awaits clarification of the request. #cite(<duaa-s76>)
 #strong[Exemptions.] The Information Commissioner's Office (ICO)
 recognises an exemption where disclosure "would likely cause serious
 harm to the physical or mental health of any person". This is the
-#strong[serious harm test], available only to health professionals or to
-those under their direction. There are further rules on third-party
-information such as family members, on information processed by a court,
+#strong[serious harm test]. A health professional may apply it. Anyone
+else may rely on it only with an opinion from the appropriate health
+professional, obtained within the last six months. There are further
+rules on third-party information such as family members, on
+information processed by a court,
 and on information given in the expectation that it would not be
 disclosed. #cite(<ico-health-info>)
 
@@ -726,9 +730,10 @@ rights regime matches the fragmented storage described in @sec-systems.
 == Automatic online access
 GP practices must give patients online access to new record information
 under #strong[regulation 71ZA] of the National Health Service (General
-Medical Services Contracts) Regulations 2015, inserted in 2020 and
-substituted in 2023. #cite(<reg71za-legislation>, <si-2023-449>,
-<nhsengland-online-access>)
+Medical Services Contracts) Regulations 2015. Statutory Instrument
+2020/226 inserted it on 1 April 2020 and Statutory Instrument 2023/449
+substituted it on 15 May 2023. #cite(<reg71za-legislation>, <si-2020-226>,
+<si-2023-449>, <nhsengland-online-access>)
 
 Historic GP entries are not covered, and a patient obtains them with a
 subject access request. #cite(<nhsengland-online-access>,
@@ -741,10 +746,11 @@ The House of Commons Library describes the position as legal rights plus
 implemented. #cite(<commons-sn07103>)
 
 == Who owes the right
-Patients' rights are owed by the #strong[data controller], the NHS body
-holding the record. Suppliers are typically #strong[processors], and the
-obligations that reach them do so indirectly, through NHS contracts,
-framework terms and mandated information standards.
+Patients' rights are owed by the #strong[data controller], the organisation
+that decides why and how the record is used. Suppliers are typically
+#strong[processors], and the obligations that reach them do so
+indirectly, through NHS contracts, framework terms and mandated
+information standards. #cite(<nhsdigital-controllers>, <uhnm-dpa>)
 
 NHS England publishes guidance on identifying controllers and
 processors because the distinction decides which party owes the right of
@@ -794,19 +800,15 @@ and referrals to security, vaccination and women's health.
   caption: [Main standards relating to patient records.
   #cite(<standards-fhir>, <standards-ukcore>, <dapb4020>, <hl7-fhir-overview>, <nhs-service-standard>, <nhsdigital-info-standards>, <nhsdigital-standards-collections>, <nhsdigital-api-catalogue>, <interopen-fhir-openehr>)])
 
-INTEROPen and the Ripple Foundation state that "Poor interoperability
-between health and social care applications remains a critical barrier
-to the effective digitisation of health and social care. Whilst HL7 FHIR
-is rapidly becoming established as the preferred data exchange standard
-in the UK, a number of NHS organisations and vendors are deploying
-applications built \[on other approaches\]." A 2023 review in
+Three authors from INTEROPen, the openEHR Foundation and the Ripple
+Foundation wrote in March 2019: "Poor interoperability between health and
+social care applications remains a critical barrier to the effective
+digitisation of health and social care. Whilst HL7 FHIR is rapidly
+becoming established as the preferred data exchange standard in the UK, a
+number of NHS organisations and vendors are deploying applications built
+on the openEHR standard." A 2023 review in
 Future Healthcare Journal records openEHR deployments in London and Wales
 alongside FHIR. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>)
-
-The Health Bill makes "#strong[interoperable by design, so NHS systems
-work seamlessly together]" an explicit requirement for the Single
-Patient Record (SPR).
-#cite(<spr-factsheet>)
 
 = The devolved nations <sec-nations>
 The systems and counts in @sec-systems describe England. The other three
@@ -906,12 +908,11 @@ rather than replacing them.
 
 == Single Patient Record
 The SPR will join patient data from existing source systems into one
-record, available to clinicians and to patients. The Department of Health and Social Care states: "From
-2028, we expect people to start viewing their SPR data through the NHS
-App."
-#cite(<spr-factsheet>, <spr-nhsengland>, <kingsfund-spr>)
+record, available to clinicians and to patients. #cite(<spr-factsheet>,
+<kingsfund-spr>) NHS England states: "From 2028, we expect people to
+start viewing their SPR data through the NHS App." #cite(<spr-nhsengland>)
 
-The Health Bill, introduced in May 2026, supplies the statutory
+The Health Bill, introduced in May 2026, would supply the statutory
 framework. It establishes the purpose of the SPR, to bring patient
 information from existing sources together and make it available to
 patients and to their providers. It allows the Secretary of State to
@@ -922,6 +923,10 @@ committee. #cite(<commons-cbp11078>, <lords-committee-stage>) The same
 bill abolishes NHS England and transfers its functions to the Department
 of Health and Social Care and to integrated care boards.
 #cite(<lords-bill-brief>, <commons-cbp11078>)
+
+The Bill's fact sheet states that the approach to the SPR will be
+"interoperable by design, so NHS systems work seamlessly together".
+#cite(<spr-factsheet>)
 
 The SPR is to be built on existing EPRs and shared care records rather
 than replacing them, delivered through contracts with several suppliers
@@ -1001,8 +1006,9 @@ practices hold the longitudinal record on EMIS Web or SystmOne.
 SCR, which over 96% of people in England have, and indexes of
 demographics and of document locations. #cite(<scr-service>, <pds-service>,
 <nrl-service>) The dispense record holds what was dispensed.
-#cite(<eps-service>) Each holder is a separate controller, so a patient
-requests, views and corrects each copy separately. #cite(<nhsdigital-controllers>)
+#cite(<eps-service>) Controller status is decided for each holder
+separately, so a patient requests, views and corrects each copy
+separately. #cite(<nhsdigital-controllers>)
 
 The NHS App shows GP entries added since the practice switched on access,
 and the appointments, referrals, letters and questionnaires that a
