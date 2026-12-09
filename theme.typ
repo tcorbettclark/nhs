@@ -1,4 +1,4 @@
-#import "figs/palette.typ": node-class, class-code
+#import "figs/palette.typ": node-class, class-code, class-swatch
 
 // Formatting for the NHS patient-record research note.
 // Content lives in main.typ; bibliography in refs.yml; large tables in data/.
@@ -242,20 +242,38 @@
   n
 }
 
-// A node id wears the ink of its class, and the letter is the class code.
+// A node id wears the mark of its class, so a table refers to the key above
+// it by shape rather than by colour: a dark box holds the record, a dashed
+// box points at it, a heavy one shows it.
 #let node-chip(id) = {
   let n = node-of(id)
-  text(font: sans, size: 8pt, weight: "medium", fill: node-class.at(n.class).ink)[#id]
+  grid(
+    columns: (auto, auto),
+    column-gutter: 3pt,
+    align: horizon,
+    class-swatch(n.class, w: 9pt, h: 6.5pt),
+    text(font: sans, size: 8pt)[#id],
+  )
 }
 
 // The class key, one line: the letter in its colour, then the class.
 #let node-key() = {
-  let parts = ()
-  for (cls, code) in class-code {
-    parts.push([#text(font: sans, size: 8.5pt, weight: "medium", fill: node-class.at(cls).ink)[#code] #cls])
+  // One grid row: mark, class, mark, class. The gutter between a mark and its
+  // class is narrow and the gutter between classes wide, so the pairs read as
+  // pairs. Two grids would break the line between them.
+  let cells = ()
+  let gutters = ()
+  for (i, (cls, code)) in class-code.pairs().enumerate() {
+    cells.push(class-swatch(cls, w: 9pt, h: 6.5pt))
+    cells.push(text(size: 8.5pt)[#cls])
+    if i < class-code.len() - 1 {
+      gutters.push(4pt)
+      gutters.push(16pt)
+    }
   }
-  parts.join([, ])
+  grid(columns: (auto,) * (class-code.len() * 2), column-gutter: gutters, align: horizon, ..cells)
 }
+
 
 // One row per step: the number, where it starts, where it goes, what passes,
 // the standard that carries it, and the source. A cell may hold a node chip

@@ -54,10 +54,13 @@ These look like errors; they are not.
   `#node-chip("S1")`, tinted by class; a person is plain words, because a
   patient is not a node.
 - Node ids, names and classes live in `data/nodes.csv`. The map in
-  `figs/fig-plumbing.typ` draws those nodes, and the tables name them. The map
-  wears the class as a fill and the tables as the ink of the id, from one
-  palette in `figs/palette.typ`; `make check` fails if a table names a node the
-  map does not draw, or a node appears in no activity.
+  `figs/fig-plumbing.typ` draws those nodes, and the tables name them. Each
+  node carries the mark of its class, drawn once in `figs/palette.typ` as
+  `class-swatch`: the map fills a box with it, a table puts the same box beside
+  the id, and the key under the map repeats it. Shape carries the class as much
+  as colour does, so the tables do not depend on a reader telling blue from
+  grey. `make check` fails if a table names a node the map does not draw, or a
+  node appears in no activity.
 
 ## Initialisms
 

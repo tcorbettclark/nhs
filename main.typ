@@ -459,8 +459,8 @@ The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form
 // with a heading and nothing under it.
 #page(flipped: true, margin: (x: 1.6cm, y: 1.3cm))[
   = Routine activities <sec-activities>
-  #figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
-    and transactions, with the node ids used in the activities.
+  #figure(fig-plumbing, caption: [The systems that hold or move a patient
+    record, with the node ids used in the activities.
     #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
     <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
     <nhsapp-tech-spec>)]) <fig-plumbing>
@@ -473,7 +473,8 @@ the id of the system at each end, so a reader can trace it on the map at
 
 #block(above: 6pt, below: 8pt)[
   #set text(size: 8.5pt)
-  Node classes, coloured as on the map: #node-key().
+  Node classes, marked as on the map:
+  #node-key()
   Where the source reads #emph[inferred], no single source states that step,
   and the sentence under the table says what the step is based on.
 ]

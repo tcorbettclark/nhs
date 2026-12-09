@@ -3,7 +3,7 @@
 // Node ids and names come from data/nodes.csv, so the figure, the tables in
 // Routine activities and the check that compares them read one source.
 #import "@preview/diagraph:0.3.8": render
-#import "palette.typ": node-class, class-code
+#import "palette.typ": node-class, class-code, class-swatch
 
 #let nodes = csv("../data/nodes.csv").slice(1).map(r => (
   id: r.at(0),
@@ -76,21 +76,14 @@
   "}",
 ).join("\n")
 
-// The class code is the letter the map and the activity tables share. It sits
-// inside the swatch, so the key stays one row wide.
+// The key: the mark, then the class it stands for, close together. The row is
+// centred as a whole, so the gaps between entries stay even.
 #let swatch(kind, name) = {
-  let c = node-class.at(kind)
   grid(
-    columns: (13pt, 1fr),
-    column-gutter: 5pt,
+    columns: (auto, auto),
+    column-gutter: 4pt,
     align: horizon,
-    box(
-      width: 13pt,
-      height: 9pt,
-      fill: rgb(c.fill),
-      stroke: (paint: black, thickness: c.thick, dash: if c.dash { (1.5pt, 1pt) } else { "solid" }),
-      align(center + horizon, text(size: 6pt, weight: "bold", fill: if c.font == "white" { white } else { black })[#class-code.at(kind)]),
-    ),
+    class-swatch(kind),
     text(size: 7.5pt)[#name],
   )
 }
@@ -98,12 +91,12 @@
 #let fig = block(width: 100%)[
   #render(dot, width: 100%)
   #v(6pt)
-  #grid(
-    columns: (1fr,) * 6,
-    column-gutter: 6pt,
+  #align(center, grid(
+    columns: (auto,) * 6,
+    column-gutter: 26pt,
     swatch("store", "store"), swatch("copy", "copy"), swatch("index", "index"),
     swatch("transfer", "transfer"), swatch("portal", "portal"), swatch("transaction", "transaction"),
-  )
+  ))
   #v(5pt)
   #text(size: 7.5pt, style: "italic")[
     Not shown: the rest of a trust's systems, the message inbox the App
