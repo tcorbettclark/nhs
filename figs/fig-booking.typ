@@ -15,6 +15,6 @@
   ),
 )
 
-#set page(width: 14.2cm, height: auto, margin: 0.4cm)
+#set page(width: 16.2cm, height: auto, margin: 0.4cm)
 #set text(font: "Libertinus Serif", size: 8pt)
 #fig

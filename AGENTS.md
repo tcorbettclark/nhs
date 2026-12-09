@@ -49,10 +49,16 @@ These look like errors; they are not.
   the activities stream reports which.
 - `= Routine activities` has one `==` per activity, in the order a patient or a
   clinician meets them, and each activity ends by saying where the record
-  rests. A table of steps follows the shape `#activity-table` sets: step, from,
-  to, what passes, the standard, the source. `From` and `To` hold node ids as
-  `#node-chip("S1")`, tinted by class; a person is plain words, because a
-  patient is not a node.
+  rests. Each activity draws a ladder and prints a table from the same rows, so
+  the picture and the detail cannot disagree: `let rows = (…)` then
+  `activity-ladder(rows)` then `activity-table(rows)`.
+- A row is `(step, from, to, short, what, standard, source)`. `from` and `to`
+  hold a node id as a string, which the table draws with the class mark and the
+  ladder heads with, or plain words for a person, a practice or the NHSBSA,
+  because those are not nodes. `short` is the two or three words the ladder
+  draws and must fit between two columns; `what` is the full phrase for the
+  table. A row with no source is `[#emph[inferred]]` and needs the sentence
+  under the table saying what it rests on.
 - Node ids, names and classes live in `data/nodes.csv`. The map in
   `figs/fig-plumbing.typ` draws those nodes, and the tables name them. Each
   node carries the mark of its class, drawn once in `figs/palette.typ` as

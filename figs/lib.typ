@@ -145,64 +145,69 @@
   })
 }
 
-// A ladder: one column per actor, one message per row. The actor's header is
-// the class mark of its node on the map, so a reader with the map's key can
-// tell a store from a portal here without a second key. Ids and names come from
-// data/nodes.csv, so the ladder and the step tables cannot disagree.
+// A ladder: one column per actor, one message per row. An actor is a node id
+// from data/nodes.csv, which brings its name and the class mark of the map, or
+// any other label, which is drawn as a plain box: a patient is not a node.
+// The ladder is the picture of a step table, so the two are read together.
 #import "palette.typ": node-class
 
 #let ladder-nodes = csv("../data/nodes.csv").slice(1).map(r => (
   id: r.at(0), name: r.at(1), class: r.at(2),
 ))
 
-#let ladder-node(id) = {
-  let n = ladder-nodes.find(n => n.id == id)
-  assert(n != none, message: "ladder: no node " + id + " in data/nodes.csv")
-  n
+// An id gives its node; anything else is a plain actor.
+#let actor-info(a) = {
+  let n = ladder-nodes.find(n => n.id == a)
+  if n == none { (label: a, class: none) }
+  else { (label: n.id + " " + n.name, class: n.class) }
 }
 
 #let ladder(
   actors: (),
   steps: (),
+  width: 15.4,
+  head-h: 1.0,
+  row: 0.72,
+  size: 6.5pt,
+  label-size: 6.5pt,
   foot: false,
-  col: 3.5,
-  box-w: 3.1,
-  box-h: 0.78,
-  row: 0.78,
-  size: 8pt,
-  label-size: 7pt,
 ) = {
   import cetz.draw: *
-  let xs = range(actors.len()).map(i => box-w / 2 + 0.05 + i * col)
-  let first = -1.25
+  let n = calc.max(actors.len(), 1)
+  // A box hugs its text until the columns get too many for the width.
+  let box-w = calc.min(3.1, width / n * 0.92)
+  let col = (width - box-w) / calc.max(n - 1, 1)
+  let xs = range(actors.len()).map(i => box-w / 2 + i * col)
+  let at-id(id) = xs.at(actors.position(a => a == id))
+  let first = -1.35
   let last = first - (calc.max(steps.len(), 1) - 1) * row
-  let foot-y = last - 0.75
+  let foot-y = last - 0.8
 
-  // The header box is the mark: the class fill and the class border.
   let actor-box(id, top) = {
-    let n = ladder-node(id)
-    let c = node-class.at(n.class)
-    let mid = xs.at(actors.position(x => x == id))
-    rect((mid - box-w / 2, top), (mid + box-w / 2, top - box-h), radius: 0.06,
-      fill: rgb(c.fill),
-      stroke: (paint: black, thickness: c.thick,
-        dash: if c.dash { (1.5pt, 1pt) } else { "solid" }))
-    content((mid, top - box-h / 2),
-      text(size: size, weight: "bold",
-        fill: if c.font == "white" { white } else { black })[#n.id #n.name])
+    let info = actor-info(id)
+    let c = if info.class == none { none } else { node-class.at(info.class) }
+    let mid = at-id(id)
+    rect((mid - box-w / 2, top), (mid + box-w / 2, top - head-h), radius: 0.06,
+      fill: if c == none { white } else { rgb(c.fill) },
+      stroke: if c == none { 0.5pt } else {
+        (paint: black, thickness: c.thick, dash: if c.dash { (1.5pt, 1pt) } else { "solid" })
+      })
+    content((mid, top - head-h / 2), block(width: (box-w - 0.20) * 1cm,
+      align(center, text(size: size, weight: "bold",
+        fill: if c != none and c.font == "white" { white } else { black })[#info.label])))
   }
 
   cetz.canvas(length: 1cm, {
     for i in range(actors.len()) {
-      line((xs.at(i), -box-h), (xs.at(i), if foot { foot-y } else { last - 0.30 }),
+      line((xs.at(i), -head-h), (xs.at(i), if foot { foot-y } else { last - 0.30 }),
         stroke: (paint: luma(140), thickness: 0.4pt, dash: "dashed"))
     }
     for (k, (from, to, what)) in steps.enumerate() {
       let y = first - k * row
-      let a = xs.at(actors.position(x => x == from))
-      let b = xs.at(actors.position(x => x == to))
+      let a = at-id(from)
+      let b = at-id(to)
       line((a, y), (b, y), stroke: 0.5pt, mark: (end: ">", scale: 0.45))
-      content(((a + b) / 2, y + 0.16), text(size: label-size)[#what])
+      content(((a + b) / 2, y + 0.15), text(size: label-size)[#what])
     }
     for id in actors {
       actor-box(id, 0.0)

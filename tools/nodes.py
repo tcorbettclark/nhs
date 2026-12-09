@@ -61,7 +61,9 @@ def activities(text: str) -> list[tuple[str, list[str]]]:
     out: list[tuple[str, list[str]]] = []
     for block in re.split(r"\n== ", body)[1:]:
         title = block.splitlines()[0].strip()
-        out.append((title, re.findall(r'node-chip\("([^"]+)"\)', block)))
+        # A step table names an id as a string; a plain actor is written as
+        # words and carries no class.
+        out.append((title, re.findall(r'"([SCITPX][0-9]+)"', block)))
     return out
 
 

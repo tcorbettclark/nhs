@@ -1,4 +1,5 @@
 #import "figs/palette.typ": node-class, class-swatch
+#import "figs/lib.typ": ladder
 
 // Formatting for the NHS patient-record research note.
 // Content lives in main.typ; bibliography in refs.yml; large tables in data/.
@@ -259,15 +260,43 @@
 // The class key, one line: the letter in its colour, then the class.
 
 
-// One row per step: the number, where it starts, where it goes, what passes,
-// the standard that carries it, and the source. A cell may hold a node chip
-// or plain words, because a patient or a clinician is not a node.
+// One row per step: the number, where it starts, where it goes, a short name
+// for the hop, what passes, the standard that carries it, and the source. An
+// end may be a node id, which is drawn with the class mark of the map, or plain
+// words, because a patient is not a node.
+//
+// The short name is what the ladder draws; the long one is what the table says.
+#let is-node(id) = node-rows.find(n => n.id == id) != none
+
+#let node-end(a) = if is-node(a) { node-chip(a) } else { a }
+
 #let activity-table(rows, caption: none, widths: (5%, 11%, 11%, 41%, 17%, 15%)) = {
   let head = ([Step], [From], [To], [What passes], [Standard], [Source])
+  let body = rows.map(r => (
+    [#r.at(0)],
+    node-end(r.at(1)),
+    node-end(r.at(2)),
+    r.at(4),
+    r.at(5),
+    r.at(6),
+  ))
   figure(kind: table, caption: caption, {
     set text(size: 8.5pt, hyphenate: false)
-    table-frame(head, rows, widths)
+    table-frame(head, body, widths)
   })
+}
+
+// The same rows as a ladder. The actors are the ends in the order a reader
+// meets them, and each message carries the short name.
+#let activity-ladder(rows, caption: none) = {
+  let actors = ()
+  for r in rows {
+    for a in (r.at(1), r.at(2)) {
+      if a not in actors { actors.push(a) }
+    }
+  }
+  let steps = rows.map(r => (r.at(1), r.at(2), r.at(3)))
+  figure(ladder(actors: actors, steps: steps), caption: caption)
 }
 
 // Caption line that belongs to the table below it.

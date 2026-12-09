@@ -480,12 +480,16 @@ NHS England states that a patient needs no identity document, no proof of
 address and no NHS number to register. An NHS number "can make it easier
 to find your medical records". #cite(<nhsuk-register-gp>)
 
-#activity-table((
-  ("1", [Patient], [Practice], [Name, date of birth and address, with no identity document required], [], [#cite(<nhsuk-register-gp>)]),
-  ("2", [Practice], node-chip("I1"), [A trace request, sent as a file; the reply carries the NHS number or reports no match], [PDS MESH], [#cite(<pds-mesh-api>)]),
-  ("3", node-chip("S1"), node-chip("I1"), [The registered GP, recorded against the NHS number], [PDS], [#cite(<pds-service>)]),
-  ("4", node-chip("S1"), node-chip("C1"), [Current medication, allergies and adverse reactions, uploaded automatically], [SCR], [#cite(<scr-service>)]),
-))
+#{
+  let rows = (
+  ("1", "Patient", "Practice", [join], [Name, date of birth and address, with no identity document required], [], [#cite(<nhsuk-register-gp>)]),
+  ("2", "Practice", "I1", [trace], [A trace request, sent as a file; the reply carries the NHS number or reports no match], [PDS MESH], [#cite(<pds-mesh-api>)]),
+  ("3", "S1", "I1", [registration], [The registered GP, recorded against the NHS number], [PDS], [#cite(<pds-service>)]),
+  ("4", "S1", "C1", [summary], [Current medication, allergies and adverse reactions, uploaded automatically], [SCR], [#cite(<scr-service>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 PDS records the registered practice, and the SCR holds a copy of part of
 the record. The practice also decides what the patient sees in the App
@@ -497,11 +501,15 @@ services that read PDS send to the right one. The practice amends the
 demographics in its own system, and PDS carries the change out. Nothing
 clinical moves.
 
-#activity-table((
-  ("1", [Practice], node-chip("S1"), [The new address or name, entered in the practice's system], [], [#cite(<pds-service>)]),
-  ("2", node-chip("S1"), node-chip("I1"), [An amendment to demographics], [PDS], [#cite(<pds-service>)]),
-  ("3", node-chip("I1"), node-chip("P2"), [The new address, wherever the App reads demographics], [PDS], [#emph[inferred]]),
-))
+#{
+  let rows = (
+  ("1", "Practice", "S1", [the change], [The new address or name, entered in the practice's system], [], [#cite(<pds-service>)]),
+  ("2", "S1", "I1", [amendment], [An amendment to demographics], [PDS], [#cite(<pds-service>)]),
+  ("3", "I1", "P2", [new address], [The new address, wherever the App reads demographics], [PDS], [#emph[inferred]]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 #tablenote[Step 3 is inferred: PDS serves the App, and PDS is the only
   source of demographics on the map. #cite(<pds-service>, <nhsapp-tech-spec>)]
@@ -514,11 +522,15 @@ A patient chooses a pharmacy in order to have every prescription sent
 there. The practice's record holds that choice, so that EPS can route each
 prescription to it.
 
-#activity-table((
-  ("1", [Patient], node-chip("P2"), [The pharmacy chosen], [], [#cite(<nhsapp-prescriptions>)]),
-  ("2", node-chip("P2"), node-chip("S1"), [The nomination, written into the record through the write path], [IM1], [#emph[inferred]]),
-  ("3", node-chip("S1"), node-chip("C2"), [The nominated dispenser on the next prescription], [EPS], [#cite(<eps-service>)]),
-))
+#{
+  let rows = (
+  ("1", "Patient", "P2", [choice], [The pharmacy chosen], [], [#cite(<nhsapp-prescriptions>)]),
+  ("2", "P2", "S1", [nomination], [The nomination, written into the record through the write path], [IM1], [#emph[inferred]]),
+  ("3", "S1", "C2", [the nominee], [The nominated dispenser on the next prescription], [EPS], [#cite(<eps-service>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 #tablenote[Step 2 is inferred: IM1's Patient API carries the App's booking
   and repeat requests into the practice's system, and the nomination is
@@ -532,16 +544,20 @@ A patient asks for a repeat item in order to have a prescriber issue it
 without an appointment. A prescriber issues it so that the dispenser can
 supply it, and EPS carries the prescription there and the outcome back.
 
-#activity-table((
-  ("1", [Patient], node-chip("P2"), [The request for an item], [], [#cite(<nhsapp-prescriptions>)]),
-  ("2", node-chip("P2"), node-chip("T2"), [The request, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
-  ("3", node-chip("T2"), node-chip("S1"), [The request, written into the record], [IM1 Transaction API], [#cite(<im1-standards>)]),
-  ("4", node-chip("S1"), node-chip("C2"), [The prescription, once a prescriber has issued it], [EPS], [#cite(<eps-service>)]),
-  ("5", node-chip("C2"), node-chip("X1"), [The prescription, to the nominated dispenser], [EPS], [#cite(<eps-service>)]),
-  ("6", node-chip("X1"), node-chip("C2"), [The dispense record], [EPS], [#cite(<eps-service>)]),
-  ("7", node-chip("C2"), node-chip("P2"), [Status and the barcode a patient shows at collection], [EPS], [#cite(<nhsapp-prescriptions>)]),
-  ("8", node-chip("C2"), [NHSBSA], [The dispense record, which payment to the pharmacy depends on], [], [#cite(<nhsbsa-gphs>)]),
-))
+#{
+  let rows = (
+  ("1", "Patient", "P2", [request], [The request for an item], [], [#cite(<nhsapp-prescriptions>)]),
+  ("2", "P2", "T2", [request], [The request, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
+  ("3", "T2", "S1", [written in], [The request, written into the record], [IM1 Transaction API], [#cite(<im1-standards>)]),
+  ("4", "S1", "C2", [prescription], [The prescription, once a prescriber has issued it], [EPS], [#cite(<eps-service>)]),
+  ("5", "C2", "X1", [prescription], [The prescription, to the nominated dispenser], [EPS], [#cite(<eps-service>)]),
+  ("6", "X1", "C2", [dispensed], [The dispense record], [EPS], [#cite(<eps-service>)]),
+  ("7", "C2", "P2", [status], [Status and the barcode a patient shows at collection], [EPS], [#cite(<nhsapp-prescriptions>)]),
+  ("8", "C2", "NHSBSA", [dispense record], [The dispense record, which payment to the pharmacy depends on], [], [#cite(<nhsbsa-gphs>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 EPS holds the prescription and its outcome. The NHSBSA pays the pharmacy
 from the dispense record, and over 95% of prescriptions in England are
@@ -553,15 +569,19 @@ booking one does not need a telephone call. The App asks the Patient Care
 Aggregator, so that it asks only the booking systems whose locators name
 this patient.
 
-#activity-table((
-  ("1", node-chip("P2"), node-chip("I2"), [A request for this patient's appointments and referrals], [], [#cite(<pca-how>)]),
-  ("2", node-chip("I2"), node-chip("X2"), [A request about referrals for this NHS number], [Wayfinder], [#cite(<wayfinder-spec>)]),
-  ("3", node-chip("I2"), node-chip("S2"), [A request about slots], [Wayfinder], [#cite(<pca-how>, <wayfinder-spec>)]),
-  ("4", node-chip("X2"), node-chip("I2"), [The referrals], [], [#cite(<pca-how>)]),
-  ("5", node-chip("S2"), node-chip("I2"), [The slots], [], [#cite(<pca-how>)]),
-  ("6", node-chip("I2"), node-chip("P2"), [The merged answer], [], [#cite(<pca-how>)]),
-  ("7", node-chip("P2"), node-chip("S2"), [The booking, where the patient books one], [Wayfinder], [#emph[inferred]]),
-))
+#{
+  let rows = (
+  ("1", "P2", "I2", [appointments], [A request for this patient's appointments and referrals], [], [#cite(<pca-how>)]),
+  ("2", "I2", "X2", [referrals?], [A request about referrals for this NHS number], [Wayfinder], [#cite(<wayfinder-spec>)]),
+  ("3", "I2", "S2", [slots?], [A request about slots], [Wayfinder], [#cite(<pca-how>, <wayfinder-spec>)]),
+  ("4", "X2", "I2", [referrals], [The referrals], [], [#cite(<pca-how>)]),
+  ("5", "S2", "I2", [slots], [The slots], [], [#cite(<pca-how>)]),
+  ("6", "I2", "P2", [merged], [The merged answer], [], [#cite(<pca-how>)]),
+  ("7", "P2", "S2", [booking], [The booking, where the patient books one], [Wayfinder], [#emph[inferred]]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 #figure(align(center, fig-booking), caption: [An appointment lookup through the
   Patient Care Aggregator. #cite(<pca-how>, <wayfinder-spec>)]) <fig-booking>
@@ -579,12 +599,16 @@ A practice refers a patient to a specialist so that the specialist can
 see them. The referral goes to e-RS, and the specialist answers through it
 so that the practice knows the outcome.
 
-#activity-table((
-  ("1", node-chip("S1"), node-chip("X2"), [The referral], [e-RS], [#cite(<nhsapp-appointments>)]),
-  ("2", node-chip("X2"), node-chip("S2"), [The referral, with the patient's details], [], [#emph[inferred]]),
-  ("3", node-chip("S2"), node-chip("X2"), [The outcome of the appointment], [], [#emph[inferred]]),
-  ("4", node-chip("X2"), node-chip("S1"), [The outcome, in the practice's view of the referral], [], [#emph[inferred]]),
-))
+#{
+  let rows = (
+  ("1", "S1", "X2", [referral], [The referral], [e-RS], [#cite(<nhsapp-appointments>)]),
+  ("2", "X2", "S2", [referral], [The referral, with the patient's details], [], [#emph[inferred]]),
+  ("3", "S2", "X2", [outcome], [The outcome of the appointment], [], [#emph[inferred]]),
+  ("4", "X2", "S1", [outcome], [The outcome, in the practice's view of the referral], [], [#emph[inferred]]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 #tablenote[Steps 2 to 4 are inferred: no source describes the whole path.
   They follow from what e-RS keeps (@sec-plumbing), what the App shows of
@@ -601,11 +625,15 @@ was made. The NHS Standard Contract requires an acute trust to send the
 summary.
 #cite(<toc-discharge-standard>)
 
-#activity-table((
-  ("1", node-chip("S2"), node-chip("S1"), [The discharge summary], [Transfer of Care standard, over MESH], [#cite(<toc-discharge-standard>, <mesh-service>)]),
-  ("2", node-chip("S2"), node-chip("I3"), [A pointer to the discharge document, where the trust publishes one], [NRL], [#cite(<nrl-service>)]),
-  ("3", node-chip("I3"), node-chip("P3"), [The pointer, to a reader searching by NHS number], [NRL], [#cite(<nrl-service>, <nhsapp-documents>)]),
-))
+#{
+  let rows = (
+  ("1", "S2", "S1", [discharge summary], [The discharge summary], [Transfer of Care standard, over MESH], [#cite(<toc-discharge-standard>, <mesh-service>)]),
+  ("2", "S2", "I3", [pointer], [A pointer to the discharge document, where the trust publishes one], [NRL], [#cite(<nrl-service>)]),
+  ("3", "I3", "P3", [pointer], [The pointer, to a reader searching by NHS number], [NRL], [#cite(<nrl-service>, <nhsapp-documents>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 The practice now holds the summary, and the trust still holds the
 admission. A patient sees the summary in the App only if the practice has
@@ -617,12 +645,16 @@ A patient registers with a new practice so that the new practice holds
 the whole record when it treats them. GP2GP moves the record over the
 Spine. This is the one activity here in which the holder changes.
 
-#activity-table((
-  ("1", [Patient], [Practice], [The registration at the new practice], [], [#cite(<nhsuk-register-gp>)]),
-  ("2", node-chip("S1"), node-chip("T1"), [The whole record, as GP2GP messages], [GP2GP, HL7 V3 on the Spine], [#cite(<gp2gp>, <gp2gp-hl7v3>)]),
-  ("3", node-chip("T1"), node-chip("S1"), [The record, filed into the new system], [GP2GP], [#cite(<nhsengland-gp2gp-contract>)]),
-  ("4", node-chip("S1"), node-chip("I1"), [The change of registered practice], [PDS], [#cite(<pds-service>)]),
-))
+#{
+  let rows = (
+  ("1", "Patient", "Practice", [registration], [The registration at the new practice], [], [#cite(<nhsuk-register-gp>)]),
+  ("2", "S1", "T1", [the record], [The whole record, as GP2GP messages], [GP2GP, HL7 V3 on the Spine], [#cite(<gp2gp>, <gp2gp-hl7v3>)]),
+  ("3", "T1", "S1", [the record], [The record, filed into the new system], [GP2GP], [#cite(<nhsengland-gp2gp-contract>)]),
+  ("4", "S1", "I1", [registered practice], [The change of registered practice], [PDS], [#cite(<pds-service>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 The new practice's system holds the record, and the old practice stops
 holding it. The GP contract requires practices to use GP2GP. Where
@@ -634,12 +666,16 @@ A patient calls 111 or attends an out-of-hours service so that a clinician
 can treat them while the practice is closed. The clinician reads a national
 summary or queries the practice's system directly.
 
-#activity-table((
-  ("1", node-chip("X3"), node-chip("C1"), [A request for the summary: medication, allergies, adverse reactions], [SCR], [#cite(<scr-service>)]),
-  ("2", node-chip("X3"), node-chip("T2"), [A query against the practice's system], [GP Connect], [#emph[inferred]]),
-  ("3", node-chip("T2"), node-chip("S1"), [The query], [GP Connect], [#cite(<gpconnect-how>)]),
-  ("4", node-chip("S1"), node-chip("T2"), [The entries the practice holds], [GP Connect], [#cite(<gpconnect-how>)]),
-))
+#{
+  let rows = (
+  ("1", "X3", "C1", [summary], [A request for the summary: medication, allergies, adverse reactions], [SCR], [#cite(<scr-service>)]),
+  ("2", "X3", "T2", [query], [A query against the practice's system], [GP Connect], [#emph[inferred]]),
+  ("3", "T2", "S1", [query], [The query], [GP Connect], [#cite(<gpconnect-how>)]),
+  ("4", "S1", "T2", [entries], [The entries the practice holds], [GP Connect], [#cite(<gpconnect-how>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 #tablenote[Steps 2 to 4 are inferred: the SCR serves 111 and out-of-hours
   services, and GP Connect's Access Record is the route to the record
@@ -653,32 +689,41 @@ A patient opens the record in the App to read it without asking the
 practice for a copy. The practice decides what appears, and the App reads
 it from the practice's system through IM1 and keeps nothing.
 
-#activity-table((
-  ("1", [Patient], node-chip("P2"), [An identity, proved through NHS login], [NHS login], [#cite(<nhs-login>)]),
-  ("2", node-chip("P2"), node-chip("T2"), [The request for the record, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
-  ("3", node-chip("T2"), node-chip("S1"), [The query], [IM1], [#cite(<im1-mechanisms>)]),
-  ("4", node-chip("S1"), node-chip("T2"), [The entries added since the practice switched access on], [IM1], [#cite(<gp-records-app>)]),
-  ("5", node-chip("T2"), node-chip("P2"), [The record on screen], [IM1], [#cite(<im1-mechanisms>)]),
-))
+#{
+  let rows = (
+  ("1", "Patient", "P2", [sign in], [An identity, proved through NHS login], [NHS login], [#cite(<nhs-login>)]),
+  ("2", "P2", "T2", [request], [The request for the record, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
+  ("3", "T2", "S1", [query], [The query against the practice's record], [IM1], [#cite(<im1-mechanisms>)]),
+  ("4", "S1", "T2", [entries], [The entries added since the practice switched access on], [IM1], [#cite(<gp-records-app>)]),
+  ("5", "T2", "P2", [record on screen], [The record on screen], [IM1], [#cite(<im1-mechanisms>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 The practice's system holds the record, and chooses what appears and how
 far back. IM1's licence condition forbids the consuming system to
 retain what it displays. #cite(<im1-standards>, <gp-records-app>)
 
 == Reading a test result
-A patient reads a test result in the same place as the rest of the
-record, once the practice has filed it there for them to see.
+A patient reads a test result in the same place as the rest of the record,
+once the practice has entered it there. NHS England states that patients can
+see "some GP and hospital ordered test results" in the App, and only entries
+added since the practice switched access on. #cite(<gp-records-app>)
 
-#activity-table((
-  ("1", node-chip("S2"), node-chip("S1"), [A hospital result], [MESH], [#cite(<mesh-service>)]),
-  ("2", node-chip("S1"), node-chip("T2"), [The result, once the practice has filed it as a coded entry], [IM1], [#cite(<gp-records-app>)]),
-  ("3", node-chip("T2"), node-chip("P2"), [The result on screen], [IM1], [#cite(<gp-records-app>)]),
-  ("4", node-chip("P2"), [Patient], [An explanation of what the result means], [], [#cite(<nhsapp-release-notes>)]),
-))
+#{
+  let rows = (
+  ("1", "S2", "S1", [result], [A hospital result], [MESH], [#cite(<mesh-service>)]),
+  ("2", "S1", "T2", [entry], [The result, as an entry in the practice's record], [IM1], [#cite(<gp-records-app>)]),
+  ("3", "T2", "P2", [result], [The result on screen], [IM1], [#cite(<gp-records-app>)]),
+  ("4", "P2", "Patient", [explanation], [An explanation of what the result means], [], [#cite(<nhsapp-release-notes>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
-The result appears in the App only through the practice's record. A result
-the practice has not filed stays in the trust's EPR, and the patient does
-not see it. #cite(<nhsapp-documents>)
+A result reaches the App through the practice's record, so one that stays in
+the trust's EPR does not appear. #cite(<nhsapp-documents>)
 
 == Finding a document
 A clinician searches by NHS number for a letter held somewhere else, in
@@ -686,12 +731,16 @@ order to find it without knowing which organisation holds it. The holder
 publishes a pointer so that the search finds the document, and returns the
 content when asked.
 
-#activity-table((
-  ("1", [Clinician], node-chip("I3"), [A search by NHS number], [NRL], [#cite(<nrl-service>)]),
-  ("2", node-chip("I3"), node-chip("P3"), [The pointer: what the document is, who holds it, how to fetch it], [NRL], [#cite(<nrl-service>)]),
-  ("3", node-chip("P3"), node-chip("S2"), [A request for the document], [], [#cite(<nhsapp-documents>)]),
-  ("4", node-chip("S2"), node-chip("P3"), [The document], [FHIR document reference], [#cite(<nrl-service>, <standards-fhir>)]),
-))
+#{
+  let rows = (
+  ("1", "Clinician", "I3", [search], [A search by NHS number], [NRL], [#cite(<nrl-service>)]),
+  ("2", "I3", "P3", [pointer], [The pointer: what the document is, who holds it, how to fetch it], [NRL], [#cite(<nrl-service>)]),
+  ("3", "P3", "S2", [request], [A request for the document], [], [#cite(<nhsapp-documents>)]),
+  ("4", "S2", "P3", [document], [The document], [FHIR document reference], [#cite(<nrl-service>, <standards-fhir>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 The index holds pointers and no content. The App shows the documents a
 trust publishes and opens the trust's portal for the rest.
@@ -701,10 +750,14 @@ trust publishes and opens the trust's portal for the rest.
 An overseas visitor manager records that a patient is chargeable so that
 the trust can bill for their care.
 
-#activity-table((
-  ("1", [Clinician], node-chip("P1"), [The patient's chargeable status], [], [#cite(<ncrs-service>)]),
-  ("2", node-chip("P1"), node-chip("I1"), [A birth notification], [PDS], [#cite(<ncrs-service>)]),
-))
+#{
+  let rows = (
+  ("1", "Clinician", "P1", [status], [The patient's chargeable status], [], [#cite(<ncrs-service>)]),
+  ("2", "P1", "I1", [birth notification], [A birth notification], [PDS], [#cite(<ncrs-service>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 NCRS stores the chargeable status and nothing else; everything it shows
 comes from another service. #cite(<ncrs-service>)
@@ -713,11 +766,15 @@ comes from another service. #cite(<ncrs-service>)
 A patient asks each holder for a copy of the record, to see what each one
 holds. The right is owed by each controller separately.
 
-#activity-table((
-  ("1", [Patient], node-chip("S1"), [A subject access request to the practice], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
-  ("2", [Patient], node-chip("S2"), [A second request, to the trust], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
-  ("3", [Practice, trust], [Patient], [A "reasonable and proportionate search" of what the holder has], [Data (Use and Access) Act 2025, s.78], [#cite(<duaa-s78>, <ico-guide-subject-access>)]),
-))
+#{
+  let rows = (
+  ("1", "Patient", "S1", [request], [A subject access request to the practice], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
+  ("2", "Patient", "S2", [request], [A second request, to the trust], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
+  ("3", "Practice, trust", "Patient", [search and copy], [A "reasonable and proportionate search" of what the holder has], [Data (Use and Access) Act 2025, s.78], [#cite(<duaa-s78>, <ico-guide-subject-access>)]),
+  )
+  activity-ladder(rows)
+  activity-table(rows)
+}
 
 The patient asks twice and receives two copies, which can differ in what
 they include. The App is not a route to either.
