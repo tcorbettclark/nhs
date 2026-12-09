@@ -64,7 +64,11 @@
 #let arch(
   left: none,
   lanes: (),
-  cols: (2.4, 4.2, 4.0),
+  // Column widths follow the longest label in each: the gate column holds
+  // "Patient Care Aggregator" at 2.6cm, the source column holds "PDS, EPS,
+  // NHS Blood and Transplant" at 4.0cm, so the slack is shared rather than
+  // leaving one label touching its border.
+  cols: (2.4, 3.6, 4.6),
   lead: 1.3,
   h: 1.0,
   gap: 0.9,
