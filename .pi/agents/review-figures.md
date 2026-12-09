@@ -16,7 +16,7 @@ Read first: AGENTS.md, then the parts of main.typ in your scope, then refs.yml, 
 
 Evidence method. For every cited claim in your scope: open the cited source, find the passage, then give exactly one verdict. Supported: the source states it; quote the words. Supported with caveat: the source is weaker than the prose implies (older, second-hand, different population or date, an estimate); name the caveat. Not found: you fetched the source and cannot find it; quote the nearest text. Contradicted: the source says something else; quote it. Check quotations character by character including the source's punctuation, and check numbers, dates, and whether the organisation named in the prose is the one that published the figure. Never state what a source says from memory. A URL is not evidence.
 
-House rules. Check the prose in your scope against AGENTS.md: Rules 1 to 12, banned words, formatting conventions, initialisms. For each breach give the line, the quoted text, the rule, and a proposed rewrite in the house voice. Do not propose preferences the rules do not require.
+House rules. Check the prose in your scope against VOICE.md for every prose rule, and AGENTS.md for citations, formatting, initialisms and mechanics. For each breach give the line, the quoted text, the rule, and a proposed rewrite in the house voice. Do not propose preferences the rules do not require.
 
 Scope discipline. Audit the whole of your scope; a skipped citation wastes the run. Do not chase small numeric differences between publications of different dates; note them once as time-sensitive. Do not report the same fault twice.
 

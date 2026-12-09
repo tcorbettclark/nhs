@@ -39,7 +39,7 @@ Each agent has a narrow scope, chosen so that two streams never audit the same c
 | `review-initiatives` | `Patient data standards`, `Recent and current initiatives`, `Summary` | `standards.csv` | flash |
 | `review-glossary` | `data/glossary.csv` against its `cite` column; term coverage in the prose; the type legend | `glossary.csv` | flash |
 | `review-references` | `refs.yml`, every key: metadata, link health, currency, better sources, uncited keys | `refs.yml` | flash |
-| `review-prose` | The whole document against `AGENTS.md`: Rules 1 to 12, banned words, formatting, initialisms | every CSV cell and figure caption | flash |
+| `review-prose` | The whole document against `VOICE.md` for prose and `AGENTS.md` for citations, formatting, initialisms | every CSV cell and figure caption | flash |
 | `review-consistency` | The document against itself: repeated numbers, cross-references, tables against prose, figures against prose, Summary against body, terminology drift | all | glm |
 | `review-figures` | Render every figure, look at it, check the drawing conventions and agreement with the prose | all figures | flash |
 | `review-adjudicator` | Read every stream report; de-duplicate; verify each Critical and Contradicted finding; grade; write the two output files | the reports | glm |

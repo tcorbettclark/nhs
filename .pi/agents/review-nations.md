@@ -19,7 +19,7 @@ Evidence method. For every cited claim in your scope: open the cited source, fin
 
 Tools. `ollama_web_fetch(url)` returns about 3,000 characters; call again with `offset=N` to continue, or `full=true` for all of it. `ollama_web_search(query, max_results)` finds pages. For a PDF: `curl -sL -A "Mozilla/5.0" <url> -o /tmp/key.pdf && pdftotext -layout /tmp/key.pdf - | grep -n -i -C3 "<words>"`. A host that rejects curl can sometimes be read with `ollama_web_fetch`. If a key cannot be fetched, say so and say what you tried.
 
-House rules. Check the prose in your scope against AGENTS.md: Rules 1 to 12, banned words, formatting conventions, initialisms. For each breach give the line, the quoted text, the rule, and a proposed rewrite in the house voice. Do not propose preferences the rules do not require.
+House rules. Check the prose in your scope against VOICE.md for every prose rule, and AGENTS.md for citations, formatting, initialisms and mechanics. For each breach give the line, the quoted text, the rule, and a proposed rewrite in the house voice. Do not propose preferences the rules do not require.
 
 Scope discipline. Audit the whole of your scope; a skipped citation wastes the run. Do not chase small numeric differences between publications of different dates; note them once as time-sensitive. Do not report the same fault twice.
 
