@@ -4,6 +4,7 @@
 #import "lib.typ": ladder
 #let fig = ladder(
   actors: ("P2", "I2", "X2", "S2"),
+  foot: false,
   steps: (
     ("P2", "I2", "appointments for this patient"),
     ("I2", "X2", "ask about referrals"),

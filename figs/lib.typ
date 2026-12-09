@@ -164,6 +164,7 @@
 #let ladder(
   actors: (),
   steps: (),
+  foot: false,
   col: 3.5,
   box-w: 3.1,
   box-h: 0.78,
@@ -174,7 +175,8 @@
   import cetz.draw: *
   let xs = range(actors.len()).map(i => box-w / 2 + 0.05 + i * col)
   let first = -1.25
-  let foot = first - (calc.max(steps.len(), 1) - 1) * row - 0.75
+  let last = first - (calc.max(steps.len(), 1) - 1) * row
+  let foot-y = last - 0.75
 
   // The header box is the mark: the class fill and the class border.
   let actor-box(id, top) = {
@@ -192,7 +194,7 @@
 
   cetz.canvas(length: 1cm, {
     for i in range(actors.len()) {
-      line((xs.at(i), -box-h), (xs.at(i), foot),
+      line((xs.at(i), -box-h), (xs.at(i), if foot { foot-y } else { last - 0.30 }),
         stroke: (paint: luma(140), thickness: 0.4pt, dash: "dashed"))
     }
     for (k, (from, to, what)) in steps.enumerate() {
@@ -204,7 +206,7 @@
     }
     for id in actors {
       actor-box(id, 0.0)
-      actor-box(id, foot)
+      if foot { actor-box(id, foot-y) }
     }
   })
 }

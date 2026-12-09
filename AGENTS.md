@@ -88,7 +88,9 @@ These look like errors; they are not.
   `figs/fig-app.typ`; both read their node ids from `data/nodes.csv`. An
   activity's sequence belongs in its table, not in a second drawing: a drawing
   is kept only where a branch or a pair of opposite hops needs showing, which
-  is why the appointment lookup keeps one and the prescription does not.
+  is why the appointment lookup keeps one and the prescription does not. That
+  one is a ladder from `figs/lib.typ`, headed once at the top: six rows do not
+  need the actors named again at the foot.
 - Glossary: `data/glossary.csv` is the single source for identity facts (term,
   expansion, type, what, pedigree, scope, nations, status, cite). The body keeps
   its own wording and its own five-field descriptions; the glossary holds
