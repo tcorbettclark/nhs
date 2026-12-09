@@ -44,7 +44,7 @@ Each agent has a narrow scope, chosen so that two streams never audit the same c
 | `review-prose` | The whole document against `VOICE.md` for prose and `AGENTS.md` for citations, formatting, initialisms | every CSV cell and figure caption | flash |
 | `review-consistency` | The document against itself: repeated numbers, cross-references, tables against prose, figures against prose, Summary against body, terminology drift | all | glm |
 | `review-figures` | Render every figure, look at it, check the drawing conventions and agreement with the prose | all figures | flash |
-| `review-adjudicator` | Read every stream report; de-duplicate; verify each Critical and Contradicted finding; grade; write the two output files | the reports | glm |
+| `review-adjudicator` | Read every stream report; de-duplicate; check each Critical and each disagreement between streams against the source; grade; write the two output files | the reports | glm |
 
 What the set covers between them: every cited claim, every reference, the prose rules, the glossary, consistency, and the figures. What it does not cover, and cannot: a claim whose source does not exist, and a judgement about what the note should argue.
 
@@ -74,7 +74,7 @@ Two phases. The first costs most and can be spread over several sessions; the se
 ### B. Synthesis
 
 5. **Adjudicate.** When the author asks, or when the set is complete and the author has decided what to do about the stale reports: `python3 tools/review_status.py --adjudicate`, which prints the call over every current report, names the streams left out, picks a report path that cannot overwrite an earlier synthesis of the same day, and says whether the last synthesis is already out of date. The synthesis is the only step that grades, de-duplicates, re-checks a Critical finding against its source and writes down what was not reviewed.
-6. **Parent verification.** Read the adjudicator's report, then open the source for every Critical finding yourself. A stream can be wrong: the usual errors are a quotation from a different page of the same document, a count read off the wrong column, and a heading renamed since the agent file was written.
+6. **Parent verification, at string level.** For every Critical finding, fetch the cited source and check that the quoted words occur in it, character for character. This is a grep, not a re-reading: the adjudicator has already judged support, and a third semantic pass adds nothing. What a grep adds is the failure a model makes and a string match cannot — a quotation from a different page of the same document, or the right words under the wrong publisher. Where a host blocks curl, confirm the fact from two independent sources rather than accepting the stream's quotation.
 7. **Check the two files.** The adjudicator writes both. Confirm they are in `review/` rather than the session's artifact directory, that the remaining-items file is not a duplicate of the report, and that every Critical from a stream appears somewhere.
 8. **Stop and present.** No edit to the note until the author has read the report. This is the rule for the whole repository, not just this note.
 9. **Apply in batches** when the author decides: one batch per section or theme, `make check` and `typst compile` after each, and record each decision in the remaining-items file.
