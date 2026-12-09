@@ -1097,10 +1097,8 @@ The glossary lists every term alphabetically. This part of the appendix
 lists the same terms by type, so a reader can see all the items of one kind
 without knowing which term to look up.
 
-#heading(level: 2, outlined: false)[Glossary by type]
-
 #for (title, kind, note) in gloss-groups [
-  #heading(level: 3, outlined: false)[#title]
+  #heading(level: 2, outlined: false)[#title]
   #par(note)
   #gloss-table(
     gloss-rows.filter(r => r.type == kind),
