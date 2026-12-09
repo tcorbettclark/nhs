@@ -1,3 +1,5 @@
+#import "figs/palette.typ": node-class, class-code
+
 // Formatting for the NHS patient-record research note.
 // Content lives in main.typ; bibliography in refs.yml; large tables in data/.
 
@@ -224,6 +226,46 @@
       table-frame(head, body, widths)
     },
   )
+}
+
+// Nodes of the map in figs/fig-plumbing.typ. The ids, names and classes live
+// in data/nodes.csv, so the drawing and the tables of Routine activities read
+// one source and tools/nodes.py can check that a table names no node the
+// drawing lacks.
+#let node-rows = csv("data/nodes.csv").slice(1).map(r => (
+  id: r.at(0), name: r.at(1), class: r.at(2),
+))
+
+#let node-of(id) = {
+  let n = node-rows.find(n => n.id == id)
+  assert(n != none, message: "no node " + id + " in data/nodes.csv")
+  n
+}
+
+// A node id wears the ink of its class, and the letter is the class code.
+#let node-chip(id) = {
+  let n = node-of(id)
+  text(font: sans, size: 8pt, weight: "medium", fill: node-class.at(n.class).ink)[#id]
+}
+
+// The class key, one line: the letter in its colour, then the class.
+#let node-key() = {
+  let parts = ()
+  for (cls, code) in class-code {
+    parts.push([#text(font: sans, size: 8.5pt, weight: "medium", fill: node-class.at(cls).ink)[#code] #cls])
+  }
+  parts.join([, ])
+}
+
+// One row per step: the number, where it starts, where it goes, what passes,
+// the standard that carries it, and the source. A cell may hold a node chip
+// or plain words, because a patient or a clinician is not a node.
+#let activity-table(rows, caption: none, widths: (5%, 11%, 11%, 41%, 17%, 15%)) = {
+  let head = ([Step], [From], [To], [What passes], [Standard], [Source])
+  figure(kind: table, caption: caption, {
+    set text(size: 8.5pt, hyphenate: false)
+    table-frame(head, rows, widths)
+  })
 }
 
 // Caption line that belongs to the table below it.

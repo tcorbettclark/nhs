@@ -3,7 +3,6 @@
 
 #import "theme.typ": *
 #import "figs/fig-app.typ": fig as fig-app
-#import "figs/fig-prescription.typ": fig as fig-prescription
 #import "figs/fig-booking.typ": fig as fig-booking
 #import "figs/fig-plumbing.typ": fig as fig-plumbing
 #import "figs/fig-counts.typ": fig as fig-counts
@@ -249,6 +248,12 @@ holds a #emph[copy] or a pointer. Two are described here and the EPS dispense re
 mechanisms in @sec-pipes; the message inbox is described with the App in
 @sec-app.
 
+#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
+  and transactions, with the node ids used in Routine activities.
+  #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
+  <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
+  <nhsapp-tech-spec>)]) <fig-plumbing>
+
 == Stores and copies
 Two GP systems hold the GP record.
 #datatable("data/stores.csv", (14%, 40%, 14%, 18%, 14%),
@@ -329,10 +334,6 @@ the API, at present, to its own service: "the patient-facing Patient Care
 Aggregator API can only be used by our own NHS App".
 #emph[Direction] pull on request, push for locators and notifications.
 #emph[Copy] no: an index of locators. #cite(<pca-how>, <wayfinder-spec>)
-One lookup runs as @fig-booking on #ref(<fig-booking>, form: "page").
-
-#figure(fig-booking, caption: [An appointment lookup through the Patient
-  Care Aggregator. #cite(<pca-how>, <wayfinder-spec>)]) <fig-booking>
 
 A second index covers documents. #strong[NRL.] #emph[Stores] a pointer for
 each shared document --- what it is, who holds it and how to fetch it. #emph[Accepts] pointers that provider
@@ -416,11 +417,6 @@ status and the barcode. #cite(<nhsapp-prescriptions>) #emph[Direction] push
 out to the dispenser, pull for status. #emph[Copy] the dispense record, which the NHSBSA uses to pay pharmacies;
 over 95% of prescriptions in England are electronic.
 #cite(<eps-service>, <nhsbsa-gphs>)
-One prescription runs end to end in @fig-prescription on #ref(<fig-prescription>, form: "page").
-
-#figure(fig-prescription, caption: [A repeat prescription from request to
-  collection, and the dispense record that payment depends on.
-  #cite(<im1-standards>, <eps-service>, <nhsbsa-gphs>)]) <fig-prescription>
 
 == Portals <sec-portals>
 #strong[NCRS.] #emph[Stores] the chargeable-status records that overseas
@@ -431,11 +427,6 @@ birth notifications, which it registers on PDS, and chargeable-status
 updates from overseas visitor managers.
 #emph[Serves] clinicians in direct care. #emph[Direction] pull.
 #emph[Copy] none: a portal. #cite(<ncrs-service>)
-
-#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
-  and transactions. #cite(<nhs-spine>, <scr-service>, <eps-service>,
-  <pds-service>, <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
-  <nhsapp-tech-spec>)]) <fig-plumbing>
 
 == Relevant specifications <sec-interfaces>
 Most of these specifications are Fast Healthcare Interoperability
@@ -467,6 +458,271 @@ practices on EMIS Web or SystmOne. The REST prescription tracker is
 deprecated in favour of a FHIR replacement.
 #cite(<gpconnect-send-document>, <gpconnect-pfs>, <eps-tracker-api>)
 The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form: "page").
+
+= Routine activities <sec-activities>
+The map at @fig-plumbing on #ref(<fig-plumbing>, form: "page") names each
+system by the part it plays in holding or moving a record. This section
+follows the activities that put those parts together, in the order the
+steps happen.
+
+Every routine activity that moves a record between two holders appears
+here. Failure and degraded service are in @sec-outages. Each step names
+the nodes at its ends, so a reader can trace it on the map.
+
+#block(above: 6pt, below: 8pt)[
+  #set text(size: 8.5pt)
+  Node classes, coloured as on the map: #node-key().
+  A source marked #emph[inferred] means no single source states that step;
+  the sentence under the table says what the step rests on.
+]
+
+== Registering at a practice
+A patient joins a practice. The practice creates the record in its own
+system, and that system holds it from then on. NHS England states that a
+patient needs no identity document, no proof of address and no NHS number
+to register, and that an NHS number "can make it easier to find your
+medical records". #cite(<nhsuk-register-gp>)
+
+#activity-table((
+  ("1", [Patient], [Practice], [Name, date of birth and address, with no identity document required], [], [#cite(<nhsuk-register-gp>)]),
+  ("2", [Practice], node-chip("I1"), [A trace request, sent as a file; the reply carries the NHS number or reports no match], [PDS MESH], [#cite(<pds-mesh-api>)]),
+  ("3", node-chip("S1"), node-chip("I1"), [The registered GP, recorded against the NHS number], [PDS], [#cite(<pds-service>)]),
+  ("4", node-chip("S1"), node-chip("C1"), [Current medication, allergies and adverse reactions, uploaded automatically], [SCR], [#cite(<scr-service>)]),
+))
+
+The record rests in the practice's system. PDS names the practice, and the
+SCR holds a copy of part of the record. The practice also decides what the
+patient sees of it in the App (@sec-app).
+
+== Changing an address or a name
+Demographics change at the practice, and PDS carries the change to the
+services that read it. Nothing clinical moves.
+
+#activity-table((
+  ("1", [Practice], node-chip("S1"), [The new address or name, entered in the practice's system], [], [#cite(<pds-service>)]),
+  ("2", node-chip("S1"), node-chip("I1"), [An amendment to demographics], [PDS], [#cite(<pds-service>)]),
+  ("3", node-chip("I1"), node-chip("P2"), [The new address, wherever the App reads demographics], [PDS], [#emph[inferred]]),
+))
+
+#tablenote[Step 3 is inferred: PDS serves the App, and PDS is the only
+  source of demographics on the map. #cite(<pds-service>, <nhsapp-tech-spec>)]
+
+The record does not move. PDS holds the new demographics and the SCR copy
+is unchanged, because the SCR holds medication and not an address.
+
+== Changing the nominated pharmacy
+The nominated pharmacy sits on the prescription rather than on the
+patient, so the practice's system holds the nomination and EPS carries it
+out.
+
+#activity-table((
+  ("1", [Patient], node-chip("P2"), [The pharmacy chosen], [], [#cite(<nhsapp-prescriptions>)]),
+  ("2", node-chip("P2"), node-chip("S1"), [The nomination, written into the record through the write path], [IM1], [#emph[inferred]]),
+  ("3", node-chip("S1"), node-chip("C2"), [The nominated dispenser on the next prescription], [EPS], [#cite(<eps-service>)]),
+))
+
+#tablenote[Step 2 is inferred: IM1's Patient API carries the App's booking
+  and repeat requests into the practice's system, and the nomination is
+  part of what that system holds. #cite(<im1-standards>, <eps-service>)]
+
+The nomination rests in the practice's record, and every prescription
+carries it out to the dispenser until the patient changes it.
+
+== A repeat prescription
+The patient asks for a repeat item, a prescriber issues it, and EPS
+carries the prescription to the nominated dispenser and the outcome back.
+
+#activity-table((
+  ("1", [Patient], node-chip("P2"), [The request for an item], [], [#cite(<nhsapp-prescriptions>)]),
+  ("2", node-chip("P2"), node-chip("T2"), [The request, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
+  ("3", node-chip("T2"), node-chip("S1"), [The request, written into the record], [IM1 Transaction API], [#cite(<im1-standards>)]),
+  ("4", node-chip("S1"), node-chip("C2"), [The prescription, once a prescriber has issued it], [EPS], [#cite(<eps-service>)]),
+  ("5", node-chip("C2"), node-chip("X1"), [The prescription, to the nominated dispenser], [EPS], [#cite(<eps-service>)]),
+  ("6", node-chip("X1"), node-chip("C2"), [The dispense record], [EPS], [#cite(<eps-service>)]),
+  ("7", node-chip("C2"), node-chip("P2"), [Status and the barcode a patient shows at collection], [EPS], [#cite(<nhsapp-prescriptions>)]),
+  ("8", node-chip("C2"), [NHSBSA], [The dispense record, which payment to the pharmacy depends on], [], [#cite(<nhsbsa-gphs>)]),
+))
+
+The prescription rests in EPS with its outcome. The NHSBSA pays the
+pharmacy from the dispense record, and over 95% of prescriptions in
+England travel this way. #cite(<eps-service>)
+
+== An appointment lookup and booking
+The patient asks the App what appointments and referrals exist. The App
+asks the Patient Care Aggregator, which asks only the booking systems its
+locators point at.
+
+#activity-table((
+  ("1", node-chip("P2"), node-chip("I2"), [A request for this patient's appointments and referrals], [], [#cite(<pca-how>)]),
+  ("2", node-chip("I2"), node-chip("X2"), [A request about referrals for this NHS number], [Wayfinder], [#cite(<wayfinder-spec>)]),
+  ("3", node-chip("I2"), node-chip("S2"), [A request about slots], [Wayfinder], [#cite(<pca-how>, <wayfinder-spec>)]),
+  ("4", node-chip("X2"), node-chip("I2"), [The referrals], [], [#cite(<pca-how>)]),
+  ("5", node-chip("S2"), node-chip("I2"), [The slots], [], [#cite(<pca-how>)]),
+  ("6", node-chip("I2"), node-chip("P2"), [The merged answer], [], [#cite(<pca-how>)]),
+  ("7", node-chip("P2"), node-chip("S2"), [The booking, where the patient books one], [Wayfinder], [#emph[inferred]]),
+))
+
+#figure(fig-booking, caption: [An appointment lookup through the Patient
+  Care Aggregator. #cite(<pca-how>, <wayfinder-spec>)]) <fig-booking>
+
+#tablenote[Step 7 is inferred: the aggregator answers the lookup, and the
+  booking is the write the App makes where the trust offers one.
+  #cite(<wayfinder-spec>, <im1-standards>)]
+
+NHS England's specification records appointments, referrals, documents and
+questionnaires as transient, so the index keeps none of them.
+#cite(<wayfinder-spec>) The appointment rests in the trust's booking
+system.
+
+== A referral to a specialist
+The practice refers a patient to a specialist. e-RS keeps the referral,
+and the provider's answer comes back through it.
+
+#activity-table((
+  ("1", node-chip("S1"), node-chip("X2"), [The referral], [e-RS], [#cite(<nhsapp-appointments>)]),
+  ("2", node-chip("X2"), node-chip("S2"), [The referral, with the patient's details], [], [#emph[inferred]]),
+  ("3", node-chip("S2"), node-chip("X2"), [The outcome of the appointment], [], [#emph[inferred]]),
+  ("4", node-chip("X2"), node-chip("S1"), [The outcome, in the practice's view of the referral], [], [#emph[inferred]]),
+))
+
+#tablenote[Steps 2 to 4 are inferred: no source describes the whole path.
+  They follow from what e-RS keeps (@sec-plumbing), what the App shows of
+  referrals, and the statement that a trust's record stays in its own EPR.
+  #cite(<nhsapp-appointments>, <epr-list-6b>, <pca-how>)]
+
+The referral rests in e-RS. The consultation rests in the specialist's
+record, and only the outcome travels back.
+
+== A discharge
+A patient leaves hospital. The trust sends the discharge summary to the
+practice, and the record of the admission stays where it was made. The
+NHS Standard Contract requires an acute trust to send it.
+#cite(<toc-discharge-standard>)
+
+#activity-table((
+  ("1", node-chip("S2"), node-chip("S1"), [The discharge summary], [Transfer of Care standard, over MESH], [#cite(<toc-discharge-standard>, <mesh-service>)]),
+  ("2", node-chip("S2"), node-chip("I3"), [A pointer to the discharge document, where the trust publishes one], [NRL], [#cite(<nrl-service>)]),
+  ("3", node-chip("I3"), node-chip("P3"), [The pointer, to a reader searching by NHS number], [NRL], [#cite(<nrl-service>, <nhsapp-documents>)]),
+))
+
+The summary rests in the practice's record and the admission in the
+trust's. A patient sees the summary in the App only if the practice has
+switched access on and the entry was added afterwards.
+#cite(<gp-records-app>)
+
+== Moving practice
+A patient registers with a new practice. GP2GP moves the whole record over
+the Spine, and this is the one activity here in which the holder changes.
+
+#activity-table((
+  ("1", [Patient], [Practice], [The registration at the new practice], [], [#cite(<nhsuk-register-gp>)]),
+  ("2", node-chip("S1"), node-chip("T1"), [The whole record, as GP2GP messages], [GP2GP, HL7 V3 on the Spine], [#cite(<gp2gp>, <gp2gp-hl7v3>)]),
+  ("3", node-chip("T1"), node-chip("S1"), [The record, filed into the new system], [GP2GP], [#cite(<nhsengland-gp2gp-contract>)]),
+  ("4", node-chip("S1"), node-chip("I1"), [The change of registered practice], [PDS], [#cite(<pds-service>)]),
+))
+
+The record now rests in the new practice's system, and the old practice
+stops holding it. The GP contract requires practices to use GP2GP. Where
+both practices run SystmOne, the record does not move at all, because the
+two share one database. #cite(<gp2gp>, <nhsengland-gp2gp-contract>)
+
+== Unscheduled care
+A patient calls 111 or attends an out-of-hours service. The clinician
+reads a national summary of the record, or queries the practice's system
+directly.
+
+#activity-table((
+  ("1", node-chip("X3"), node-chip("C1"), [A request for the summary: medication, allergies, adverse reactions], [SCR], [#cite(<scr-service>)]),
+  ("2", node-chip("X3"), node-chip("T2"), [A query against the practice's system], [GP Connect], [#emph[inferred]]),
+  ("3", node-chip("T2"), node-chip("S1"), [The query], [GP Connect], [#cite(<gpconnect-how>)]),
+  ("4", node-chip("S1"), node-chip("T2"), [The entries the practice holds], [GP Connect], [#cite(<gpconnect-how>)]),
+))
+
+#tablenote[Steps 2 to 4 are inferred: the SCR serves 111 and out-of-hours
+  services, and GP Connect's Access Record is the route to the record
+  behind it. #cite(<scr-service>, <gpconnect-how>)]
+
+Neither route writes to the practice's record. The call and its
+assessment rest in 111, which keeps that one kind of record for itself
+(@sec-plumbing).
+
+== Reading the GP record in the App
+The patient opens the record. The App reads it from the practice's system
+through IM1, and keeps nothing.
+
+#activity-table((
+  ("1", [Patient], node-chip("P2"), [An identity, proved through NHS login], [NHS login], [#cite(<nhs-login>)]),
+  ("2", node-chip("P2"), node-chip("T2"), [The request for the record, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
+  ("3", node-chip("T2"), node-chip("S1"), [The query], [IM1], [#cite(<im1-mechanisms>)]),
+  ("4", node-chip("S1"), node-chip("T2"), [The entries added since the practice switched access on], [IM1], [#cite(<gp-records-app>)]),
+  ("5", node-chip("T2"), node-chip("P2"), [The record on screen], [IM1], [#cite(<im1-mechanisms>)]),
+))
+
+The record rests in the practice's system, which chooses what appears and
+how far back. IM1's licence condition forbids the consuming system to
+retain what it displays. #cite(<im1-standards>, <gp-records-app>)
+
+== Reading a test result
+A result reaches the practice, and the patient reads it from the same
+place as the rest of the record.
+
+#activity-table((
+  ("1", node-chip("S2"), node-chip("S1"), [A hospital result], [MESH], [#cite(<mesh-service>)]),
+  ("2", node-chip("S1"), node-chip("T2"), [The result, once the practice has filed it as a coded entry], [IM1], [#cite(<gp-records-app>)]),
+  ("3", node-chip("T2"), node-chip("P2"), [The result on screen], [IM1], [#cite(<gp-records-app>)]),
+  ("4", node-chip("P2"), [Patient], [An explanation of what the result means], [], [#cite(<nhsapp-release-notes>)]),
+))
+
+The result rests in whichever record holds it. One the practice has not
+filed stays in the trust's EPR, and the patient does not see it in the
+App. #cite(<nhsapp-documents>)
+
+== Finding a document
+A clinician searches for a letter held somewhere else, by NHS number. The
+National Record Locator returns a pointer, and the holder returns the
+content.
+
+#activity-table((
+  ("1", [Clinician], node-chip("I3"), [A search by NHS number], [NRL], [#cite(<nrl-service>)]),
+  ("2", node-chip("I3"), node-chip("P3"), [The pointer: what the document is, who holds it, how to fetch it], [NRL], [#cite(<nrl-service>)]),
+  ("3", node-chip("P3"), node-chip("S2"), [A request for the document], [], [#cite(<nhsapp-documents>)]),
+  ("4", node-chip("S2"), node-chip("P3"), [The document], [FHIR document reference], [#cite(<nrl-service>, <standards-fhir>)]),
+))
+
+The index holds pointers and no content. The App shows the documents a
+trust publishes and opens the trust's portal for the rest.
+#cite(<nhsapp-documents>)
+
+== Charging an overseas visitor
+An overseas visitor manager records a chargeable status, and NCRS keeps
+it.
+
+#activity-table((
+  ("1", [Clinician], node-chip("P1"), [The patient's chargeable status], [], [#cite(<ncrs-service>)]),
+  ("2", node-chip("P1"), node-chip("I1"), [A birth notification], [PDS], [#cite(<ncrs-service>)]),
+))
+
+NCRS keeps the chargeable status, which is the one thing it stores.
+Everything else it shows comes from another service. #cite(<ncrs-service>)
+
+== Asking for a copy
+The patient asks for a copy of the record. The right is owed by each
+controller separately, so the request goes to each holder in turn.
+
+#activity-table((
+  ("1", [Patient], node-chip("S1"), [A subject access request to the practice], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
+  ("2", [Patient], node-chip("S2"), [A second request, to the trust], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
+  ("3", [Practice, trust], [Patient], [A "reasonable and proportionate search" of what the holder has], [Data (Use and Access) Act 2025, s.78], [#cite(<duaa-s78>, <ico-guide-subject-access>)]),
+))
+
+The patient asks twice and receives two copies, which may differ. The App
+is not a route to either. #cite(<nhsdigital-controllers>)
+
+== Reach of the App
+The map draws no route from a trust's EPR to the App. A patient reaches a
+trust's record only through the document the trust publishes, or through
+an entry the practice has filed. The limits are set out in
+@sec-app-limits.
 
 = The NHS App <sec-app>
 The NHS App holds no clinical record of its own. It shows data held by
@@ -1009,7 +1265,7 @@ programme existed. It cannot reach the records of organisations that
 have not bought in. Coverage remains trust by trust and practice by
 practice.
 
-= Outages and ransomware attacks
+= Outages and ransomware attacks <sec-outages>
 Three incidents took a hosted service offline:
 
 - In August 2022, ransomware at Advanced --- whose products include the

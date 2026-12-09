@@ -19,7 +19,7 @@ Thinking level follows what a stream has to infer, not how long its scope is. `h
 
 | Level | Streams | Why |
 | --- | --- | --- |
-| `high` | `review-rights`, `review-systems`, `review-plumbing`, `review-prose`, `review-figures` | Law chains (which instrument inserted what, what is in force); arithmetic and derived counts against a published table; retention and transience read out of a specification; twelve rules applied to every sentence; a drawing judged against a convention. At `medium` these streams re-read and stop early; the findings that are hard to see come from following a chain to its end. |
+| `high` | `review-rights`, `review-systems`, `review-plumbing`, `review-activities`, `review-prose`, `review-figures` | Law chains (which instrument inserted what, what is in force); arithmetic and derived counts against a published table; retention and transience read out of a specification; twelve rules applied to every sentence; a drawing judged against a convention. At `medium` these streams re-read and stop early; the findings that are hard to see come from following a chain to its end. |
 | `medium` | `review-app`, `review-nations`, `review-initiatives`, `review-glossary`, `review-references` | Locate the passage, compare it with one sentence, judge one fact. The volume is large but each judgement is small, and a higher level mostly buys re-reading. |
 | `high` | `review-consistency`, `review-adjudicator` | Both hold the whole document, or the whole set of reports, at once. Do not raise these to `xhigh` or `max` without a reason: the cost rises faster than the quality here, and the stream scope is the better lever.
 
@@ -36,7 +36,8 @@ Each agent has a narrow scope, chosen so that two streams never audit the same c
 | `review-app` | `The NHS App` and its subsections, to the end of the release history | `nhsapp.csv`, `hospital.csv`, `appsources.csv`, `platforms.csv` (App row), `fig-app` | flash |
 | `review-rights` | `Patients' rights and supplier obligations`: the lead, `Automatic online access`, `Who owes the right` | none | flash |
 | `review-systems` | `Major systems holding patient data today` (all subsections), `Outages and ransomware attacks` | `platforms.csv`, `primary.csv`, `epr.csv`, `categories.csv`, `fig-counts` | flash |
-| `review-plumbing` | `Stores, copies, indexes, transfers and portals` to `Relevant specifications` | `stores.csv`, `copies.csv`, `indexes.csv`, `pipes.csv`, `interfaces.csv`, `fig-booking`, `fig-prescription`, `fig-plumbing` | flash |
+| `review-activities` | `Routine activities` in full, the step tables, the inferred markings, and the map's node ids | `nodes.csv`, `figs/palette.typ`, `figs/fig-plumbing.typ` | flash |
+| `review-plumbing` | `Stores, copies, indexes, transfers and portals` to `Relevant specifications` | `stores.csv`, `copies.csv`, `indexes.csv`, `pipes.csv`, `interfaces.csv`, `fig-plumbing` | flash |
 | `review-nations` | `The devolved nations`, `What reaches suppliers` (the subsection labelled `sec-obligations`) | `nations.csv`, `obligations.csv` | flash |
 | `review-initiatives` | `Patient data standards`, `Recent and current initiatives`, `Summary` | `standards.csv` | flash |
 | `review-glossary` | `data/glossary.csv` against its `cite` column; term coverage in the prose; the type legend | `glossary.csv` | flash |

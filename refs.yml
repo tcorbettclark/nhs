@@ -1,3 +1,9 @@
+nhsuk-register-gp:
+  type: Web
+  author: "NHS"
+  title: "Register with a GP surgery"
+  url: "https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/"
+
 uk-gdpr-art15:
   type: Web
   author: "legislation.gov.uk"

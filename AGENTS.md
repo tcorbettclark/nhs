@@ -21,6 +21,11 @@ statement carries `#cite(<key>)` or says it is an estimate.
 - Add to `refs.yml` with `type`, `author`, `title`, `url`, and `date` where
   known. Cite as `#cite(<key>)`; several keys allowed.
 - IEEE style, numbered by first citation, so keys can go anywhere in the file.
+- One exception: a step in `Routine activities` marked `inferred` carries no
+  citation, because no single source states it. The sentence under that table
+  names the systems and the claims the step follows from, each cited. An
+  `inferred` step without that sentence is a defect, and `inferred` is not a
+  way to skip a source that exists.
 
 ## Formatting conventions
 
@@ -38,7 +43,21 @@ These look like errors; they are not.
 - Table captions are passed to `#datatable` as a noun phrase; `VOICE.md` gives
   the form.
 - System descriptions use a five-field pattern (*Stores*, *Accepts*, *Serves*,
-  *Direction*, *Copy*). Keep the order and the wording.
+  *Direction*, *Copy*). Keep the order and the wording. The five fields state
+  the rule for one system; a row of a `Routine activities` table states one
+  instance of it. Where the two disagree, the row or the field is wrong, and
+  the activities stream reports which.
+- `= Routine activities` has one `==` per activity, in the order a patient or a
+  clinician meets them, and each activity ends by saying where the record
+  rests. A table of steps follows the shape `#activity-table` sets: step, from,
+  to, what passes, the standard, the source. `From` and `To` hold node ids as
+  `#node-chip("S1")`, tinted by class; a person is plain words, because a
+  patient is not a node.
+- Node ids, names and classes live in `data/nodes.csv`. The map in
+  `figs/fig-plumbing.typ` draws those nodes, and the tables name them. The map
+  wears the class as a fill and the tables as the ink of the id, from one
+  palette in `figs/palette.typ`; `make check` fails if a table names a node the
+  map does not draw, or a node appears in no activity.
 
 ## Initialisms
 
@@ -56,6 +75,11 @@ These look like errors; they are not.
 - Tables: CSV in `data/`, first row the header, rendered with
   `#datatable(path, widths, caption: [...])`. Widths are percentages summing to
   100. First column bold unless `bold-first: false`.
+- Figures: the map is `figs/fig-plumbing.typ`, the App routes are
+  `figs/fig-app.typ`; both read their node ids from `data/nodes.csv`. An
+  activity's sequence belongs in its table, not in a second drawing: a drawing
+  is kept only where a branch or a pair of opposite hops needs showing, which
+  is why the appointment lookup keeps one and the prescription does not.
 - Glossary: `data/glossary.csv` is the single source for identity facts (term,
   expansion, type, what, pedigree, scope, nations, status, cite). The body keeps
   its own wording and its own five-field descriptions; the glossary holds

@@ -1,0 +1,16 @@
+Id,Node,Class
+S1,GP system,store
+S2,Trust EPR,store
+C1,SCR,copy
+C2,EPS,copy
+I1,PDS,index
+I2,PCA,index
+I3,NRL,index
+T1,MESH,transfer
+T2,"IM1 / GP Connect",transfer
+P1,NCRS,portal
+P2,NHS App,portal
+P3,Trust portal,portal
+X1,Pharmacy system,transaction
+X2,e-RS,transaction
+X3,"111 and out of hours",transaction

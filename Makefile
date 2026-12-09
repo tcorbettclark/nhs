@@ -11,6 +11,7 @@ $(PDF): $(DEPS)
 # expansion written there. Run before a release build.
 check:
 	python3 tools/glossary.py
+	python3 tools/nodes.py
 
 # Every top-level section must be in a stream's scope, and every label a
 # stream names must exist. Run before a review, and after restructuring.
@@ -37,7 +38,7 @@ review-clean:
 	rm -rf review/report-*.md review/*-report*.md review/*-remaining*.md review/findings.yml review/streams
 
 # Draft figures, one PDF each, for review before any is added to the note.
-FIGS := $(filter-out figs/lib.typ, $(wildcard figs/*.typ))
+FIGS := $(filter-out figs/lib.typ figs/palette.typ, $(wildcard figs/*.typ))
 
 figs: $(FIGS)
 	@for f in $(FIGS); do \
