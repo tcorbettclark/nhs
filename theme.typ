@@ -59,15 +59,10 @@
   set figure(gap: 12pt)
   show figure: set block(above: 20pt, below: 16pt)
 
-  // Table captions line up with the table below them and read as a label.
-  // A drawing carries no rules to align with, so its caption is centred.
+  // Captions are centred over what they label, table and drawing alike.
   set figure.caption(position: top)
   show figure.caption: set text(size: 8.5pt)
-  show figure.caption: set align(left)
-  show figure.where(kind: image): it => {
-    show figure.caption: set align(center)
-    it
-  }
+  show figure.caption: set align(center)
 
   // Tables are allowed to break across pages (the header repeats), otherwise
   // a long table is pushed whole to the next page and strands its caption.
