@@ -4,6 +4,7 @@
 #import "theme.typ": *
 #import "figs/fig-app.typ": fig as fig-app
 #import "figs/fig-booking.typ": fig as fig-booking
+#import "figs/minimap.typ": minimap
 #import "figs/fig-plumbing.typ": fig as fig-plumbing
 #import "figs/fig-counts.typ": fig as fig-counts
 
@@ -248,12 +249,6 @@ holds a #emph[copy] or a pointer. Two are described here and the EPS dispense re
 mechanisms in @sec-pipes; the message inbox is described with the App in
 @sec-app.
 
-#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
-  and transactions, with the node ids used in Routine activities.
-  #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
-  <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
-  <nhsapp-tech-spec>)]) <fig-plumbing>
-
 == Stores and copies
 Two GP systems hold the GP record.
 #datatable("data/stores.csv", (14%, 40%, 14%, 18%, 14%),
@@ -460,9 +455,14 @@ deprecated in favour of a FHIR replacement.
 The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form: "page").
 
 = Routine activities <sec-activities>
-@fig-plumbing on #ref(<fig-plumbing>, form: "page") shows each system that
-holds or moves a record. This section follows the activities that use them,
-in the order the steps happen.
+#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
+  and transactions, with the node ids used in Routine activities.
+  #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
+  <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
+  <nhsapp-tech-spec>)]) <fig-plumbing>
+
+The map above draws every system that holds or moves a record, and each
+activity in this section follows the nodes it uses.
 
 Every routine activity that moves a record between two holders appears
 here. Failure and degraded service are in @sec-outages. Each step gives
@@ -535,6 +535,9 @@ patient changes it.
 A patient asks for a repeat item in order to have a prescriber issue it
 without an appointment. A prescriber issues it so that the dispenser can
 supply it, and EPS carries the prescription there and the outcome back.
+
+#figure(minimap(active: ("P2", "T2", "S1", "C2", "X1")),
+  caption: [The nodes of a repeat prescription on the map.]) <fig-mm-test>
 
 #activity-table((
   ("1", [Patient], node-chip("P2"), [The request for an item], [], [#cite(<nhsapp-prescriptions>)]),

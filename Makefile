@@ -38,7 +38,7 @@ review-clean:
 	rm -rf review/report-*.md review/*-report*.md review/*-remaining*.md review/findings.yml review/streams
 
 # Draft figures, one PDF each, for review before any is added to the note.
-FIGS := $(filter-out figs/lib.typ figs/palette.typ, $(wildcard figs/*.typ))
+FIGS := $(filter-out figs/lib.typ figs/palette.typ figs/layout.typ, $(wildcard figs/*.typ))
 
 figs: $(FIGS)
 	@for f in $(FIGS); do \
