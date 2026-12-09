@@ -974,7 +974,7 @@ NHS England published the contract in January 2024, 586 pages long.
 Digital Health News reported that it "blocks out significant parts of the
 content, including most of the information under the heading 'protection
 of personal data'"; it was republished with fewer redactions in March
-2024. #cite(<dhn-fdp-contract>)
+2024. #cite(<dhn-fdp-contract>, <dhn-fdp-republication>)
 
 In November 2026 the government announced it would not exercise the
 February 2027 break clause, so the contract runs until March 2029 with a

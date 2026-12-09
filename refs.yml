@@ -1,14 +1,23 @@
+dhn-fdp-republication:
+  type: Web
+  author: "Digital Health"
+  title: "NHSE to republish Palantir patient data contract with fewer redactions"
+  date: 2024-03-05
+  url: "https://www.digitalhealth.net/2024/03/nhse-to-republish-palantir-patient-data-contract-with-fewer-redactions/"
+
 nhsapp-prescriptions:
   type: Web
   author: "NHS England Digital"
   title: "Prescriptions in the NHS App"
   url: "https://digital.nhs.uk/services/nhs-app/nhs-app-features/prescriptions-in-the-nhs-app"
+  date: 2026-08-10
 
 snomed-ct:
   type: Web
   author: "NHS England Digital"
   title: "SNOMED CT"
   url: "https://digital.nhs.uk/services/terminology-and-classifications/snomed-ct"
+  date: 2026-01-19
 
 dm-d:
   type: Web
@@ -21,6 +30,7 @@ opcs4-icd10:
   author: "NHS England Digital"
   title: "Clinical Classifications"
   url: "https://digital.nhs.uk/services/terminology-and-classifications/clinical-classifications"
+  date: 2025-04-10
 
 prsb-standards:
   type: Web
@@ -44,24 +54,28 @@ gp-records-app:
   author: "NHS England Digital"
   title: "GP health records in the App"
   url: "https://digital.nhs.uk/services/nhs-app/nhs-app-features/gp-health-records-in-the-app"
+  date: 2026-10-15
 
 nhs-spine:
   type: Web
   author: "NHS England Digital"
   title: "Spine"
   url: "https://digital.nhs.uk/services/spine"
+  date: 2026-11-05
 
 nhsapp-documents:
   type: Web
   author: "NHS"
   title: "Viewing documents"
   url: "https://www.nhs.uk/nhs-app/help/documents/"
+  date: 2026-01-13
 
 nhsapp-appointments:
   type: Web
   author: "NHS England Digital"
   title: "Hospital and specialist appointments in the NHS App"
   url: "https://digital.nhs.uk/services/nhs-app/nhs-app-features/hospital-referrals-and-appointments-in-the-nhs-app"
+  date: 2026-12-09
 
 icb-westnorthlondon:
   type: Web
@@ -111,29 +125,12 @@ sar-nhsengland:
 ico-health-info:
   type: Web
   author: "Information Commissioner's Office"
-  title: "Right of access: health information"
+  title: "Health information"
   date: 2025-12-08
   url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/right-of-access/health-information/"
 
-ico-getting-copies:
-  type: Web
-  author: "Information Commissioner's Office"
-  title: "Getting copies of your information (subject access request)"
-  url: "https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request"
 
-ashfords-duaa:
-  type: Web
-  author: "Ashfords"
-  title: "The Data (Use and Access) Act: changes for data subject access requests"
-  date: 2026-02-17
-  url: "https://www.ashfords.co.uk/insights/articles/the-data-use-and-access-act-changes-for-data-subject-access-requests"
 
-govuk-duaa:
-  type: Web
-  author: "GOV.UK"
-  title: "Data (Use and Access) Act 2025: data protection and privacy changes"
-  date: 2025-06-27
-  url: "https://www.gov.uk/guidance/data-use-and-access-act-2025-data-protection-and-privacy-changes"
 
 ico-guide-subject-access:
   type: Web
@@ -153,6 +150,7 @@ nhs-login:
   author: "NHS England Digital"
   title: "NHS login"
   url: "https://digital.nhs.uk/services/nhs-login"
+  date: 2026-10-15
 
 nhsapp-stats:
   type: Web
@@ -166,12 +164,8 @@ nhsuk-proxy-access:
   author: "NHS"
   title: "Using family and carer access — NHS App help"
   url: "https://www.nhs.uk/nhs-app/help/profile/family-and-carer-access/"
+  date: 2024-09-23
 
-reg71za-openleg:
-  type: Web
-  author: "openlegislation.uk"
-  title: "Regulation 71ZA: patient online services"
-  url: "https://openlegislation.uk/national-health-service-general-medical-services-contracts-regulations-2015/regulation-71ZA"
 
 reg71za-legislation:
   type: Web
@@ -185,11 +179,6 @@ nhsengland-online-access:
   title: "Online access to new GP health record information"
   url: "https://www.england.nhs.uk/long-read/online-access-to-new-gp-health-record-information/"
 
-nhsdigital-nhsapp-access:
-  type: Web
-  author: "NHS England Digital"
-  title: "Access to patient records through the NHS App"
-  url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/access-to-patient-records-through-the-nhs-app"
 
 commons-sn07103:
   type: Web
@@ -198,26 +187,14 @@ commons-sn07103:
   date: 2025-07-28
   url: "https://commonslibrary.parliament.uk/research-briefings/sn07103/"
 
-commons-cbp10686:
-  type: Web
-  author: "House of Commons Library"
-  title: "Accessing and sharing health records FAQs"
-  date: 2026-10-29
-  url: "https://commonslibrary.parliament.uk/research-briefings/cbp-10686/"
 
 dhn-datacentres:
   type: Web
-  author: "Digital Health News"
+  author: "Digital Health"
   title: "NHS data centres now fully decommissioned following Spine move to cloud"
   date: 2024-01-04
   url: "https://www.digitalhealth.net/2024/01/nhs-data-centres-now-fully-decommissioned-following-spine-move-to-cloud/"
 
-dcd-decommission:
-  type: Web
-  author: "Data Centre Dynamics"
-  title: "UK's NHS decommissions data centres after cloud migration"
-  date: 2024-01-05
-  url: "https://www.datacenterdynamics.com/en/news/uks-nhs-decommissions-data-centers-after-cloud-migration/"
 
 pac-npfit:
   type: Web
@@ -235,9 +212,9 @@ guardian-npfit:
 
 fdp-award:
   type: Web
-  author: "Contracts Finder"
+  author: "NHS England"
   title: "Federated Data Platform and Associated Services: contract award notice"
-  date: 2023-12-22
+  date: 2024-03-21
   url: "https://www.contractsfinder.service.gov.uk/Notice/0f8a65b5-23a2-4294-abb1-a7fd8efb3ad0"
 
 
@@ -275,7 +252,7 @@ techregister-epr-list:
 epr-list-6b:
   type: Web
   author: "6B"
-  title: "List of EPRs in NHS Trusts in England"
+  title: "List of EPRs in NHS Trusts in England, as of February 2026"
   date: 2026-02
   url: "https://6b.health/insight/list-of-eprs-in-nhs-trusts-in-england/"
   note: "Counts in this note derived from the published table"
@@ -325,7 +302,7 @@ dhn-cambridge-epic:
 techregister:
   type: Web
   author: "6B"
-  title: "NHS Tech Register: register of technologies used in NHS trusts"
+  title: "NHS Tech Register: register"
   url: "https://nhs-tech.6b.health/register/hsc-trusts"
 
 techregister-expansion:
@@ -335,31 +312,27 @@ techregister-expansion:
   date: 2026-11-09
   url: "https://www.linkedin.com/posts/6b-health_nhstechregister-nhs-digitalhealth-activity-7525437194346336256-vRGB"
 
-fhi-epr-snapshot:
-  type: Web
-  author: "Future Health Intelligence"
-  title: "English NHS acute EPR annual market report"
-  date: 2026-06
-  url: "https://futurehealthintelligence.com/wp-content/uploads/2026/07/FHI-EPR-Snapshot-2026.pdf"
-  note: "PDF"
 
 spine-portal:
   type: Web
   author: "NHS England Digital"
   title: "NHS Spine Portal"
   url: "https://digital.nhs.uk/services/care-identity-service/nhs-spine-portal"
+  date: 2026-12-07
 
 ncrs-service:
   type: Web
   author: "NHS England Digital"
   title: "National Care Records Service"
   url: "https://digital.nhs.uk/services/national-care-records-service/"
+  date: 2026-11-05
 
 scr-service:
   type: Web
   author: "NHS England Digital"
   title: "Summary Care Record"
   url: "https://digital.nhs.uk/services/summary-care-records-scr"
+  date: 2026-11-05
 
 scr-viewing:
   type: Web
@@ -374,17 +347,13 @@ nhsengland-sharedcare:
   title: "Shared care records — development and delivery"
   url: "https://www.england.nhs.uk/digitaltechnology/connecteddigitalsystems/shared-care-records-development-and-delivery/"
 
-service-catalogue:
-  type: Web
-  author: "NHS England Digital"
-  title: "Service catalogue"
-  url: "https://digital.nhs.uk/services/service-catalogue/Alphabet/S/Taxonomies/core-infrastructure-and-productivity-tools"
 
 gp2gp:
   type: Web
   author: "NHS England Digital"
   title: "GP2GP"
   url: "https://digital.nhs.uk/services/gp2gp"
+  date: 2026-10-02
 
 nhsengland-gp2gp-contract:
   type: Web
@@ -397,16 +366,21 @@ records-retention:
   type: Web
   author: "NHS England Digital"
   title: "Records Management Code of Practice: Appendix II — Retention schedule: Care records"
-  date: 2023-08
+  date: 2026-05-20
   url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/records-management-code-of-practice/appendix-ii/retention-schedule-care-records"
 
 burns-hive:
-  type: Web
+  type: Article
   author: "Burns M"
   title: "Challenges and successes in implementing an integrated electronic patient record (HIVE) at Manchester University NHS Foundation Trust"
   date: 2023
+  parent:
+    type: Periodical
+    title: "Health Information Management Journal"
+  page-range: "1-9"
+  serial-number: "10.1177/18333583231200417"
   url: "https://mft.nhs.uk/app/uploads/2023/12/burns-2023-challenges-and-successes-in-implementing-an-integrated-electronic-patient-record-hive-at-the-manchester-FINAL-PUBLISHED-PAPER.pdf"
-  note: "DOI 10.1177/18333583231200417"
+
 
 bbc-21-systems:
   type: Web
@@ -451,17 +425,25 @@ bbh-foi-epr:
 
 dhn-94pc:
   type: Web
-  author: "Digital Health News"
+  author: "Digital Health"
   title: "94% of NHS acute trusts have an EPR in place, finds report"
   date: 2025-05-09
   url: "https://www.digitalhealth.net/2025/05/94-of-nhs-acute-trusts-have-an-epr-in-place-finds-report/"
 
 bjgp-ehr-market:
-  type: Web
-  author: "British Journal of General Practice"
+  type: Article
+  author: "Stephen H Bradley"
   title: "We need to create a competitive market for electronic health record systems"
   date: 2025
+  parent:
+    type: Periodical
+    title: "British Journal of General Practice"
+    volume: 75
+    issue: 760
+  page-range: "497-499"
+  serial-number: "10.3399/BJGP.2025.0604"
   url: "https://bjgp.org/content/75/760/497"
+
 
 dhn-systmone-20m:
   type: Web
@@ -489,6 +471,7 @@ nhsdigital-controllers:
   author: "NHS England Digital"
   title: "Identifying controllers and processors in health and care"
   url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/identifying-controllers-and-processors-in-health-and-care"
+  date: 2026-05-07
 
 uhnm-dpa:
   type: Web
@@ -503,12 +486,14 @@ nhsdigital-im1:
   title: "IM1 Pairing integration"
   url: "https://digital.nhs.uk/services/digital-services-for-integrated-care/im1-pairing-integration"
   note: "Requirement is for foundation suppliers to give consumer suppliers access, gated by a Model Interface Licence"
+  date: 2026-11-16
 
 nhsdigital-gpconnect:
   type: Web
   author: "NHS England Digital"
-  title: "GP Connect: compliance and governance"
+  title: "Compliance and governance requirements"
   url: "https://digital.nhs.uk/services/gp-connect/compliance-and-governance"
+  date: 2026-11-05
 
 nhs-standard-contract-general:
   type: Web
@@ -527,12 +512,13 @@ nhs-standard-contract-service:
 nhsdigital-dspt:
   type: Web
   author: "NHS England Digital"
-  title: "DSPT: your suppliers and contracts (10.1.1-10.3.1)"
+  title: "Your suppliers and contracts (10.1.1 - 10.3.1)"
   url: "https://digital.nhs.uk/cyber-and-data-security/guidance-and-resources/data-security-and-protection-toolkit-assessment-guides/guide-10---accountable-suppliers/your-suppliers-and-contracts/"
+  date: 2026-12-01
 
 dhn-fdp-contract:
   type: Web
-  author: "Digital Health News"
+  author: "Digital Health"
   title: "NHSE publishes heavily redacted Palantir FDP contract"
   date: 2024-01-08
   url: "https://www.digitalhealth.net/2024/01/nhse-publishes-heavily-redacted-palantir-fdp-contract/"
@@ -540,7 +526,7 @@ dhn-fdp-contract:
 fdp-explainer:
   type: Web
   author: "NHS England"
-  title: "NHS Federated Data Platform: contract explainer"
+  title: "Contract explainer"
   url: "https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/security-privacy/contract-explainer/"
 
 commons-cbp11078:
@@ -550,12 +536,6 @@ commons-cbp11078:
   date: 2026-09-11
   url: "https://commonslibrary.parliament.uk/research-briefings/cbp-11078/"
 
-parliament-lords-2r:
-  type: Web
-  author: "UK Parliament"
-  title: "Health Bill considered by House of Lords"
-  date: 2026-10-14
-  url: "https://www.parliament.uk/business/news/2026/october-2026/health-bill-second-reading/"
 
 lords-bill-brief:
   type: Web
@@ -598,10 +578,11 @@ phs-gp-lists:
   title: "General practice list sizes and demographics, 2 December 2025"
   date: 2025-12-02
   url: "https://www.publichealthscotland.scot/publications/general-practice-list-sizes-and-demographics/general-practice-list-sizes-and-demographics-2-december-2025/"
+  note: "The 27 October 2026 edition is now the latest; the April 2025 practice count is the one cited here."
 
 sg-epr-letter:
   type: Web
-  author: "Scottish Government (Cabinet Secretary for NHS Recovery, Health and Social Care)"
+  author: "Scottish Government"
   title: "Electronic patient record: correspondence to the Health, Social Care and Sport Committee"
   date: 2024-01-17
   url: "https://www.parliament.scot/-/media/files/committees/health-social-care-and-sport-committee/correspondence/2024/electronic-patient-record.pdf"
@@ -650,7 +631,7 @@ dhcw-emis-wales:
 dhcw-annualreport:
   type: Web
   author: "Digital Health and Care Wales"
-  title: "Annual Report 2026: Mission 3 — expand the digital health and care record"
+  title: "Mission 3: Expand the digital health and care record and use of digital"
   url: "https://dhcw.nhs.wales/annual-report-2026/performance/mission-3/"
 
 dhcw-wcp:
@@ -671,12 +652,6 @@ nhs-wales-app-help:
   title: "GP health record (help)"
   url: "https://apphelp.nhs.wales/help/my-health/gp-health-record/"
 
-doh-ni-golive:
-  type: Web
-  author: "Department of Health (Northern Ireland)"
-  title: "A new era in Northern Ireland's health service as all Trusts 'Go-Live' on encompass"
-  date: 2025-05-08
-  url: "https://www.health-ni.gov.uk/news/new-era-northern-irelands-health-service-all-trusts-go-live-encompass"
 
 doh-ni-encompass:
   type: Web
@@ -693,7 +668,7 @@ dhcni-encompass:
 
 nisra-fps-ni:
   type: Web
-  author: "HSC Business Services Organisation / NISRA"
+  author: "HSC Business Services Organisation"
   title: "FPS Key Facts for NI 2024/25"
   date: 2025-07
   url: "https://assets.publishing.service.gov.uk/media/6864f9f16569be0acf74db0a/FPS_Key_Facts_for_NI_2024-25.pdf"
@@ -717,10 +692,11 @@ iom-nhsapp:
   author: "NHS England Digital"
   title: "Isle of Man Department of Health and Social Care access to the NHS App"
   url: "https://digital.nhs.uk/data-and-information/keeping-data-safe-and-benefitting-the-public/how-we-look-after-your-health-and-care-information/directions-and-data-provision-notices/isle-of-man/isle-of-man-department-of-health-and-social-care-access-to-the-nhs-app/"
+  date: 2025-12-11
 
 govim-emis:
   type: Web
-  author: "Isle of Man GPs and Department of Health and Social Care"
+  author: "Isle of Man Government"
   title: "Public information in relation to upgrading the GP patient IT system"
   date: 2014
   url: "https://www.gov.im/media/1218291/public_information_in_relation_to_upgrading_the_gp_patient_it_system.pdf"
@@ -748,13 +724,14 @@ pkb-wiki:
   type: Web
   author: "Patients Know Best"
   title: "Why use PKB for GP data (manual): GP data for any adult in England"
-  url: "https://wiki.patientsknowbest.com/space/MAN/4143251489/GP%20data%20for%20any%20adult%20in%20England"
+  url: "https://wiki.patientsknowbest.com/space/MAN/4143251489"
 
 techregister-pkb:
   type: Web
   author: "6B"
   title: "Patients Know Best (NHS Tech Register)"
   url: "https://nhs-tech.6b.health/technologies/205/patients-know-best"
+  date: 2026-11-24
 
 standards-directory:
   type: Web
@@ -767,12 +744,14 @@ standards-fhir:
   author: "NHS Standards Directory"
   title: "Health Level 7 Fast Healthcare Interoperability Resources (HL7 FHIR)"
   url: "https://standards.nhs.uk/published-standards/health-level-7-fast-healthcare-interoperability-resources"
+  date: 2026-09-11
 
 standards-ukcore:
   type: Web
   author: "NHS Standards Directory"
   title: "UK Core FHIR Release 4: governance"
   url: "https://standards.nhs.uk/published-standards/uk-core-fhir-release-4-governance"
+  date: 2025-12-01
 
 dapb4020:
   type: Web
@@ -798,12 +777,14 @@ nhsdigital-info-standards:
   author: "NHS England Digital"
   title: "Information standards for health and care"
   url: "https://digital.nhs.uk/data-and-information/information-standards/"
+  date: 2026-08-28
 
 nhsdigital-standards-collections:
   type: Web
   author: "NHS England Digital"
   title: "Standards, collections and NHS Standard Contract required collections"
   url: "https://digital.nhs.uk/data-and-information/information-standards/governance/latest-activity/standards-and-collections"
+  date: 2026-11-19
 
 nhsdigital-api-catalogue:
   type: Web
@@ -813,41 +794,52 @@ nhsdigital-api-catalogue:
 
 interopen-fhir-openehr:
   type: Web
-  author: "INTEROPen / Ripple Foundation"
+  author: "INTEROPen / openEHR Foundation / Ripple Foundation"
   title: "FHIR and openEHR"
   date: 2019-03
   url: "https://www.ripple.foundation/wp-content/uploads/2019/03/INTEROPen-openEHR-and-FHIR.pdf"
 
 fhi-interop-pathways:
-  type: Web
-  author: "Future Healthcare Journal"
-  title: "Pathways to interoperable electronic patient records, Part 2"
-  date: 2023
+  type: Article
+  author: "Matthew Hoghton et al."
+  title: "Pathways to interoperable electronic patient records in health and social care, Part 2"
+  date: 2023-11
+  parent:
+    type: Periodical
+    title: "Future Healthcare Journal"
+    volume: 10
+    issue: 3
+  page-range: "238-243"
   url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10753212/"
+
 
 pds-service:
   type: Web
   author: "NHS England Digital"
   title: "Personal Demographics Service"
   url: "https://digital.nhs.uk/services/personal-demographics-service"
+  date: 2026-11-05
 
 eps-service:
   type: Web
   author: "NHS England Digital"
   title: "Electronic Prescription Service"
   url: "https://digital.nhs.uk/services/electronic-prescription-service"
+  date: 2026-10-15
 
 mesh-service:
   type: Web
   author: "NHS England Digital"
   title: "Message Exchange for Social Care and Health (MESH)"
   url: "https://digital.nhs.uk/services/message-exchange-for-social-care-and-health-mesh"
+  date: 2026-11-05
 
 pca-how:
   type: Web
   author: "NHS England Digital"
   title: "How the Patient Care Aggregator works"
   url: "https://digital.nhs.uk/services/patient-care-aggregator/how-the-patient-care-aggregator-works"
+  date: 2026-11-20
 
 wayfinder-spec:
   type: Web
@@ -875,6 +867,7 @@ nhsapp-ra-newsletter-apr26:
   author: "NHS England Digital"
   title: "Referrals and appointments newsletter, April 2026"
   url: "https://digital.nhs.uk/services/referrals-and-appointments/newsletters/april-2026"
+  date: 2026-09-24
 
 toc-discharge-standard:
   type: Web
@@ -888,24 +881,28 @@ nrl-service:
   author: "NHS England Digital"
   title: "National Record Locator (NRL)"
   url: "https://digital.nhs.uk/services/national-record-locator"
+  date: 2026-11-09
 
 gpconnect-pfs:
   type: Web
   author: "NHS England Digital"
   title: "GP Connect: Patient Facing APIs"
   url: "https://digital.nhs.uk/services/gp-connect/implementation-and-integration/patient-facing-apis"
+  date: 2026-11-05
 
 gpconnect-send-document:
   type: Web
   author: "NHS England Digital"
   title: "GP Connect: Send Document"
   url: "https://digital.nhs.uk/services/gp-connect/implementation-and-integration/send-document"
+  date: 2026-11-05
 
 im1-standards:
   type: Web
   author: "NHS England Digital"
   title: "Interface Mechanism 1 API standards"
   url: "https://digital.nhs.uk/developer/api-catalogue/interface-mechanism-1-standards"
+  date: 2025-11-04
 
 nhsapp-api:
   type: Web
@@ -919,12 +916,14 @@ eps-tracker-api:
   author: "NHS England Digital"
   title: "Electronic Prescription Service Tracker - REST API"
   url: "https://digital.nhs.uk/developer/api-catalogue/spine-electronic-prescription-service-tracker-rest"
+  date: 2026-09-22
 
 im1-mechanisms:
   type: Web
   author: "NHS England Digital"
   title: "Interface mechanisms guidance"
   url: "https://digital.nhs.uk/services/digital-services-for-integrated-care/im1-pairing-integration/interface-mechanisms-guidance"
+  date: 2026-10-22
 
 dhhs-nhsapp-2018:
   type: Web
@@ -969,12 +968,6 @@ nhsapp-stats-oct26:
   url: "https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/october-2026"
 
 # Added in the December 2026 review.
-nao-npfit:
-  type: Web
-  author: "National Audit Office"
-  title: "The dismantled National Programme for IT in the NHS"
-  date: 2013-09-18
-  url: "https://www.nao.org.uk/reports/the-dismantled-national-programme-for-it-in-the-nhs/"
 
 si-2020-226:
   type: Web
@@ -987,7 +980,7 @@ si-2020-226:
 si-2023-449:
   type: Web
   author: "legislation.gov.uk"
-  title: "The National Health Service (General Medical Services Contracts) (Amendment) (No. 2) Regulations 2023 (S.I. 2023/449)"
+  title: "The National Health Service (General Medical Services Contracts and Personal Medical Services Agreements) (Amendment) (No. 2) Regulations 2023 (S.I. 2023/449)"
   date: 2023
   url: "https://www.legislation.gov.uk/uksi/2023/449"
 
@@ -1023,7 +1016,7 @@ nhsuk-carer-access:
   author: "NHS"
   title: "What is family and carer access?"
   date: 2026-07-02
-  url: "https://www.nhs.uk/nhs-services/gps/health-services-for-someone-else-family-carer-access/what-is-family-and-carer-access/"
+  url: "https://www.nhs.uk/nhs-app/help/proxy-access/what-is-family-carer-access/"
 
 nhse-medicus:
   type: Web
@@ -1042,9 +1035,10 @@ lords-committee-stage:
 hansard-fdp-2026:
   type: Web
   author: "Hansard"
-  title: "Health and Care Digital Capability (HC Vol 793)"
+  title: "Health and Care: Digital Capability"
   date: 2026-11-16
   url: "https://hansard.parliament.uk/Commons/2026-11-16/debates/FBAAF525-AB23-4118-9750-2BC93FF9B428/HealthAndCareDigitalCapability"
+  note: "Volume 793, 16 November 2026."
 
 duaa-s76:
   type: Web
@@ -1058,18 +1052,21 @@ gpconnect-how:
   author: "NHS England Digital"
   title: "How GP Connect works"
   url: "https://digital.nhs.uk/services/gp-connect/how-gp-connect-works"
+  date: 2026-11-05
 
 gp2gp-hl7v3:
   type: Web
   author: "NHS England Digital"
   title: "GP2GP - HL7 V3 (API catalogue)"
   url: "https://digital.nhs.uk/developer/api-catalogue/gp2gp"
+  date: 2026-02-23
 
 pds-mesh-api:
   type: Web
   author: "NHS England Digital"
   title: "Personal Demographics Service MESH (API catalogue)"
   url: "https://digital.nhs.uk/developer/api-catalogue/personal-demographic-service-mesh"
+  date: 2025-11-12
 
 gponline-optum-emis:
   type: Web
