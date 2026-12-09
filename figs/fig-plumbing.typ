@@ -40,7 +40,7 @@
   node("ncrs", "NCRS\\n(portal)", "portal"),
   node("app", "NHS App\\n(portal)", "portal"),
   node("trust", "Trust EPR\\n(store)", "store"),
-  node("pharm", "Pharmacy system\\n(copy)", "copy"),
+  node("pharm", "Pharmacy system\\n(transaction)", "transaction"),
   node("ers", "e-RS\\n(transaction)", "transaction"),
   node("tportal", "Trust portal\\n(portal)", "portal"),
   node("ooh", "111, out of hours\\n(transaction)", "transaction"),
@@ -67,8 +67,10 @@
   "  pds -> mesh [label=\"reply\"]",
   "  app -> tportal [style=dotted, arrowhead=none, label=\"link\"]",
   "  trust -> tportal [label=\"documents\"]",
-  "  scr -> ooh",
-  "  scr -> ncrs",
+  "  scr -> ooh [label=\"summary\"]",
+  "  scr -> ncrs [label=\"summary\"]",
+  "  scr -> tportal [label=\"summary\"]",
+  "  ncrs -> pds [label=\"birth notification\"]",
   "}",
 ).join("\n")
 
@@ -82,7 +84,7 @@
       width: 11pt,
       height: 8pt,
       fill: rgb(c.fill),
-      stroke: (paint: black, thickness: c.thick, dash: if c.dash { "dashed" } else { "solid" }),
+      stroke: (paint: black, thickness: c.thick, dash: if c.dash { (1.5pt, 1pt) } else { "solid" }),
     ),
     text(size: 7.5pt)[#name],
   )
@@ -99,8 +101,9 @@
   )
   #v(5pt)
   #text(size: 7.5pt, style: "italic")[
-    Not shown: the rest of a trust's systems, community and mental health
-    records, and the other services to which the App links.
+    Not shown: the rest of a trust's systems, the message inbox the App
+    holds, community and mental health records, and the other services to
+    which the App links.
   ]
 ]
 

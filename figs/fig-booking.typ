@@ -9,7 +9,7 @@
     App->>PCA: appointments for this patient
     PCA->>ERS: ask about referrals
     PCA->>BK: ask about slots
-    ERS->>PCA: referrals and slots
+    ERS->>PCA: referrals
     BK->>PCA: slots
     PCA->>App: merged answer, kept nowhere",
   theme: "neutral",

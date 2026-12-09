@@ -7,7 +7,7 @@ Specification,Covers,Published as
 "GP Connect Access Record: HTML and Structured","A clinician's read of a GP record","API catalogue"
 "GP Connect Patient Facing APIs: Access Record, Prescriptions, User Permissions","A patient's read of a GP record; new market entrants only","API catalogue"
 "GP Connect Send Document, over GP Connect Messaging","A document pushed into a practice","API catalogue"
-"Transfer of Care – Acute Inpatient Discharge: FHIR (ITK3 eDischarge)","The discharge document a trust sends to a practice over MESH","Standards directory"
+"Transfer of Care Acute Inpatient Discharge","The discharge document a trust sends to a practice over MESH","Standards directory"
 "MESH API","Organisation-to-organisation transport, with workflow IDs and delivery reports","API catalogue"
 "National Record Locator – FHIR API","Where a shared document is, and how to retrieve it","API catalogue"
 "Booking and Referral – FHIR API (BaRS)","Referrals, bookings and document pointers","Standards directory"

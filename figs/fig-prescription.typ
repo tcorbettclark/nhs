@@ -13,8 +13,9 @@
     IM1->>GP: write the request
     GP->>EPS: prescription
     EPS->>Ph: prescription
+    EPS->>App: prescription status
+    App->>Ph: barcode at collection
     Ph->>EPS: dispensed
-    EPS->>App: status and barcode
     EPS->>BS: dispense record for payment",
   theme: "neutral",
   site-config: (themeVariables: (fontFamily: "Libertinus Serif")),

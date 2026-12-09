@@ -4,13 +4,13 @@ UK Core FHIR Release 4,"The UK profile of FHIR. ""Underpins the development, mai
 HL7 v2,Legacy messaging,Not mandated
 SNOMED CT,Clinical terminology/coding,National information standard
 dm+d,Dictionary of medicines and devices,National standard
-PDS / NHS Number,Identity and demographics,National service + standard
+PDS / NHS Number,Identity and demographics,National service and standard
 OPCS-4 (Office of Population Censuses and Surveys Classification of Surgical Operations and Procedures) and ICD-10 (International Classification of Diseases),Secondary-care procedure/diagnosis coding,National standards
-GP Connect,GP data access APIs,National service + assurance regime
+GP Connect,GP data access APIs,National service and assurance regime
 BaRS (Booking and Referral Standard),Referrals,National standard
 NCRS / SCR,National care records views,National services
 MESH,National messaging,National service
-Data Security & Protection Toolkit,Cyber security and information governance assurance,Contractual/regulatory
+Data Security and Protection Toolkit,Cyber security and information governance assurance,Contractual/regulatory
 NHS Service Standard point 17,"""Make your service interoperable""",Mandatory for NHS-built services
 openEHR,"Clinical modelling approach, used by some NHS organisations and vendors",Not a mandated national standard
 "Professional Record Standards Body (PRSB) record standards, such as About Me",Record content/care-set models,Published standards

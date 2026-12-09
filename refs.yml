@@ -1,3 +1,9 @@
+nhsapp-prescriptions:
+  type: Web
+  author: "NHS England Digital"
+  title: "Prescriptions in the NHS App"
+  url: "https://digital.nhs.uk/services/nhs-app/nhs-app-features/prescriptions-in-the-nhs-app"
+
 snomed-ct:
   type: Web
   author: "NHS England Digital"
@@ -702,9 +708,9 @@ bma-wales-practices:
 ons-population:
   type: Web
   author: "Office for National Statistics"
-  title: "Estimates of the population for the UK, England, Wales, Scotland and Northern Ireland"
-  date: 2026-11-26
-  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland"
+  title: "Mid-year population estimates: bulletin, mid-2025"
+  date: 2026-10-01
+  url: "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/mid2025"
 
 iom-nhsapp:
   type: Web

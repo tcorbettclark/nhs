@@ -8,14 +8,14 @@ Nervecentre,Nervecentre,13,Acute,"UK; started as an emergency department (ED) sy
 Expanse,MEDITECH,11,"Acute, children's",US; newer NHS entrant
 Sunrise,Altera (Allscripts),11,Acute,US
 Lorenzo,Dedalus,8,"Acute, mental health, community, specialist","NPfIT-era (2002–2011); much delayed; Dedalus announced it would ""cease offering"" Lorenzo in the UK and switch to ORBIS (March 2022)"
-Bespoke in-house,various,7,"Specialist, ambulance","PICS, PPM+, eP2, CHARTS, YAS ePR, Clinical Web Portal, UHS EPR"
+Bespoke in-house,various,7,"Acute, specialist, ambulance","PICS, PPM+, eP2, YAS ePR, Clinical Web Portal, UHS EPR, EPR"
 "Siren Nova, MobiMed, Ortivus ePCR",ESO / Ortivus,5,Ambulance (ePCR),Distinct technology class
 Miya,Alcidion,4,Acute,Patient-flow heritage
 Paris,Civica,4,Mental health / community,Formerly InferMed/Paris
 ORBIS U,Dedalus,3,Acute,Lorenzo's successor
-TrakCare,InterSystems,3,Specialist,
+TrakCare,InterSystems,3,"Acute, specialist",
 EPCR,Cleric,3,Ambulance,
 CareNotes,OneAdvanced,3,Mental health / community,Source lists it under two spellings
-Long tail,6 further products,6,"Mental health, community, specialist and acute","IMS MAXIMS, CareDirector, Harris Flex, Dedalus OneResponse, CGI eCareLogic, EMIS"
+Long tail,6 further products,6,"Acute, mental health, integrated care, ambulance","IMS MAXIMS, CareDirector, Harris Flex, Dedalus OneResponse, CGI eCareLogic, EMIS"
 No EPR,,2,,
 Total,,209,,
