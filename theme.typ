@@ -53,9 +53,21 @@
   // Reference lists are conventionally set a little smaller than body text.
   show bibliography: set text(size: 8.5pt)
 
+  // Figures and tables are set off from the prose by more than a paragraph
+  // is, because the caption sits on top of the block and the eye needs to
+  // see where the previous paragraph ended.
+  set figure(gap: 12pt)
+  show figure: set block(above: 20pt, below: 16pt)
+
+  // Table captions line up with the table below them and read as a label.
+  // A drawing carries no rules to align with, so its caption is centred.
   set figure.caption(position: top)
   show figure.caption: set text(size: 8.5pt)
   show figure.caption: set align(left)
+  show figure.where(kind: image): it => {
+    show figure.caption: set align(center)
+    it
+  }
 
   // Tables are allowed to break across pages (the header repeats), otherwise
   // a long table is pushed whole to the next page and strands its caption.
@@ -138,7 +150,6 @@
 
   figure(
     kind: table,
-    gap: 7pt,
     caption: caption,
     {
       set text(size: size, hyphenate: false)
@@ -212,7 +223,6 @@
   let body = rows.map(r => cols.map(c => gl-cell(r, c)))
   figure(
     kind: table,
-    gap: 7pt,
     caption: caption,
     {
       set text(size: 8pt, hyphenate: false)
@@ -236,7 +246,6 @@
   })
   figure(
     kind: table,
-    gap: 7pt,
     caption: caption,
     {
       set text(size: size, hyphenate: false)
