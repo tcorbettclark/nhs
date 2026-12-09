@@ -79,9 +79,9 @@ When the Spine was taken in-house in 2016 it was "the infrastructure
 that connects more than 28,000 healthcare IT systems" across 21,000
 organisations, carrying 6 billion messages a year.
 #cite(<ukauthority-spine-2016>) It passed 1 billion messages in a month
-for the first time in October 2018, #cite(<ukauthority-spine-2018>) and
-by 2023 it was "handling more than 1.3 billion electronic messages a
-month" with 26,000 organisations connected. NHS England Digital's MESH page reports about 22,000 active
+for the first time in October 2018. #cite(<ukauthority-spine-2018>) By
+2023 it was "handling more than 1.3 billion electronic messages a month",
+with 26,000 organisations connected. NHS England Digital's MESH page reports about 22,000 active
 mailboxes in a month and 30 to 60 million messages a month.
 #cite(<mesh-service>) The system count has grown by half again since 2016 (28,000 to 44,000), and
 message volume more than doubled. #cite(<spine-futures>)
@@ -95,12 +95,11 @@ imaging archives and rota systems, are not counted in these figures.
 England had 10,388 community pharmacies open at 31 March 2026 --- each
 one a Spine-connected organisation, since 97% of the 1.16 billion items
 pharmacies dispensed arrived through the Electronic Prescription
-Service. #cite(<nhsbsa-gphs>) Practices (6,215), pharmacies (~10,400)
-and trusts (209--214) account for roughly 17,000 of the 26,000
-organisations. On the system side, the trusts' ~nineteen further
-categories per trust add a few thousand instances on top of the EPRs, so
-practices, pharmacies and trusts together can carry roughly half of the
-44,000. The rest belongs to community, mental health, ambulance,
+Service. #cite(<nhsbsa-gphs>) This note estimates that practices (6,215),
+pharmacies (~10,400) and trusts (209--214) account for about 17,000 of the
+26,000 organisations. The trusts' nineteen further categories add a few
+thousand instances on top of the EPRs, so those three groups together can
+carry about half of the 44,000. The rest belongs to community, mental health, ambulance,
 hospice, dentistry, optometry and social care organisations, for which
 no equivalent published counts exist.
 
@@ -124,14 +123,14 @@ and rotas. #cite(<bbc-15-logins>)
   #cite(<gponline-medicus>, <gponline-duopoly>, <tpp-uk-figures>,
   <gponline-optum-emis>, <dhn-vision-scotland>)])
 
-The EMIS and SystmOne instances hold longitudinal records for most of
-the population. England has about 6,215 GP practices. "Around three in
+The EMIS and SystmOne instances hold the longitudinal GP record. England has about 6,215 GP practices. "Around three in
 five … currently use EMIS IT systems, while around two in five use TPP
 (SystmOne)", so about 60% of practices use EMIS Web and about 40%
 SystmOne. The two products cover about 99% of the market, up from 73%
-in 2011 as competitors left. Vision, from INPS (a Cegedim subsidiary
-that OneAdvanced bought in 2025), was down to nine practices, 0.1% of
-the total, by 2024, and sits outside those shares.
+in 2011 as competitors left. Vision, from INPS, was down to nine
+practices by 2024, 0.1% of the total. INPS is a Cegedim subsidiary that
+OneAdvanced bought in 2025. Those nine practices sit outside the two
+shares.
 #cite(<gponline-medicus>, <bjgp-ehr-market>, <dhn-vision-scotland>)
 
 GP data is the only category that practices must open to patients
@@ -142,9 +141,9 @@ A strategic adviser at the Department of Health and Social Care called
 change".
 #cite(<gponline-duopoly>, <bjgp-ehr-market>)
 
-The first new entrant in what NHS England called "the first shake-up of
-the GP IT market in quarter of a century", Medicus Health, was approved
-in June 2025 and then ran at four sites covering 42,000 patients.
+NHS England approved Medicus Health in June 2025, the first new entrant
+in what it called "the first shake-up of the GP IT market in quarter of a
+century". It then ran at four sites covering 42,000 patients.
 #cite(<gponline-medicus>)
 
 == Secondary care <sec-epr-table>
@@ -177,12 +176,12 @@ The nine largest are drawn in @fig-counts on #ref(<fig-counts>, form: "page").
 NHS Trusts in England and the Electronic Patient Record (EPR) they have
 implemented (as of February 2026)". #cite(<epr-list-6b>)
 
-The figures have limits. 6B calls the list "our best attempt at
-gathering data from a mix of Freedom Of Information logs and news
-articles" and that it "might not be completely accurate". It lists one
-EPR per trust though "Sometimes a NHS Trust will be running multiple
-EPRs", and it records the incoming system where a trust has signed a new
-contract, so it reflects intention as well as current use.
+The figures have limits. 6B calls the list "our best attempt at gathering
+data from a mix of Freedom Of Information logs and news articles". It says
+the list "might not be completely accurate". It lists one
+EPR per trust, though "Sometimes a NHS Trust will be running multiple
+EPRs". Where a trust has signed a new contract it records the incoming
+system, so the list reflects intention as well as current use.
 
 An FOI to NHS England found 189 of 208 trusts (91%) with an active EPR,
 and Future Health Intelligence puts the acute figure at 94%.
@@ -192,7 +191,7 @@ The trust total varies with source (209, 214, 208, 203) because of
 mergers and reconfiguration.
 
 == Community and mental health
-SystmOne is used well beyond general practice. TPP claims its systems
+TPP supplies SystmOne well beyond general practice. TPP claims its systems
 assist "more than 300,000 users and 7,800 NHS organisations" and that
 SystmOne "makes the 61 million electronic health records stored on our
 database securely available across the NHS" --- a central database
@@ -258,7 +257,7 @@ mechanism moves it between holders, and a portal shows it to a person.
 A transaction keeps one kind of record for itself: a referral in e-RS, a
 call and its assessment in 111.
 
-Each system is described once, under its responsibility, on the same
+Each system appears once, under its responsibility, on the same
 five points: what it #emph[stores], what it #emph[accepts], what it
 #emph[serves], the #emph[direction] the data travels in, and whether it
 holds a #emph[copy] or a pointer. One appears twice: EPS, because it
@@ -314,8 +313,7 @@ and out-of-hours services. #emph[Direction] push in, pull out.
 which decides its controller status case by case (@sec-obligations).
 #cite(<scr-service>, <scr-viewing>)
 
-The dispense record is described with the transfer mechanisms in
-@sec-pipes.
+The dispense record appears with the transfer mechanisms in @sec-pipes.
 
 == Indexes
 #datatable("data/indexes.csv", (12%, 40%, 24%, 24%),
@@ -335,9 +333,9 @@ identifier. It has no user interface and no record of care.
 
 #strong[PCA.] #emph[Stores] record locators, which say which booking
 system knows which NHS number so that it can ask only the relevant ones.
-Appointments, referrals, documents and questionnaires are recorded as
-#emph[transient] in NHS England's specification for the service, so they
-pass through and are not kept. #emph[Accepts] from the e-Referral
+NHS England's specification records appointments, referrals, documents and
+questionnaires as #emph[transient], so they pass through and are not
+kept. #emph[Accepts] from the e-Referral
 Service and from trust booking systems and patient portals.
 #emph[Serves] the NHS App and nothing else --- "the patient-facing
 Patient Care Aggregator API can only be used by our own NHS App".
@@ -403,24 +401,24 @@ V3 message format on the Spine secure messaging platform.
 GP records move with the patient. When a patient changes practice, GP2GP
 --- "part of the Spine secure messaging platform" --- "allows healthcare
 workers to transfer patients' electronic health records securely and
-quickly between their old and new practices", and the GP contract
-"requires practices to use the GP2GP facility for the transfer of
-patient records between practices". #cite(<gp2gp>,
-<nhsengland-gp2gp-contract>) GP2GP is not used where both practices use
-SystmOne. #cite(<gp2gp>)
+quickly between their old and new practices". #cite(<gp2gp>) The GP
+contract "requires practices to use the GP2GP facility for the transfer
+of patient records between practices". #cite(<nhsengland-gp2gp-contract>)
+GP2GP is not used where both practices use SystmOne. #cite(<gp2gp>)
 
 No national service transfers a hospital record between trusts. A
 trust's record stays in
 its own EPR, one per trust (@sec-epr-table), and a second trust treating
 the same patient builds its own. Exchange between trusts is limited to the
-discharge summary, which the NHS Standard Contract requires the trust to send to
-the GP (@sec-pipes), and, under the EPR integration programme, document
-pointers that let a clinician ask where a record is instead of receiving
+discharge summary and to pointers to documents. The NHS Standard Contract
+requires the trust to send the discharge summary to the GP (@sec-pipes).
+Under the EPR integration programme, a trust also publishes document
+pointers, which let a clinician ask where a record is instead of receiving
 a copy. #cite(<toc-discharge-standard>, <nhse-epr-integration>)
 
 The Transfer of Care standard for acute inpatient discharge governs "the
 creation and issue of ... discharge documents from acute trusts to GP
-Practice systems", and conformance with it "is a requirement of the NHS
+Practice systems". Conformance with it "is a requirement of the NHS
 Standard Contract, Service Condition 11" for every acute trust and
 independent provider of day-case care. #cite(<toc-discharge-standard>)
 
@@ -462,19 +460,19 @@ standards, and programme papers for architecture.
 The Technical Specification for NHS Wayfinder Services, v6.0, approved
 on 19 June 2025, sets out the logical architecture, the data exchanged
 and the security of the Patient Care Aggregator and its reporting
-service. It is marked OFFICIAL and partly redacted, it names its
-reviewers by role (cyber security, information governance, legal) and
-states, flow by flow, whether data is stored in a database, held in a
-cache or transient. The transient flags for the Patient
-care Aggregator flows rest on it. #cite(<wayfinder-spec>)
+service. It is marked OFFICIAL and partly redacted. It names its reviewers
+by role (cyber security, information governance, legal), and it states,
+flow by flow, whether data is stored in a database, held in a cache or
+transient. The transient flags for the Patient Care Aggregator flows rest
+on it. #cite(<wayfinder-spec>)
 
 All of these specifications are national. Implementation is mandatory
 for some and optional for others. Send Document is "no longer onboarding
-suppliers"; the Patient Facing APIs are open to new market entrants
-only, which is why they serve Medicus and not the 99% of practices on
-IM1; the REST prescription tracker is deprecated in favour of a FHIR
-replacement. Suppliers differ in what they have built behind them, and
-in who is allowed to connect.
+suppliers". The Patient Facing APIs are open to new market entrants only,
+which is why they serve Medicus and not the 99% of practices on IM1. The
+REST prescription tracker is deprecated in favour of a FHIR replacement.
+Suppliers differ in what they have built behind them, and in who may
+connect.
 #cite(<gpconnect-send-document>, <gpconnect-pfs>, <eps-tracker-api>)
 The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form: "page").
 
@@ -484,17 +482,17 @@ The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form
   <nhsapp-tech-spec>)]) <fig-plumbing>
 
 = The NHS App <sec-app>
-The NHS App holds no clinical record of its own. It renders data from
-other systems behind an NHS login, reading GP systems
-directly and national services hosted on the Spine, and it keeps only
-the messages sent to it. Patients see a subset of their record.
+The NHS App holds no clinical record of its own. It shows data held by
+other systems: it reads a GP system directly, and it reads national
+services hosted on the Spine. It keeps the messages sent to it. Patients
+see a subset of their record.
 
-Their trust and their practice decide what a patient sees. In April 2026
+The practice and the trust decide what a patient sees. In April 2026
 every acute and specialist acute trust in England --- 134 of 134 --- was
-connected to the App for referrals and appointments, and 149 trusts were
-live with some feature, 14 of them mental health trusts. Trusts choose
-whether to provide letters and questionnaires in the App, and the
-NHS website states that some healthcare providers do not share hospital
+connected to the App for referrals and appointments. In all, 149 trusts
+were live with some feature, 14 of them mental health trusts. Trusts
+choose whether to provide letters and questionnaires in the App. The NHS
+website states that some healthcare providers do not share hospital
 documents and questionnaires in the App.
 #cite(<nhsapp-ra-newsletter-apr26>, <nhsapp-documents>) The
 newsletter page was last edited on 24 September 2026 and gives no date
@@ -517,8 +515,8 @@ someone to your NHS App" to order prescriptions, book appointments or
 view all or part of the GP health record, but "you and the other
 person need to be registered at the same GP surgery".
 #cite(<nhsuk-proxy-access>, <nhsuk-carer-access>) Like the rest of digital access, proxy
-access is arranged practice by practice; there is no equivalent for
-trust records.
+access is arranged by each practice; there is no equivalent for trust
+records.
 
 == The GP record
 #datatable("data/nhsapp.csv", (25%, 75%),
@@ -526,8 +524,8 @@ trust records.
 
 Access covers entries added since the practice switched the feature on,
 not the historic record. NHS England Digital states that this applies to
-"future (prospective) record entries and not historic data", and
-practices choose what patients can see and how far back they can see it.
+"future (prospective) record entries and not historic data". Practices
+choose what patients can see and how far back they can see it.
 #cite(<gp-records-app>) A patient who wants more requests the detailed
 coded record, which the practice also controls, down to the date range and
 the level of detail. #cite(<nhsapp-tech-spec>)
@@ -537,9 +535,8 @@ SystmOne (@sec-systems). The App reads it through #strong[IM1], the
 supplier's own interface into that system (@sec-pipes). There is no
 single national endpoint: each supplier publishes its own, a consumer
 pairs with each separately, and each practice authorises the pairing
-locally, which is why access is arranged practice by practice. Practices
-on Medicus are served through the GP Connect Patient Facing APIs
-instead. #cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>,
+locally, which is why access is arranged practice by practice. The GP Connect Patient Facing APIs
+serve practices on Medicus instead. #cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>,
 <nhse-medicus>)
 
 == Hospital data
@@ -624,7 +621,7 @@ Traffic Manager. Capacity is added and removed as load changes.
 
 Login hands off to NHS login over OAuth. #cite(<nhsapp-tech-spec>)
 Registration checks a passport or driving licence and a liveness test
-through iProov. Accounts are proofed to p0, p5 or p9. p5 proves identity
+through iProov. NHS login proofs accounts to p0, p5 or p9. p5 proves identity
 from answers to questions; p9 proves it by matching the person to the
 photo on their document. The App accepts
 p5 and p9, and calls IM1 to check GP linkage details, which lifts an
@@ -632,10 +629,10 @@ account to p9. #cite(<nhsapp-tech-spec>)
 
 NHS England counts three integration patterns: API, responsive web and
 link out. #cite(<nhsapp-tech-spec>) The matrix in @sec-app-sources splits
-the API pattern by which organisation holds the interface. Most APIs are reached through the NHS
-API management platform, which handles authentication with NHS login,
-and third-party services send messages through the NHS App API, which is
-how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
+the API pattern by which organisation holds the interface. Many APIs are
+reached through the NHS API management platform, which handles
+authentication with NHS login. Third-party services send messages through
+the NHS App API, which is how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
 
 == Limits of the App <sec-app-limits>
 #strong[Hospital records.] The App does not show them. A letter or a
@@ -683,10 +680,9 @@ login sessions, and 8.0 million repeat prescription orders.
 #cite(<nhsapp-stats-oct26>)
 
 = Patients' rights and supplier obligations <sec-rights>
-The right of access is a right to a copy on request. It is held against
-each organisation separately rather than against the NHS as a whole. It
-is subject to exemptions, and it does not amount to continuous digital
-access. #cite(<sar-patients>, <ico-health-info>)
+Access is a copy on request. Each organisation owes it separately.
+Exemptions apply, and the right is not continuous digital access.
+#cite(<sar-patients>, <ico-health-info>)
 
 #strong[Legal right.] "You have a legal right to ask for a copy of the
 personal information a health or care organisation holds on you."
@@ -772,8 +768,7 @@ purposes would itself be a controller for that processing.
 Patient-facing access is a product feature. Each trust decides whether
 to offer it. #cite(<icb-westnorthlondon>, <glos-portal>)
 
-Contractual transparency is contested where suppliers hold
-national-scale data. NHS England published the Palantir FDP contract at
+NHS England published the Palantir FDP contract at
 586 pages long; it "blocks out significant parts of the content,
 including most of the information under the heading 'protection of
 personal data'".
@@ -781,9 +776,8 @@ personal data'".
 
 
 = Patient data standards <sec-standards>
-Many standards are published in a national directory, and several
-carry legal force under section 250 of the Health and Social Care Act
-2012. The binding core for records is #strong[SNOMED CT]
+NHS England publishes standards in a national directory. Several carry
+legal force under section 250 of the Health and Social Care Act 2012. The binding core for records is #strong[SNOMED CT]
 (Systematized Nomenclature of Medicine Clinical Terms) for clinical
 coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
 Number for identity, #strong[dm+d] for medicines, and the
@@ -852,9 +846,9 @@ Information Summary (KIS)", Scotland's analogues of the SCR.
 
 MyCare.scot, the national "digital front door", launched for a
 dermatology cohort in NHS Lanarkshire in December 2025, went nationwide
-in April 2026 and reached the app stores in June 2026; the first version
-shows medications, allergies and vaccination history, with appointment
-booking reported to be years away. #cite(<govscot-mycare>,
+in April 2026 and reached the app stores in June 2026. The first version
+shows medications, allergies and vaccination history, and appointment
+booking is reported to be years away. #cite(<govscot-mycare>,
 <digihealthcare-mycare>, <nursingtimes-mycare>)
 
 == Wales
@@ -870,14 +864,14 @@ standardised nursing documentation since 2021.
 #cite(<dhcw-annualreport>)
 
 Wales also uses England's Spine. The Electronic Prescription Service is
-live in every community pharmacy in Wales (DHCW, 29 September 2026) and
-was targeted for full GP implementation by November 2026. DHCW has
-published no confirmation that the target was met.
-#cite(<dhcw-eps-pharmacy>, <dhcw-annualreport>) Patients use the NHS Wales App --- DHCW
-reports more than three-quarters of a million registered users --- which
-authenticates through "NHS login ... provided by NHS England" and shows
-the practice's summary care record, medicines and allergies, with fuller
-record access where the practice enables it. Patients Know Best (PKB),
+live in every community pharmacy in Wales (DHCW, 29 September 2026). Full
+GP implementation was targeted for November 2026, and DHCW has published
+no confirmation that the target was met.
+#cite(<dhcw-eps-pharmacy>, <dhcw-annualreport>) Patients use the NHS Wales
+App, which DHCW reports has more than three-quarters of a million
+registered users. It authenticates through "NHS login ... provided by NHS
+England", and it shows the practice's summary care record, medicines and
+allergies, with fuller record access where the practice enables it. Patients Know Best (PKB),
 the patient-held record of @sec-phr, is integrated into the NHS Wales
 App as well as England's. #cite(<dhcw-annualreport>, <nhs-wales-app>,
 <nhs-wales-app-help>, <pkb-1in6>)
@@ -920,7 +914,7 @@ App."
 The Health Bill, introduced in May 2026, supplies the statutory
 framework. It establishes the purpose of the SPR, to bring patient
 information from existing sources together and make it available to
-patients and to their providers, and it allows the Secretary of State to
+patients and to their providers. It allows the Secretary of State to
 specify in regulations who can and must share data with the record, who
 can see it, and how the system is enforced. #cite(<spr-factsheet>) As of
 December 2026 the bill has finished its Commons stages and is in Lords
@@ -931,7 +925,7 @@ of Health and Social Care and to integrated care boards.
 
 The SPR is to be built on existing EPRs and shared care records rather
 than replacing them, delivered through contracts with several suppliers
-and no single supplier dominating, and rolled out first along the
+and no single supplier dominating. It will be rolled out first along the
 maternity and frailty pathways. #cite(<spr-factsheet>)
 
 == Timeline
@@ -984,9 +978,9 @@ bought in.
 #cite(<pkb-1in6>, <pkb-gp>, <pkb-wiki>)
 
 It is free to patients. PKB states: "It is paid for by organisations
-such as your hospital, health board or local practice", and the record
-is integrated "into the NHS App in England from 2020 and more recently
-the NHS Wales App". #cite(<pkb-home>, <pkb-1in6>) The limit is engagement rather than
+such as your hospital, health board or local practice". The record is
+integrated "into the NHS App in England from 2020 and more recently the
+NHS Wales App". #cite(<pkb-home>, <pkb-1in6>) The limit is engagement rather than
 registration. One in three registered patients logged in at least once
 in July 2026, up from a baseline of one in four. PKB also reports that it has "launched
 as the single digital patient record for all 20 million citizens of
