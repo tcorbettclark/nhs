@@ -467,9 +467,9 @@ The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form
 ]
 
 Every routine activity that moves a record between two holders appears
-here. Failure and degraded service are in @sec-outages. Each step gives
-the id of the system at each end, so a reader can trace it on the map at
-@fig-plumbing on #ref(<fig-plumbing>, form: "page").
+here. Each step gives the id of the system at each end, so a reader can
+trace it on the map at @fig-plumbing on
+#ref(<fig-plumbing>, form: "page").
 
 #block(above: 6pt, below: 8pt)[
   #set text(size: 8.5pt)
