@@ -97,6 +97,9 @@
   }
   pagebreak()
 
+  // The contents run to a page and a little, so a section gets air above it
+  // and its subsections stay tight underneath.
+  show outline.entry.where(level: 1): it => block(above: 18pt, it)
   outline(
     title: text(font: sans, size: 13pt, weight: "bold")[Contents],
     depth: 3,
