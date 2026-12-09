@@ -465,8 +465,8 @@ holds or moves a record. This section follows the activities that use them,
 in the order the steps happen.
 
 Every routine activity that moves a record between two holders appears
-here. Failure and degraded service are in @sec-outages. Each step gives the id of the
-system at each end, so a reader can trace it on the map.
+here. Failure and degraded service are in @sec-outages. Each step gives
+the id of the system at each end, so a reader can trace it on the map.
 
 #block(above: 6pt, below: 8pt)[
   #set text(size: 8.5pt)
@@ -476,11 +476,13 @@ system at each end, so a reader can trace it on the map.
 ]
 
 == Registering at a practice
-A patient joins a practice. The practice creates the record in its own
-system, and that system holds it from then on. NHS England states that a
-patient needs no identity document, no proof of address and no NHS number
-to register. An NHS number "can make it easier to find your medical
-records". #cite(<nhsuk-register-gp>)
+A patient joins a practice so that one practice holds the record of their
+care. The practice creates that record in its own system, so that it can
+treat them from it.
+
+NHS England states that a patient needs no identity document, no proof of
+address and no NHS number to register. An NHS number "can make it easier
+to find your medical records". #cite(<nhsuk-register-gp>)
 
 #activity-table((
   ("1", [Patient], [Practice], [Name, date of birth and address, with no identity document required], [], [#cite(<nhsuk-register-gp>)]),
@@ -494,8 +496,10 @@ the record. The practice also decides what the patient sees in the App
 (@sec-app).
 
 == Changing an address or a name
-Demographics change at the practice, and PDS carries the change to the
-services that read PDS. Nothing clinical moves.
+A patient changes their address or name at the practice so that the
+services that read PDS send to the right one. The practice amends the
+demographics in its own system, and PDS carries the change out. Nothing
+clinical moves.
 
 #activity-table((
   ("1", [Practice], node-chip("S1"), [The new address or name, entered in the practice's system], [], [#cite(<pds-service>)]),
@@ -506,12 +510,13 @@ services that read PDS. Nothing clinical moves.
 #tablenote[Step 3 is inferred: PDS serves the App, and PDS is the only
   source of demographics on the map. #cite(<pds-service>, <nhsapp-tech-spec>)]
 
-The record does not move. PDS holds the new demographics and the SCR copy
-is unchanged, because the SCR holds medication and not an address.
+PDS holds the new demographics, and the SCR copy is unchanged, because the
+SCR holds medication and not an address.
 
 == Changing the nominated pharmacy
-The nominated pharmacy belongs to the practice's record. EPS puts the
-nomination on each prescription.
+A patient chooses a pharmacy in order to have every prescription sent
+there. The practice's record holds that choice, so that EPS can route each
+prescription to it.
 
 #activity-table((
   ("1", [Patient], node-chip("P2"), [The pharmacy chosen], [], [#cite(<nhsapp-prescriptions>)]),
@@ -523,12 +528,13 @@ nomination on each prescription.
   and repeat requests into the practice's system, and the nomination is
   part of what that system holds. #cite(<im1-standards>, <eps-service>)]
 
-The practice's record holds the nomination, and each prescription carries
-it to the dispenser until the patient changes it.
+EPS puts the nomination on each prescription, and keeps it there until the
+patient changes it.
 
 == A repeat prescription
-The patient asks for a repeat item. A prescriber issues it. EPS carries
-the prescription to the nominated dispenser, and the outcome back.
+A patient asks for a repeat item in order to have a prescriber issue it
+without an appointment. A prescriber issues it so that the dispenser can
+supply it, and EPS carries the prescription there and the outcome back.
 
 #activity-table((
   ("1", [Patient], node-chip("P2"), [The request for an item], [], [#cite(<nhsapp-prescriptions>)]),
@@ -546,9 +552,10 @@ from the dispense record, and over 95% of prescriptions in England are
 electronic. #cite(<eps-service>)
 
 == An appointment lookup and booking
-The patient asks the App for their appointments and referrals. The App
-asks the Patient Care Aggregator, which asks only the booking systems its
-locators point at.
+A patient asks the App for their appointments and referrals, so that
+booking one does not need a telephone call. The App asks the Patient Care
+Aggregator, so that it asks only the booking systems whose locators name
+this patient.
 
 #activity-table((
   ("1", node-chip("P2"), node-chip("I2"), [A request for this patient's appointments and referrals], [], [#cite(<pca-how>)]),
@@ -572,8 +579,9 @@ questionnaires as transient, so the index keeps none of them.
 #cite(<wayfinder-spec>) The trust's booking system holds the appointment.
 
 == A referral to a specialist
-The practice refers a patient to a specialist. The referral goes to e-RS,
-and the provider's answer comes back through it.
+A practice refers a patient to a specialist so that the specialist can
+see them. The referral goes to e-RS, and the specialist answers through it
+so that the practice knows the outcome.
 
 #activity-table((
   ("1", node-chip("S1"), node-chip("X2"), [The referral], [e-RS], [#cite(<nhsapp-appointments>)]),
@@ -591,9 +599,10 @@ e-RS holds the referral. The consultation stays in the specialist's
 record, and only the outcome comes back.
 
 == A discharge
-A patient leaves hospital. The trust sends the discharge summary to the
-practice, and the record of the admission stays where it was made. The
-NHS Standard Contract requires an acute trust to send it.
+A trust sends the practice a summary of a patient's admission so that the
+practice knows what changed in their care. The record of the admission stays where it
+was made. The NHS Standard Contract requires an acute trust to send the
+summary.
 #cite(<toc-discharge-standard>)
 
 #activity-table((
@@ -608,8 +617,9 @@ switched access on and the entry was added afterwards.
 #cite(<gp-records-app>)
 
 == Moving practice
-A patient registers with a new practice. GP2GP moves the whole record over
-the Spine. This is the one activity here in which the holder changes.
+A patient registers with a new practice so that the new practice holds
+the whole record when it treats them. GP2GP moves the record over the
+Spine. This is the one activity here in which the holder changes.
 
 #activity-table((
   ("1", [Patient], [Practice], [The registration at the new practice], [], [#cite(<nhsuk-register-gp>)]),
@@ -624,8 +634,9 @@ both practices run SystmOne, the record does not move at all, because the
 two share one database. #cite(<gp2gp>, <nhsengland-gp2gp-contract>)
 
 == Unscheduled care
-A patient calls 111 or attends an out-of-hours service. The clinician
-reads a national summary or queries the practice's system directly.
+A patient calls 111 or attends an out-of-hours service so that a clinician
+can treat them while the practice is closed. The clinician reads a national
+summary or queries the practice's system directly.
 
 #activity-table((
   ("1", node-chip("X3"), node-chip("C1"), [A request for the summary: medication, allergies, adverse reactions], [SCR], [#cite(<scr-service>)]),
@@ -642,8 +653,9 @@ Neither route writes to the practice's record. 111 holds the call and its
 assessment.
 
 == Reading the GP record in the App
-The patient opens the record. The App reads it from the practice's system
-through IM1, and keeps nothing.
+A patient opens the record in the App to read it without asking the
+practice for a copy. The practice decides what appears, and the App reads
+it from the practice's system through IM1 and keeps nothing.
 
 #activity-table((
   ("1", [Patient], node-chip("P2"), [An identity, proved through NHS login], [NHS login], [#cite(<nhs-login>)]),
@@ -658,8 +670,8 @@ far back. IM1's licence condition forbids the consuming system to
 retain what it displays. #cite(<im1-standards>, <gp-records-app>)
 
 == Reading a test result
-A result reaches the practice, and the patient reads it from the same
-place as the rest of the record.
+A patient reads a test result in the same place as the rest of the
+record, once the practice has filed it there for them to see.
 
 #activity-table((
   ("1", node-chip("S2"), node-chip("S1"), [A hospital result], [MESH], [#cite(<mesh-service>)]),
@@ -673,9 +685,10 @@ the practice has not filed stays in the trust's EPR, and the patient does
 not see it. #cite(<nhsapp-documents>)
 
 == Finding a document
-A clinician searches by NHS number for a letter held somewhere else. The
-National Record Locator returns a pointer, and the holder returns the
-content.
+A clinician searches by NHS number for a letter held somewhere else, in
+order to find it without knowing which organisation holds it. The holder
+publishes a pointer so that the search finds the document, and returns the
+content when asked.
 
 #activity-table((
   ("1", [Clinician], node-chip("I3"), [A search by NHS number], [NRL], [#cite(<nrl-service>)]),
@@ -689,8 +702,8 @@ trust publishes and opens the trust's portal for the rest.
 #cite(<nhsapp-documents>)
 
 == Charging an overseas visitor
-An overseas visitor manager records a chargeable status, and NCRS keeps
-it.
+An overseas visitor manager records that a patient is chargeable so that
+the trust can bill for their care.
 
 #activity-table((
   ("1", [Clinician], node-chip("P1"), [The patient's chargeable status], [], [#cite(<ncrs-service>)]),
@@ -701,8 +714,8 @@ NCRS stores the chargeable status and nothing else; everything it shows
 comes from another service. #cite(<ncrs-service>)
 
 == Asking for a copy
-The patient asks for a copy of the record. The right is owed by each
-controller separately, so the request goes to each holder in turn.
+A patient asks each holder for a copy of the record, to see what each one
+holds. The right is owed by each controller separately.
 
 #activity-table((
   ("1", [Patient], node-chip("S1"), [A subject access request to the practice], [UK GDPR Article 15], [#cite(<uk-gdpr-art15>)]),
