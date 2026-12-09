@@ -563,8 +563,8 @@ this patient.
   ("7", node-chip("P2"), node-chip("S2"), [The booking, where the patient books one], [Wayfinder], [#emph[inferred]]),
 ))
 
-#figure(fig-booking, caption: [An appointment lookup through the Patient
-  Care Aggregator. #cite(<pca-how>, <wayfinder-spec>)]) <fig-booking>
+#figure(align(center, fig-booking), caption: [An appointment lookup through the
+  Patient Care Aggregator. #cite(<pca-how>, <wayfinder-spec>)]) <fig-booking>
 
 #tablenote[Step 7 is inferred: the aggregator answers the lookup, and the
   booking is the write the App makes where the trust offers one.

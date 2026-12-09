@@ -144,3 +144,67 @@
     }
   })
 }
+
+// A ladder: one column per actor, one message per row. The actor's header is
+// the class mark of its node on the map, so a reader with the map's key can
+// tell a store from a portal here without a second key. Ids and names come from
+// data/nodes.csv, so the ladder and the step tables cannot disagree.
+#import "palette.typ": node-class
+
+#let ladder-nodes = csv("../data/nodes.csv").slice(1).map(r => (
+  id: r.at(0), name: r.at(1), class: r.at(2),
+))
+
+#let ladder-node(id) = {
+  let n = ladder-nodes.find(n => n.id == id)
+  assert(n != none, message: "ladder: no node " + id + " in data/nodes.csv")
+  n
+}
+
+#let ladder(
+  actors: (),
+  steps: (),
+  col: 3.5,
+  box-w: 3.1,
+  box-h: 0.78,
+  row: 0.78,
+  size: 8pt,
+  label-size: 7pt,
+) = {
+  import cetz.draw: *
+  let xs = range(actors.len()).map(i => box-w / 2 + 0.05 + i * col)
+  let first = -1.25
+  let foot = first - (calc.max(steps.len(), 1) - 1) * row - 0.75
+
+  // The header box is the mark: the class fill and the class border.
+  let actor-box(id, top) = {
+    let n = ladder-node(id)
+    let c = node-class.at(n.class)
+    let mid = xs.at(actors.position(x => x == id))
+    rect((mid - box-w / 2, top), (mid + box-w / 2, top - box-h), radius: 0.06,
+      fill: rgb(c.fill),
+      stroke: (paint: black, thickness: c.thick,
+        dash: if c.dash { (1.5pt, 1pt) } else { "solid" }))
+    content((mid, top - box-h / 2),
+      text(size: size, weight: "bold",
+        fill: if c.font == "white" { white } else { black })[#n.id #n.name])
+  }
+
+  cetz.canvas(length: 1cm, {
+    for i in range(actors.len()) {
+      line((xs.at(i), -box-h), (xs.at(i), foot),
+        stroke: (paint: luma(140), thickness: 0.4pt, dash: "dashed"))
+    }
+    for (k, (from, to, what)) in steps.enumerate() {
+      let y = first - k * row
+      let a = xs.at(actors.position(x => x == from))
+      let b = xs.at(actors.position(x => x == to))
+      line((a, y), (b, y), stroke: 0.5pt, mark: (end: ">", scale: 0.45))
+      content(((a + b) / 2, y + 0.16), text(size: label-size)[#what])
+    }
+    for id in actors {
+      actor-box(id, 0.0)
+      actor-box(id, foot)
+    }
+  })
+}

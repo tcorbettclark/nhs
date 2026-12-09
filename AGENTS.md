@@ -107,7 +107,7 @@ These look like errors; they are not.
   class (store, copy, index, transfer, portal, transaction) and keys the classes
   under the drawing. Charts read their numbers from the CSV the table already
   uses. `make figs` builds each figure alone. Packages are pinned
-  (`@preview/cetz`, `diagraph`, `merman`, `primaviz`), so the first build on a
+  (`@preview/cetz`, `diagraph`, `primaviz`), so the first build on a
   clean machine needs network once.
 - Cross-references: put `<sec-name>` on a heading and use `@sec-name`. Prefer
   the label over a typed section number.

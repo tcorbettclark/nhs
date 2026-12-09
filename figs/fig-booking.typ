@@ -1,21 +1,19 @@
 // Figure: an appointment lookup through the Patient Care Aggregator.
-#import "@preview/merman:0.7.0": mermaid
-#let fig = mermaid(
-  "sequenceDiagram
-    participant App as NHS App
-    participant PCA as PCA
-    participant ERS as e-RS
-    participant BK as booking system
-    App->>PCA: appointments for this patient
-    PCA->>ERS: ask about referrals
-    PCA->>BK: ask about slots
-    ERS->>PCA: referrals
-    BK->>PCA: slots
-    PCA->>App: merged answer, kept nowhere",
-  theme: "neutral",
-  site-config: (themeVariables: (fontFamily: "Libertinus Serif")),
+// One column per actor; the header carries the actor's node id and the mark of
+// its class, as on the map and in the step tables.
+#import "lib.typ": ladder
+#let fig = ladder(
+  actors: ("P2", "I2", "X2", "S2"),
+  steps: (
+    ("P2", "I2", "appointments for this patient"),
+    ("I2", "X2", "ask about referrals"),
+    ("I2", "S2", "ask about slots"),
+    ("X2", "I2", "referrals"),
+    ("S2", "I2", "slots"),
+    ("I2", "P2", "merged answer, kept nowhere"),
+  ),
 )
 
-#set page(width: 14cm, height: auto, margin: 0.4cm)
+#set page(width: 14.2cm, height: auto, margin: 0.4cm)
 #set text(font: "Libertinus Serif", size: 8pt)
 #fig
