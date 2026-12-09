@@ -684,7 +684,7 @@ summary or queries the practice's system directly.
 Neither route writes to the practice's record. 111 holds the call and its
 assessment.
 
-== Reading the GP record in the App
+== Reading the GP record in the App <sec-read-record>
 A patient opens the record in the App to read it without asking the
 practice for a copy. The practice decides what appears, and the App reads
 it from the practice's system through IM1 and keeps nothing.
@@ -705,25 +705,33 @@ The practice's system holds the record, and chooses what appears and how
 far back. IM1's licence condition forbids the consuming system to
 retain what it displays. #cite(<im1-standards>, <gp-records-app>)
 
-== Reading a test result
-A patient reads a test result in the same place as the rest of the record,
-once the practice has entered it there. NHS England states that patients can
-see "some GP and hospital ordered test results" in the App, and only entries
-added since the practice switched access on. #cite(<gp-records-app>)
+== Reading a test result <sec-test-result>
+A laboratory reports a test result to the practice's system, which holds it.
+At a later time, with no connection to the report, the patient signs in to
+the App and reads the result there. NHS England states that patients can see
+"some GP and hospital ordered test results" in the App, and only entries
+added since the practice switched access on.
+#cite(<mesh-service>, <gp-records-app>)
 
 #{
   let rows = (
-  ("1", "S2", "S1", [result], [A hospital result], [MESH], [#cite(<mesh-service>)]),
-  ("2", "S1", "T2", [entry], [The result, as an entry in the practice's record], [IM1], [#cite(<gp-records-app>)]),
-  ("3", "T2", "P2", [result], [The result on screen], [IM1], [#cite(<gp-records-app>)]),
-  ("4", "P2", "Patient", [explanation], [An explanation of what the result means], [], [#cite(<nhsapp-release-notes>)]),
+  ("1", "S2", "S1", [result], [The result, sent when the trust's laboratory reports it], [MESH], [#cite(<mesh-service>)]),
+  ("2", "Patient", "P2", [sign in], [A request to see the record, at a later time], [NHS login], [#cite(<nhs-login>)]),
+  ("3", "P2", "T2", [request], [The request for the record, with the NHS login credentials], [IM1 Patient API], [#cite(<im1-standards>)]),
+  ("4", "T2", "S1", [query], [The query against the practice's record], [IM1], [#cite(<im1-mechanisms>)]),
+  ("5", "S1", "T2", [entry], [The result, as an entry in the practice's record], [IM1], [#cite(<gp-records-app>)]),
+  ("6", "T2", "P2", [on screen], [The result on screen], [IM1], [#cite(<im1-mechanisms>)]),
+  ("7", "P2", "Patient", [explanation], [An explanation of what the result means], [], [#cite(<nhsapp-release-notes>)]),
   )
   activity-ladder(rows)
   activity-table(rows)
 }
 
-A result reaches the App through the practice's record, so one that stays in
-the trust's EPR does not appear. #cite(<nhsapp-documents>)
+#tablenote[Steps 1 and 2 are separate events. The practice holds the result
+  whether or not the patient signs in.]
+
+The result is a finding the practice now holds, so the App shows it through
+the practice's record. The trust's EPR is never read (@sec-app-limits).
 
 == Finding a document
 A clinician searches by NHS number for a letter held somewhere else, in
@@ -854,8 +862,8 @@ the Patient Care Aggregator (@sec-plumbing). Waiting-list positions and
 estimated waits come from a national store built from trusts' statutory
 returns, so those are a copy rather than a query. Letters and
 questionnaires arrive as a flag: the App shows the ones the trust
-publishes and links to the trust's portal for the rest. The hospital's record itself never appears in the
-App.
+publishes and links to the trust's portal for the rest. The trust's record
+itself never appears in the App.
 #cite(<pca-how>, <wayfinder-spec>, <nhsapp-documents>)
 
 == Integrations <sec-app-sources>
@@ -944,9 +952,10 @@ authentication with NHS login. Third-party services send messages through
 the NHS App API, which is how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
 
 == Limits of the App <sec-app-limits>
-#strong[Hospital records.] The App does not show them. A letter or a
-questionnaire appears only when the trust publishes it, and then as a link
-to the trust's portal; the document stays there.
+#strong[The trust's record.] The App does not read it. A hospital's
+contribution arrives as a copy: a document or a questionnaire the trust
+publishes, which the App lists, or an entry the practice has added to its
+own record, such as a test result (@sec-test-result).
 #cite(<nhsapp-documents>, <pca-how>)
 
 #strong[The historic GP record.] The App shows entries added after the
