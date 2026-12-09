@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Check that the review streams still cover the note.
+
+`REVIEW.md` names sections by heading and label, so a rename in `main.typ`
+silently empties a stream. This script fails when:
+
+  * a top-level section in `main.typ` is named by no stream, or
+  * a stream names a `sec-` label that `main.typ` does not define.
+
+Run it before a review and after any restructuring of the note.
+"""
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+AGENTS = ROOT / ".pi" / "agents"
+
+
+def main() -> int:
+    text = (ROOT / "main.typ").read_text(encoding="utf-8")
+
+    sections = []  # (title, label or None, line number)
+    for number, line in enumerate(text.splitlines(), start=1):
+        if re.match(r"^= ", line):
+            title = line[2:].strip()
+            label = re.search(r"<(sec-[a-z0-9-]+)>", title)
+            sections.append((title.split("<")[0].strip(), label and label.group(1), number))
+
+    labels = set(re.findall(r"<(sec-[a-z0-9-]+)>", text))
+    figures = {path.stem for path in (ROOT / "figs").glob("fig-*.typ")}
+
+    agents = {}
+    for path in sorted(AGENTS.glob("review-*.md")):
+        body = path.read_text(encoding="utf-8")
+        scope = body.split("---", 2)[-1]
+        agents[path.stem] = scope
+
+    if not agents:
+        print("review-check: no review agents found under .pi/agents/")
+        return 1
+
+    problems = []
+
+    for title, label, number in sections:
+        claimed = [name for name, body in agents.items() if title.lower() in body.lower()]
+        if not claimed:
+            problems.append(
+                f"main.typ:{number}: `= {title}` is in no stream's scope"
+            )
+
+    for name, body in agents.items():
+        for label in set(re.findall(r"\b(sec-[a-z0-9-]+)\b", body)):
+            if label not in labels:
+                problems.append(f".pi/agents/{name}.md: names label `{label}`, not in main.typ")
+        for fig in set(re.findall(r"\b(fig-[a-z0-9-]+)\b", body)):
+            if fig not in figures:
+                problems.append(f".pi/agents/{name}.md: names figure `{fig}`, not in figs/")
+
+    if problems:
+        print(f"review-check failed, {len(problems)} problem(s):")
+        for problem in problems:
+            print(f"  {problem}")
+        return 1
+
+    print(f"review-check ok: {len(sections)} sections, {len(labels)} labels, {len(agents)} streams")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

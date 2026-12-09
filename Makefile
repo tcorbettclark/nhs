@@ -12,6 +12,16 @@ $(PDF): $(DEPS)
 check:
 	python3 tools/glossary.py
 
+# Every top-level section must be in a stream's scope, and every label a
+# stream names must exist. Run before a review, and after restructuring.
+review-check:
+	python3 tools/review_coverage.py
+
+# Which stream reports are current, and the calls still needed for the rest.
+# --only / --skip choose a subset, --adjudicate prints the synthesis call.
+review-status:
+	python3 tools/review_status.py
+
 # Draft figures, one PDF each, for review before any is added to the note.
 FIGS := $(filter-out figs/lib.typ, $(wildcard figs/*.typ))
 
@@ -30,4 +40,4 @@ preview: $(PDF)
 clean:
 	rm -f nhs_*.pdf data.pdf
 
-.PHONY: check figs watch preview clean
+.PHONY: check review-check review-status figs watch preview clean

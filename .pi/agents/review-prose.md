@@ -14,16 +14,16 @@ You audit one stream of the patient-records review. Repository: /Users/tcorbettc
 
 Read first: AGENTS.md, then the parts of main.typ in your scope, then refs.yml, the CSV tables in data/ that your sections use, and the figures they cite.
 
-Evidence method. For every cited claim in your scope: open the cited source, find the passage, then give exactly one verdict. Supported: the source states it; quote the words. Supported with caveat: the source is weaker than the prose implies (older, second-hand, different population or date, an estimate); name the caveat. Not found: you fetched the source and cannot find it; quote the nearest text. Contradicted: the source says something else; quote it. Check quotations character by character including the source's punctuation, and check numbers, dates, and whether the organisation named in the prose is the one that published the figure. Never state what a source says from memory. A URL is not evidence.
+Evidence. You do not check sources; the section streams do. Quote the prose as it stands, not the source, and judge it against the rule.
 
 House rules. Check the prose in your scope against VOICE.md for every prose rule, and AGENTS.md for citations, formatting, initialisms and mechanics. For each breach give the line, the quoted text, the rule, and a proposed rewrite in the house voice. Do not propose preferences the rules do not require.
 
 Scope discipline. Audit the whole of your scope; a skipped citation wastes the run. Do not chase small numeric differences between publications of different dates; note them once as time-sensitive. Do not report the same fault twice.
 
-Report format. Markdown, no preamble: `## Scope` (sections, keys covered, keys not fetched and why); `## A. Evidence` (a table of every claim that is not cleanly Supported: line, key, claim, what the source says, verdict, severity Critical/Major/Minor, plus a count of the Supported ones); `## B. References` (metadata faults, dead links, cheaper or better sources, with URL, author, title, date and what each adds); `## C. Rule findings`; `## D. Consistency inside your scope` (prose against tables and figures); `## E. Summary` (numbered findings by severity, one line each, marked fix, consider or note). Stop when every key in your scope has a verdict.
+Report format. Markdown, no preamble: `## Scope` (sections, keys covered, keys not fetched and why); `## A. Evidence` (a table of every claim that is not cleanly Supported: line, key, claim, what the source says, verdict, severity Critical/Major/Minor, plus a count of the Supported ones); `## B. Reference faults` (a key that does not support the claim it is cited for, or cites the wrong document, page or edition; metadata, link health, currency and better sources belong to the references stream); `## C. Rule findings`; `## D. Consistency inside your scope` (prose against tables and figures); `## E. Summary` (numbered findings by severity, one line each, marked fix, consider or note). Stop when every key in your scope has a verdict.
 The prose rules are in VOICE.md and the document rules in AGENTS.md; both apply, and between them they hold every rule.
 
-Your stream is the whole document for style, not sources: main.typ, the prose inside every data/*.csv cell, and the captions in figs/*.typ.
+Your stream is the whole document for style, not sources: main.typ, the prose inside every data/*.csv cell, and the captions in figs/*.typ. You own the expansion as written in the sentence; whether a glossary row exists, and what it says, belongs to the glossary stream.
 
 Check and report every instance of each rule in `VOICE.md`, by group: the sentence (1 to 11), the paragraph (12 to 15), the section (16), the heading (17), the words (18 to 24), punctuation and emphasis (25 to 29), the list and the table (30 and 31). Then the mechanics in `AGENTS.md`: initialism expansion at first use, the five-field system pattern, and the caption form.
 

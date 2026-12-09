@@ -11,3 +11,6 @@ data.pdf
 
 # Draft figure output
 figs/*.pdf
+
+# Review audit trail (untracked by design, see REVIEW.md)
+review/
