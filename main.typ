@@ -30,261 +30,20 @@
     ]
     This document addresses the following questions:
 
-    + What is in the NHS App, and where does the data come from?
-    + What rights do patients have to see their data?
     + What are the major systems holding patient records today, and how many
       are there?
     + How does data move between them, and where are the copies kept?
-    + What are the differences among the devolved nations?
+    + What is in the NHS App, and where does the data come from?
+    + What rights do patients have to see their data?
     + What are the obligations of the providers?
     + What are the relevant standards?
+    + What are the differences among the devolved nations?
     + What are the recent and current initiatives?
 
     Health and social care is devolved; access law is UK-wide, but the
     systems are not. England is covered in the most detail.
   ],
 )
-
-= The NHS App <sec-app>
-The NHS App holds no clinical record of its own. It renders data from
-other systems behind an NHS login, reading GP systems
-directly and national services hosted on the Spine, and it keeps only
-the messages sent to it. Patients see a subset of their record.
-
-Their trust and their practice decide what a patient sees. In April 2026
-every acute and specialist acute trust in England --- 134 of 134 --- was
-connected to the App for referrals and appointments, and 149 trusts were
-live with some feature, 14 of them mental health trusts. Trusts choose
-whether to provide letters and questionnaires in the App, and the
-NHS website states that some healthcare providers do not share hospital
-documents and questionnaires in the App.
-#cite(<nhsapp-ra-newsletter-apr26>, <nhsapp-documents>) The
-newsletter page was last edited on 24 September 2026 and gives no date
-for its dashboard.
-
-== NHS login
-The App authenticates through #strong[NHS login], which "provides
-patients and the public with a simple, secure and re-usable way to
-access multiple digital health and care services". #cite(<nhs-login>)
-16.7 million people used the App in England in September 2026, 24% more
-than in the same month a year before. #cite(<nhsapp-stats>) It is
-not the only route in. Patients who cannot use it --- no smartphone, no
-email address, or failing online identity proofing --- fall back on the
-rights in @sec-rights.
-
-== Proxy access
-GP practices can grant #strong[family and carer access], also known as
-proxy access. A parent, family member or carer "may be able to add
-someone to your NHS App" to order prescriptions, book appointments or
-view all or part of the GP health record, but "you and the other
-person need to be registered at the same GP surgery".
-#cite(<nhsuk-proxy-access>, <nhsuk-carer-access>) Like the rest of digital access, proxy
-access is arranged practice by practice; there is no equivalent for
-trust records.
-
-== Primary care
-#datatable("data/nhsapp.csv", (25%, 75%),
-  caption: [Sections of the GP record visible in the NHS App. #cite(<gp-records-app>)])
-
-Access covers entries added since the practice switched the feature on,
-not the historic record. NHS England Digital states that this applies to
-"future (prospective) record entries and not historic data", and
-practices choose what patients can see and how far back they can see it.
-#cite(<gp-records-app>) A patient who wants more requests the detailed
-coded record, which the practice also controls, down to the date range and
-the level of detail. #cite(<nhsapp-tech-spec>)
-
-The record itself comes from the practice's clinical system, EMIS Web or
-SystmOne, which together cover about 99% of the market.
-#cite(<bjgp-ehr-market>, <dhn-vision-scotland>) That share has risen from 73% in 2011 as competitors
-were squeezed out, and Vision, from INPS (a Cegedim subsidiary that
-OneAdvanced bought in 2025), once the third major system,
-was down to nine practices (0.1% of the total) by 2024.
-#cite(<bjgp-ehr-market>)
-
-The App reads that record through #strong[IM1], #emph[Interface
-Mechanism 1]: the supplier's own interface into its system, specified
-under the Digital Care Services framework that replaced GP Systems of
-Choice (GPSoC) in 2020. There is no single national endpoint. Each
-supplier publishes its own, a consumer application pairs with each one
-separately, and each practice authorises the pairing locally, which
-is why access is arranged practice by practice. Practices on Medicus ---
-the first new entrant, approved in June 2025 --- are served through the
-GP Connect Patient Facing APIs instead, which NHS England restricts to
-new market entrants and which are "in use with the NHS App as the
-consumer".
-#cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>, <im1-mechanisms>, <nhse-medicus>)
-
-== Secondary care
-#datatable("data/hospital.csv", (20%, 38%, 19%, 23%),
-  caption: [Hospital and specialist data available in the App, and where
-  the copy sits. #cite(<nhsapp-documents>, <nhsapp-appointments>,
-  <pca-how>, <icb-westnorthlondon>, <glos-portal>)])
-
-Appointments and referrals come from the e-Referral Service (e-RS) and
-the Patient Care Aggregator (PCA), which asks the trust's booking
-system, merges the answers and keeps none of them. Waiting-list
-positions and estimated waits come from a national store built from
-trusts' statutory returns, so those are a copy rather than a query.
-Letters and questionnaires work the same way. The aggregator returns a
-flag and a link, and the App opens the trust's portal, where the letter
-sits. The hospital's record itself never appears in the App.
-#cite(<pca-how>, <wayfinder-spec>, <nhsapp-documents>)
-
-== National data (the Spine)
-The Spine "provides a hosting platform for critical national services,
-including: Electronic Prescription Service (EPS), Personal Demographics
-Service (PDS), GP Connect, National Care Records Service (NCRS), Summary
-Care Record (SCR)". #cite(<nhs-spine>)
-
-PDS, the SCR and NCRS are described below. EPS and GP Connect carry
-prescriptions and GP records, and appear in @sec-plumbing. MESH is the file
-transport underneath the other services.
-
-#strong[PDS.] The national demographics index, holding the NHS Number and
-the identity other systems key on. #cite(<pds-service>)
-
-#strong[SCR.] "A national database that holds electronic records of important
-patient information such as current medication, allergies and details of any
-previous bad reactions to medicines, created from GP medical records",
-visible "by authorised staff involved in the patient's direct care". Over 96%
-of people in England have one, and a patient can decline one by returning a
-form to the practice. #cite(<scr-service>, <scr-viewing>)
-
-#strong[NCRS.] It "provides a quick, secure and free to use way for health and
-care workers to access national patient information".
-#cite(<ncrs-service>)
-
-#strong[MESH.] Message Exchange for Social Care and Health carries files
-between the other services. NHS England Digital reports about 22,000
-active mailboxes in a month and 30 to 60 million messages a month. It
-is the mechanism by which a discharge summary reaches a practice.
-#cite(<mesh-service>, <toc-discharge-standard>)
-
-== Use cases and patterns <sec-app-sources>
-#datatable("data/appsources.csv", (17%, 27%, 13%, 11%, 32%),
-  caption: [Use cases in the NHS App, with the pattern each one follows and
-  whether it reads or writes. #cite(<nhsapp-tech-spec>, <nhsapp-documents>,
-  <pca-how>)])
-
-#tablenote[The slots come from the aggregator. The booking itself is a
-  write: IM1's Patient suite carries booking as well as repeat requests and
-  document filing. #cite(<im1-standards>)]
-
-NHS England's specification lists three integration patterns for the
-App's twenty-odd integrations. This note splits the API pattern by which
-organisation holds the interface, which gives five patterns, drawn in
-@fig-patterns on #ref(<fig-patterns>, form: "page").
-
-- #strong[National API.] The App calls the NHS API platform, which calls
-  the producer, with the NHS login ID token as the claim, and formats the
-  answer for the screen.
-- #strong[Supplier interface.] The GP record, its documents and test
-  results, and the repeat request go through IM1 to the practice's system,
-  with the NHS login credentials handed over.
-- #strong[Aggregator.] The Patient Care Aggregator asks the e-Referral
-  Service and the trust's booking system, merges the answers and keeps none
-  of them.
-- #strong[Embedded web application.] The App frames another
-  organisation's site and signs the patient in once through NHS login. The
-  data never passes through the App.
-- #strong[Link out.] The App opens a browser window.
-
-Most screens are the last two kinds. Health information, service search,
-111, online consultation, vaccination booking, the national data
-opt-out, Be Part of Research, the proxy-application pilot and the
-Digital Health Check are other people's web pages, embedded or opened in
-a browser. Only the first three patterns put NHS data on a screen the
-App controls.
-
-The SCR and NCRS are clinician-facing and have no patient route, so a
-medication list in the App came from the practice's system rather than
-from the national summary. The Federated Data Platform appears only as a
-destination. The App sends anonymised analytics to it.
-#cite(<nhsapp-tech-spec>)
-
-#figure(fig-app, caption: [Patterns of exchange between the NHS App and
-  the organisations behind it.]) <fig-patterns>
-
-== App architecture <sec-app-built>
-NHS England runs the App as one of the National Digital Channels.
-#cite(<nhsapp-tech-spec>) The Department of Health and Social Care
-announced the App in July 2018. NHS Digital and NHS England developed it,
-and Kainos worked on design and delivery from 2017, through the beta and
-after launch. #cite(<dhhs-nhsapp-2018>, <kainos-nhsapp>)
-
-The iOS and Android apps are native shells around a web application. The
-web layer holds the business logic, and the native shell supplies
-biometrics, notifications, file storage, the calendar, and the camera
-used at registration. The same web layer serves a browser, so the App
-runs on a desktop, with some features mobile only.
-#cite(<nhsapp-tech-spec>)
-
-The service runs on Microsoft Azure in two UK regions, mostly on Azure
-Kubernetes Service, with serverless components for the rest. Traffic
-arrives through Akamai and a Kona web application firewall, and Azure
-Traffic Manager. Capacity is added and removed as load changes.
-#cite(<nhsapp-tech-spec>)
-
-Login hands off to NHS login over OAuth. #cite(<nhsapp-tech-spec>)
-Registration checks a passport or driving licence and a liveness test
-through iProov. Accounts are proofed to p0, p5 or p9. p5 proves identity
-from answers to questions; p9 proves it by matching the person to the
-photo on their document. The App accepts
-p5 and p9, and calls IM1 to check GP linkage details, which lifts an
-account to p9. #cite(<nhsapp-tech-spec>)
-
-NHS England counts three integration patterns: API, responsive web and
-link out. #cite(<nhsapp-tech-spec>) The matrix in @sec-app-sources splits
-the API pattern by which organisation holds the interface. Most APIs are reached through the NHS
-API management platform, which handles authentication with NHS login,
-and third-party services send messages through the NHS App API, which is
-how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
-
-== Limits of the App <sec-app-limits>
-#strong[Hospital records.] The App does not show them. A letter or a
-questionnaire appears only when the trust publishes it, and then as a link
-to the trust's portal; the document stays there.
-#cite(<nhsapp-documents>, <nhse-epr-integration>)
-
-#strong[The older GP record.] The App shows entries added after the
-practice switched access on. It shows nothing from before that date unless the
-patient asks for the detailed coded record; the practice then sets what it
-contains.
-#cite(<gp-records-app>, <nhsapp-tech-spec>)
-
-#strong[Mental health records.] A mental health trust joins the App the
-same way an acute trust does. Of the 149 trusts live with some feature in
-April 2026, 14 were mental health trusts.
-#cite(<nhsapp-ra-newsletter-apr26>)
-
-#strong[Prescription tracking.] 3,376 pharmacy sites were live with the
-national tracking service in October 2026, 32% of the total. The rest had
-no tracking. #cite(<nhsapp-stats-oct26>)
-
-#strong[Vaccination booking.] The App stopped taking COVID-19 and flu
-vaccination bookings in September 2026. NHS England has published no
-reason. #cite(<nhsapp-release-notes>)
-
-== Release history <sec-app-history>
-The App was in private beta by September 2018 and in the Apple and
-Google stores in December 2018. #cite(<kainos-nhsapp>) NHS England began
-the public rollout on 23 January 2019, with most practices live between
-April and June and all of them by 1 July 2019.
-#cite(<nhse-app-rollout>)
-
-By December 2023, its fifth anniversary, 33.6 million people had
-registered, and 25.8 million logged in in November 2023.
-#cite(<nhse-app-five-years>)
-
-NHS England's release notes list 113 releases between 10 January 2023,
-version 2.26, and 7 December 2026, version 4.88. Thirty-seven of them fall
-in 2026, about one a week. Most fix bugs, change wording, or widen accessibility; features
-arrive between them. #cite(<nhsapp-release-notes>)
-
-In October 2026 the App had 39.6 million registered users, 101.8 million
-login sessions, and 8.0 million repeat prescription orders.
-#cite(<nhsapp-stats-oct26>)
 
 = Patients' rights to access their data <sec-rights>
 The right of access is a right to a copy on request. It is held against
@@ -365,6 +124,13 @@ trusts (@sec-epr-table). #cite(<guardian-lorenzo>)
   caption: [National platforms holding patient data in England, Wales and the
   Isle of Man. #cite(<nhs-spine>, <dhn-datacentres>, <fdp-award>)])
 
+The Spine "provides a hosting platform for critical national services,
+including: Electronic Prescription Service (EPS), Personal Demographics
+Service (PDS), GP Connect, National Care Records Service (NCRS), Summary
+Care Record (SCR)". #cite(<nhs-spine>) Each of those services is described
+in @sec-plumbing, with the direction its data travels and whether it
+holds a copy.
+
 == Instances
 NHS England reports that the Spine joins "over 44,000 healthcare IT
 systems in 26,000 organisations" across England, Wales and the Isle of
@@ -425,8 +191,11 @@ The EMIS and SystmOne instances hold longitudinal records for most of
 the population. England has about 6,215 GP practices. "Around three in
 five … currently use EMIS IT systems, while around two in five use TPP
 (SystmOne)", so about 60% of practices use EMIS Web and about 40%
-SystmOne. Vision's nine remaining practices (0.1% of the total) sit
-outside those shares. #cite(<gponline-medicus>, <bjgp-ehr-market>)
+SystmOne. The two products cover about 99% of the market, up from 73%
+in 2011 as competitors left. Vision, from INPS (a Cegedim subsidiary
+that OneAdvanced bought in 2025), was down to nine practices, 0.1% of
+the total, by 2024, and sits outside those shares.
+#cite(<gponline-medicus>, <bjgp-ehr-market>, <dhn-vision-scotland>)
 
 GP data is the only category that practices must open to patients
 without being asked (reg 71ZA).
@@ -558,7 +327,6 @@ five points: what it #emph[stores], what it #emph[accepts], what it
 holds a #emph[copy] or a pointer. One appears twice: EPS, because it
 leaves a dispense record behind.
 
-
 == Stores and copies
 Two systems hold the record.
 #datatable("data/stores.csv", (14%, 40%, 14%, 18%, 14%),
@@ -600,8 +368,8 @@ Three national services hold copies of parts of it.
 #strong[SCR.] #emph[Stores] a national copy of the parts of the GP record
 a clinician may need in a hurry (current medication, allergies and
 adverse reactions, plus additional information where the patient has
-agreed). Over 96% of people in England have one and a patient may opt
-out.
+agreed). Over 96% of people in England have one, and a patient may opt out by
+returning a form to the practice.
 #emph[Accepts] from GP clinical systems, by automatic upload.
 #emph[Serves] clinicians in direct care, through NCRS, trust portals, 111
 and out-of-hours services. #emph[Direction] push in, pull out.
@@ -744,12 +512,6 @@ status, which it writes to PDS.
 #emph[Serves] clinicians in direct care. #emph[Direction] pull.
 #emph[Copy] none: a portal. #cite(<ncrs-service>)
 
-
-
-
-
-
-
 == Relevant specifications <sec-interfaces>
 Most of these specifications are Fast Healthcare Interoperability
 Resources (FHIR) APIs. They are published in three places --- the API
@@ -783,6 +545,205 @@ The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form
   and transactions. #cite(<nhs-spine>, <scr-service>, <eps-service>,
   <pds-service>, <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
   <nhsapp-tech-spec>)]) <fig-plumbing>
+
+= The NHS App <sec-app>
+The NHS App holds no clinical record of its own. It renders data from
+other systems behind an NHS login, reading GP systems
+directly and national services hosted on the Spine, and it keeps only
+the messages sent to it. Patients see a subset of their record.
+
+Their trust and their practice decide what a patient sees. In April 2026
+every acute and specialist acute trust in England --- 134 of 134 --- was
+connected to the App for referrals and appointments, and 149 trusts were
+live with some feature, 14 of them mental health trusts. Trusts choose
+whether to provide letters and questionnaires in the App, and the
+NHS website states that some healthcare providers do not share hospital
+documents and questionnaires in the App.
+#cite(<nhsapp-ra-newsletter-apr26>, <nhsapp-documents>) The
+newsletter page was last edited on 24 September 2026 and gives no date
+for its dashboard.
+
+== NHS login
+The App authenticates through #strong[NHS login], which "provides
+patients and the public with a simple, secure and re-usable way to
+access multiple digital health and care services". #cite(<nhs-login>)
+16.7 million people used the App in England in September 2026, 24% more
+than in the same month a year before. #cite(<nhsapp-stats>) It is
+not the only route in. Patients who cannot use it --- no smartphone, no
+email address, or failing online identity proofing --- fall back on the
+rights in @sec-rights.
+
+== Proxy access
+GP practices can grant #strong[family and carer access], also known as
+proxy access. A parent, family member or carer "may be able to add
+someone to your NHS App" to order prescriptions, book appointments or
+view all or part of the GP health record, but "you and the other
+person need to be registered at the same GP surgery".
+#cite(<nhsuk-proxy-access>, <nhsuk-carer-access>) Like the rest of digital access, proxy
+access is arranged practice by practice; there is no equivalent for
+trust records.
+
+== The GP record
+#datatable("data/nhsapp.csv", (25%, 75%),
+  caption: [Sections of the GP record visible in the NHS App. #cite(<gp-records-app>)])
+
+Access covers entries added since the practice switched the feature on,
+not the historic record. NHS England Digital states that this applies to
+"future (prospective) record entries and not historic data", and
+practices choose what patients can see and how far back they can see it.
+#cite(<gp-records-app>) A patient who wants more requests the detailed
+coded record, which the practice also controls, down to the date range and
+the level of detail. #cite(<nhsapp-tech-spec>)
+
+The record comes from the practice's clinical system, EMIS Web or
+SystmOne (@sec-systems). The App reads it through #strong[IM1], the
+supplier's own interface into that system (@sec-pipes). There is no
+single national endpoint: each supplier publishes its own, a consumer
+pairs with each separately, and each practice authorises the pairing
+locally, which is why access is arranged practice by practice. Practices
+on Medicus are served through the GP Connect Patient Facing APIs
+instead. #cite(<nhsapp-tech-spec>, <gpconnect-pfs>, <im1-standards>,
+<nhse-medicus>)
+
+== Hospital data
+#datatable("data/hospital.csv", (20%, 38%, 19%, 23%),
+  caption: [Hospital and specialist data available in the App, and where
+  the copy sits. #cite(<nhsapp-documents>, <nhsapp-appointments>,
+  <pca-how>, <icb-westnorthlondon>, <glos-portal>)])
+
+Appointments and referrals come from the e-Referral Service (e-RS) and
+the Patient Care Aggregator (@sec-plumbing). Waiting-list positions and
+estimated waits come from a national store built from trusts' statutory
+returns, so those are a copy rather than a query. Letters and
+questionnaires are a flag and a link: the App opens the trust's portal,
+where the letter sits. The hospital's record itself never appears in the
+App.
+#cite(<pca-how>, <wayfinder-spec>, <nhsapp-documents>)
+
+== Use cases and patterns <sec-app-sources>
+#datatable("data/appsources.csv", (17%, 27%, 13%, 11%, 32%),
+  caption: [Use cases in the NHS App, with the pattern each one follows and
+  whether it reads or writes. #cite(<nhsapp-tech-spec>, <nhsapp-documents>,
+  <pca-how>)])
+
+#tablenote[The slots come from the aggregator. The booking itself is a
+  write: IM1's Patient suite carries booking as well as repeat requests and
+  document filing. #cite(<im1-standards>)]
+
+NHS England's specification lists three integration patterns for the
+App's twenty-odd integrations. This note splits the API pattern by which
+organisation holds the interface, which gives five patterns, drawn in
+@fig-patterns on #ref(<fig-patterns>, form: "page").
+
+- #strong[National API.] The App calls the NHS API platform, which calls
+  the producer, with the NHS login ID token as the claim, and formats the
+  answer for the screen.
+- #strong[Supplier interface.] The GP record, its documents and test
+  results, and the repeat request go through IM1 to the practice's system,
+  with the NHS login credentials handed over.
+- #strong[Aggregator.] The Patient Care Aggregator asks the e-Referral
+  Service and the trust's booking system, merges the answers and keeps none
+  of them.
+- #strong[Embedded web application.] The App frames another
+  organisation's site and signs the patient in once through NHS login. The
+  data never passes through the App.
+- #strong[Link out.] The App opens a browser window.
+
+Most screens are the last two kinds. Health information, service search,
+111, online consultation, vaccination booking, the national data
+opt-out, Be Part of Research, the proxy-application pilot and the
+Digital Health Check are other people's web pages, embedded or opened in
+a browser. Only the first three patterns put NHS data on a screen the
+App controls.
+
+The SCR and NCRS are clinician-facing and have no patient route, so a
+medication list in the App came from the practice's system rather than
+from the national summary. The Federated Data Platform appears only as a
+destination. The App sends anonymised analytics to it.
+#cite(<nhsapp-tech-spec>)
+
+#figure(fig-app, caption: [Patterns of exchange between the NHS App and
+  the organisations behind it.]) <fig-patterns>
+
+== App architecture <sec-app-built>
+NHS England runs the App as one of the National Digital Channels.
+#cite(<nhsapp-tech-spec>) The Department of Health and Social Care
+announced the App in July 2018. NHS Digital and NHS England developed it,
+and Kainos worked on design and delivery from 2017, through the beta and
+after launch. #cite(<dhhs-nhsapp-2018>, <kainos-nhsapp>)
+
+The iOS and Android apps are native shells around a web application. The
+web layer holds the business logic, and the native shell supplies
+biometrics, notifications, file storage, the calendar, and the camera
+used at registration. The same web layer serves a browser, so the App
+runs on a desktop, with some features mobile only.
+#cite(<nhsapp-tech-spec>)
+
+The service runs on Microsoft Azure in two UK regions, mostly on Azure
+Kubernetes Service, with serverless components for the rest. Traffic
+arrives through Akamai and a Kona web application firewall, and Azure
+Traffic Manager. Capacity is added and removed as load changes.
+#cite(<nhsapp-tech-spec>)
+
+Login hands off to NHS login over OAuth. #cite(<nhsapp-tech-spec>)
+Registration checks a passport or driving licence and a liveness test
+through iProov. Accounts are proofed to p0, p5 or p9. p5 proves identity
+from answers to questions; p9 proves it by matching the person to the
+photo on their document. The App accepts
+p5 and p9, and calls IM1 to check GP linkage details, which lifts an
+account to p9. #cite(<nhsapp-tech-spec>)
+
+NHS England counts three integration patterns: API, responsive web and
+link out. #cite(<nhsapp-tech-spec>) The matrix in @sec-app-sources splits
+the API pattern by which organisation holds the interface. Most APIs are reached through the NHS
+API management platform, which handles authentication with NHS login,
+and third-party services send messages through the NHS App API, which is
+how NHS Notify reaches the App. #cite(<nhsapp-tech-spec>, <nhsapp-api>)
+
+== Limits of the App <sec-app-limits>
+#strong[Hospital records.] The App does not show them. A letter or a
+questionnaire appears only when the trust publishes it, and then as a link
+to the trust's portal; the document stays there.
+#cite(<nhsapp-documents>, <nhse-epr-integration>)
+
+#strong[The older GP record.] The App shows entries added after the
+practice switched access on. It shows nothing from before that date unless the
+patient asks for the detailed coded record; the practice then sets what it
+contains.
+#cite(<gp-records-app>, <nhsapp-tech-spec>)
+
+#strong[Mental health records.] A mental health trust joins the App the
+same way an acute trust does. Of the 149 trusts live with some feature in
+April 2026, 14 were mental health trusts.
+#cite(<nhsapp-ra-newsletter-apr26>)
+
+#strong[Prescription tracking.] 3,376 pharmacy sites were live with the
+national tracking service in October 2026, 32% of the total. The rest had
+no tracking. #cite(<nhsapp-stats-oct26>)
+
+#strong[Vaccination booking.] The App stopped taking COVID-19 and flu
+vaccination bookings in September 2026. NHS England has published no
+reason. #cite(<nhsapp-release-notes>)
+
+== Release history <sec-app-history>
+The App was in private beta by September 2018 and in the Apple and
+Google stores in December 2018. #cite(<kainos-nhsapp>) NHS England began
+the public rollout on 23 January 2019, with most practices live between
+April and June and all of them by 1 July 2019.
+#cite(<nhse-app-rollout>)
+
+By December 2023, its fifth anniversary, 33.6 million people had
+registered, and 25.8 million logged in in November 2023.
+#cite(<nhse-app-five-years>)
+
+NHS England's release notes list 113 releases between 10 January 2023,
+version 2.26, and 7 December 2026, version 4.88. Thirty-seven of them fall
+in 2026, about one a week. Most fix bugs, change wording, or widen accessibility; features
+arrive between them. #cite(<nhsapp-release-notes>)
+
+In October 2026 the App had 39.6 million registered users, 101.8 million
+login sessions, and 8.0 million repeat prescription orders.
+#cite(<nhsapp-stats-oct26>)
 
 = The devolved nations <sec-nations>
 The counts above are England's. The other three nations answer the same
