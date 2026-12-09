@@ -471,14 +471,6 @@ here. Each step gives the id of the system at each end, so a reader can
 trace it on the map at @fig-plumbing on
 #ref(<fig-plumbing>, form: "page").
 
-#block(above: 6pt, below: 8pt)[
-  #set text(size: 8.5pt)
-  Node classes, marked as on the map:
-  #node-key()
-  Where the source reads #emph[inferred], no single source states that step,
-  and the sentence under the table says what the step is based on.
-]
-
 == Registering at a practice
 A patient joins a practice so that one practice holds the record of their
 care. The practice creates that record in its own system, so that it can

@@ -1,4 +1,4 @@
-#import "figs/palette.typ": node-class, class-code, class-swatch
+#import "figs/palette.typ": node-class, class-swatch
 
 // Formatting for the NHS patient-record research note.
 // Content lives in main.typ; bibliography in refs.yml; large tables in data/.
@@ -257,22 +257,6 @@
 }
 
 // The class key, one line: the letter in its colour, then the class.
-#let node-key() = {
-  // One grid row: mark, class, mark, class. The gutter between a mark and its
-  // class is narrow and the gutter between classes wide, so the pairs read as
-  // pairs. Two grids would break the line between them.
-  let cells = ()
-  let gutters = ()
-  for (i, (cls, code)) in class-code.pairs().enumerate() {
-    cells.push(class-swatch(cls, w: 9pt, h: 6.5pt))
-    cells.push(text(size: 8.5pt)[#cls])
-    if i < class-code.len() - 1 {
-      gutters.push(4pt)
-      gutters.push(16pt)
-    }
-  }
-  grid(columns: (auto,) * (class-code.len() * 2), column-gutter: gutters, align: horizon, ..cells)
-}
 
 
 // One row per step: the number, where it starts, where it goes, what passes,

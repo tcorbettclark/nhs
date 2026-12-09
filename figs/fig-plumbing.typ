@@ -3,7 +3,7 @@
 // Node ids and names come from data/nodes.csv, so the figure, the tables in
 // Routine activities and the check that compares them read one source.
 #import "@preview/diagraph:0.3.8": render
-#import "palette.typ": node-class, class-code, class-swatch
+#import "palette.typ": node-class, class-swatch
 
 #let nodes = csv("../data/nodes.csv").slice(1).map(r => (
   id: r.at(0),

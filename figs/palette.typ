@@ -17,16 +17,6 @@
   transaction: (fill: "#e8d9b8", font: "black", pen: "0.5", dash: false, thick: 0.4pt),
 )
 
-// The letter in the id. Transaction takes X because transfer has T, and the
-// glossary's two-letter codes are not needed here: six classes, six letters.
-#let class-code = (
-  store: "S",
-  copy: "C",
-  index: "I",
-  transfer: "T",
-  portal: "P",
-  transaction: "X",
-)
 
 // The class as a mark: the fill, the border weight and the dash the drawing
 // gives it. The figure key, the node key above the activities and every cell
