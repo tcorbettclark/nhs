@@ -235,24 +235,6 @@ only work at a regional level and do not connect nationally, and they do
 not give patients direct access to their own information".
 #cite(<spr-factsheet>)
 
-= Outages and ransomware attacks
-Three incidents took a hosted service offline for the organisations that
-used it:
-
-- In August 2022, ransomware at Advanced --- whose products include the
-  CareNotes EPR in @sec-epr-table --- took hosted NHS software offline,
-  including 111, and data was stolen. #cite(<cw-advanced>)
-- In June 2024, ransomware at Synnovis, a pathology provider co-owned
-  by Guy's and St Thomas' and King's College Hospital trusts, disrupted
-  blood testing across south-east London and postponed thousands of
-  appointments and procedures across the affected trusts.
-  #cite(<nhsengland-synnovis>)
-- On 4 November 2024, an EMIS outage left practices on a system used at
-  "more than half of practices across the country" unable to see records
-  or book appointments; one GP described "a recurrent issue, with the
-  EMIS system going down four or five times in 2024".
-  #cite(<gponline-emis-outage>)
-
 = Stores, copies, indexes, transfers, portals and transactions <sec-plumbing>
 #strong[System responsibilities:] a store holds the record, a copy
 holds some of it nationally, an index knows where it is, a transfer
@@ -1026,6 +1008,24 @@ aggregation and sharing, and has done since before either national
 programme existed. It cannot reach the records of organisations that
 have not bought in. Coverage remains trust by trust and practice by
 practice.
+
+= Outages and ransomware attacks
+Three incidents took a hosted service offline for the organisations that
+used it:
+
+- In August 2022, ransomware at Advanced --- whose products include the
+  CareNotes EPR in @sec-epr-table --- took hosted NHS software offline,
+  including 111, and data was stolen. #cite(<cw-advanced>)
+- In June 2024, ransomware at Synnovis, a pathology provider co-owned
+  by Guy's and St Thomas' and King's College Hospital trusts, disrupted
+  blood testing across south-east London and postponed thousands of
+  appointments and procedures across the affected trusts.
+  #cite(<nhsengland-synnovis>)
+- On 4 November 2024, an EMIS outage left practices on a system used at
+  "more than half of practices across the country" unable to see records
+  or book appointments; one GP described "a recurrent issue, with the
+  EMIS system going down four or five times in 2024".
+  #cite(<gponline-emis-outage>)
 
 = Summary
 England keeps a patient's records in several places. About 6,215 GP
