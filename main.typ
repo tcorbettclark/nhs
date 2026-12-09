@@ -234,8 +234,8 @@ access to their own information". #cite(<spr-factsheet>,
 <fhi-epr-snapshot>)
 
 = Outages and ransomware attacks
-Three incidents each took a hosted service offline for the organisations
-using it.
+Three incidents took a hosted service offline for the organisations that
+used it.
 
 - In August 2022, ransomware at Advanced --- whose products include the
   CareNotes EPR in @sec-epr-table --- took hosted NHS software offline,
@@ -815,9 +815,9 @@ Patient Record (SPR).
 #cite(<spr-factsheet>)
 
 = The devolved nations <sec-nations>
-The counts above are England's. The other three nations answer the same
-fragmentation differently, at a scale where "every practice" and "every
-trust" are hundreds of organisations rather than thousands.
+The systems and counts in @sec-systems describe England. The other three
+nations hold their records differently, at a scale where "every practice"
+and "every trust" are hundreds of organisations rather than thousands.
 
 #datatable("data/nations.csv", (11%, 10%, 11%, 23%, 23%, 22%),
   caption: [Patient-record arrangements by nation, December 2026.
