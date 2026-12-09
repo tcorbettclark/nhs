@@ -1010,8 +1010,7 @@ have not bought in. Coverage remains trust by trust and practice by
 practice.
 
 = Outages and ransomware attacks
-Three incidents took a hosted service offline for the organisations that
-used it:
+Three incidents took a hosted service offline:
 
 - In August 2022, ransomware at Advanced --- whose products include the
   CareNotes EPR in @sec-epr-table --- took hosted NHS software offline,
