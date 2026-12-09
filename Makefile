@@ -22,6 +22,20 @@ review-check:
 review-status:
 	python3 tools/review_status.py
 
+# Apply the adjudicator's patch list, one asserted anchor at a time.
+# Dry run first: the anchor is verbatim, and a stale one is refused.
+review-apply:
+	python3 tools/apply_findings.py --dry-run
+	python3 tools/apply_findings.py
+
+# Check every quotation in the patch list against the page it came from.
+review-quotes:
+	python3 tools/verify_quotes.py
+
+# The review is scratch: the note is the master. Delete it when applied.
+review-clean:
+	rm -rf review/report-*.md review/*-report*.md review/*-remaining*.md review/findings.yml review/streams
+
 # Draft figures, one PDF each, for review before any is added to the note.
 FIGS := $(filter-out figs/lib.typ, $(wildcard figs/*.typ))
 
@@ -40,4 +54,4 @@ preview: $(PDF)
 clean:
 	rm -f nhs_*.pdf data.pdf
 
-.PHONY: check review-check review-status figs watch preview clean
+.PHONY: check review-check review-status review-apply review-quotes review-clean figs watch preview clean

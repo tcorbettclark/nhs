@@ -44,7 +44,8 @@ Each agent has a narrow scope, chosen so that two streams never audit the same c
 | `review-prose` | The whole document against `VOICE.md` for prose and `AGENTS.md` for citations, formatting, initialisms | every CSV cell and figure caption | flash |
 | `review-consistency` | The document against itself: repeated numbers, cross-references, tables against prose, figures against prose, Summary against body, terminology drift | all | glm |
 | `review-figures` | Render every figure, look at it, check the drawing conventions and agreement with the prose | all figures | flash |
-| `review-adjudicator` | Read every stream report; de-duplicate; check each Critical and each disagreement between streams against the source; grade; write the two output files | the reports | glm |
+| `review-adjudicator` | Read every stream report; de-duplicate; check each high-priority finding and each disagreement between streams against the source; sort findings into mechanical, judgement and source; write the report and the patch list | the reports | glm |
+| `review-diff` | Optional, after applying: read the diff and the patch list, and check each finding was applied as intended and none introduced a fault | the diff | flash |
 
 What the set covers between them: every cited claim, every reference, the prose rules, the glossary, consistency, and the figures. What it does not cover, and cannot: a claim whose source does not exist, and a judgement about what the note should argue.
 
@@ -68,7 +69,7 @@ Two phases. The first costs most and can be spread over several sessions; the se
 0. **Preconditions.** Working tree understood (`git status`), `make check`, `make review-check` and `typst compile main.typ` pass, and the PDF builds. `review-check` fails when a top-level section is in no stream's scope or a stream names a label the note no longer has. `mkdir -p review/streams` so the audit trail has a home. If the note does not build, fix that first; the streams read the source, but the figures stream needs to compile them.
 1. **Baseline.** The parent runs `make check`, `typst compile main.typ /tmp/base.pdf` and notes the page count. Both must exit clean before a review is worth the tokens.
 2. **Choose the set.** `make review-status` lists each stream as current, stale, failed or missing, and prints the launch calls for the ones that need running. Run them all on a first review, and a subset afterwards (section 5). Run the listed calls in one turn, `async` (the default), one call each. They are independent, so they run together.
-3. **Wait.** The harness wakes the session as each finish. Do not poll, do not sleep, do not call a wait tool for native children.
+3. **Wait.** The harness wakes the session as each finish. Do not poll, do not sleep, do not call a wait tool for native children. Each stream was told to use best endeavours: two attempts per source, then record what was tried, mark the claim unverified and move on.
 4. **Record what came back.** `make review-status` again. A stream that failed says so and is not silently rerun; a stream that is current is kept. Stop here unless the synthesis is wanted now.
 
 ### B. Synthesis
@@ -77,8 +78,10 @@ Two phases. The first costs most and can be spread over several sessions; the se
 6. **Parent verification, at string level.** For every Critical finding, fetch the cited source and check that the quoted words occur in it, character for character. This is a grep, not a re-reading: the adjudicator has already judged support, and a third semantic pass adds nothing. What a grep adds is the failure a model makes and a string match cannot — a quotation from a different page of the same document, or the right words under the wrong publisher. Where a host blocks curl, confirm the fact from two independent sources rather than accepting the stream's quotation.
 7. **Check the two files.** The adjudicator writes both. Confirm they are in `review/` rather than the session's artifact directory, that the remaining-items file is not a duplicate of the report, and that every Critical from a stream appears somewhere.
 8. **Stop and present.** No edit to the note until the author has read the report. This is the rule for the whole repository, not just this note.
-9. **Apply in batches** when the author decides: one batch per section or theme, `make check` and `typst compile` after each, and record each decision in the remaining-items file.
-10. **Figures last.** A figure change needs a render and a look, not a text check.
+9. **Apply from the patch list.** Once the author has decided, `make review-apply` applies every `mechanical` finding whose anchor is still verbatim and unique, running `make check`, `make review-check` and `typst compile` after each; anything whose anchor has moved is reported, never guessed. `make review-quotes` checks each quotation against its page. Apply `judgement` findings one at a time, in the author's words.
+10. **Check the application, optionally.** `make review-diff` runs one cheap stream over the diff: does each finding land as intended, and did any fix introduce a fault. Do it when the batch was large; skip it when it was three edits.
+11. **Figures last.** A figure change needs a render and a look, not a text check.
+12. **Delete the review.** `make review-clean` when everything is applied. The review is scratch; the note is the master. What must survive is the note, the commits that carry it, and anything the author still has to decide, which belongs in the remaining-items file until it is closed.
 
 ## 4. Launch recipe
 
@@ -96,6 +99,14 @@ subagent({
 
 The `output` path is absolute on purpose. A relative path is routed into the session's artifact directory instead of the repository, so the reports never reach `review/`.
 
+Before each call, record the revision the stream is reviewing, so a report cannot look current after the note has moved:
+
+```text
+git rev-parse --short HEAD > review/streams/rights.rev
+```
+
+`review-status` compares that file with `HEAD` and marks the report stale when they differ, which no timestamp can do.
+
 The eleven streams, with the label and the path each writes under the repository root. Prefix each `output` with the repository root, as in the call above.
 
 | `agent` | `label` | `output` |
@@ -112,7 +123,7 @@ The eleven streams, with the label and the path each writes under the repository
 | `review-consistency` | Review consistency stream | `review/streams/consistency.md` |
 | `review-figures` | Review figures stream | `review/streams/figures.md` |
 
-Then, after the streams, one call, with every report path named in the task and both files bound as output:
+Then, after the streams, one call, with every report path named in the task, the patch list path, and the report bound as output:
 
 ```text
 subagent({
@@ -120,11 +131,11 @@ subagent({
   cwd: "/Users/tcorbettclark/Projects/nhs",
   label: "Adjudicate review",
   output: "/Users/tcorbettclark/Projects/nhs/review/<YYYY-MM-DD>-report.md",
-  task: "Consolidate <the absolute path of every current report, one per line, as review-status prints them>. Not run in this review, record as not reviewed: <the streams left out>. Write the remaining-items file to /Users/tcorbettclark/Projects/nhs/review/<YYYY-MM-DD>-remaining.md."
+  task: "Consolidate <the absolute path of every current report, one per line, as review-status prints them>. Not run in this review, record as not reviewed: <the streams left out>. Write the patch list to /Users/tcorbettclark/Projects/nhs/review/findings.yml and the remaining-items file to /Users/tcorbettclark/Projects/nhs/review/<YYYY-MM-DD>-remaining.md."
 })
 ```
 
-The `task` is deliberately short. Scope, method and output format live in the agent file, so a run is reproducible and two runs are comparable. The adjudicator needs the remaining-items path in the task because only one file can be bound as `output:`, and it needs the streams left out named, because it cannot tell a stream that was not run from one that was forgotten. `make review-status` prints this call with both lists filled in.
+The `task` is deliberately short. Scope, method and output format live in the agent file, so a run is reproducible and two runs are comparable. The adjudicator needs the two paths in the task because only one file can be bound as `output:`, and it needs the streams left out named, because it cannot tell a stream that was not run from one that was forgotten. `make review-status` prints this call with both lists filled in.
 
 ## 5. Partial runs
 
@@ -182,8 +193,9 @@ Plain English works if it names streams: "run the review, skip nations and figur
 
 ## 6. Output conventions
 
-- Stream reports: `review/streams/<stream>.md`, one per stream, overwritten by the next run of that stream. Adjudicated report: `review/<YYYY-MM-DD>-report.md`, and `-2`, `-3` for a second synthesis the same day, so an earlier one is never overwritten. Open items: the matching `-remaining` file.
-- The `review/` directory is untracked and gitignored, so it does not clutter `git status`. Keep the reports for the life of the note; they are the audit trail.
+- Stream reports: `review/streams/<stream>.md`, one per stream, overwritten by the next run of that stream, with `review/streams/<stream>.rev` holding the commit it was written at. Adjudicated report: `review/<YYYY-MM-DD>-report.md`, and `-2`, `-3` for a second synthesis the same day, so an earlier one is never overwritten. Open items: the matching `-remaining` file. Patch list: `review/findings.yml`.
+- `findings.yml` is a list, one entry per finding: `id`, `kind` (mechanical, judgement, source), `priority`, `file`, `anchor`, `replacement`, `verdict`, and `quote` with `url` where the finding rests on a quotation. `tools/apply_findings.py` reads it and refuses an anchor that is not unique.
+- The `review/` directory is untracked and gitignored, so it does not clutter `git status`. It is scratch: `make review-clean` deletes it once the findings are applied. The note and the commits are the record; a report that describes a note which no longer exists is not.
 - An `output:` path on the launch is a top-level field of the call, not a member of `options`.
 - Findings carry a severity: **Critical** (a reader would notice, or the claim is wrong), **Major** (weak, stale or inconsistent), **Minor** (wording). Each is marked **fix**, **consider** or **note**.
 
@@ -195,7 +207,7 @@ Four verdicts, and no others. **Supported**: the source states it, and the repor
 
 Quotations are checked character by character, including the source's own punctuation. Numbers, dates and the publishing organisation are checked against what the prose says. Where a count is derived, the arithmetic is shown. Where two publications of different dates differ slightly, the difference is noted once as time-sensitive and not chased.
 
-## 8. Pitfalls recorded while setting up (December 2026)
+## 8. Pitfalls recorded in the first two runs (December 2026)
 
 - **A child session does not inherit the web tools.** Tools registered by an extension are available to a child only if the agent loads that extension. Every agent that needs the web lists `extensions: npm:pi-ollama-cloud` and the two tool names. Without it, the child can read the repository and nothing else. The built-in `evidence-auditor` role has this problem in this setup, which is why the streams define their own agents.
 - **A scripted workflow is the fragile path.** Direct calls, one per stream, failed less and reported better. If a workflow is wanted, the script must be passed as one fenced `js workflow` block in the same turn as the call, or as `options.script`.
@@ -207,6 +219,10 @@ Quotations are checked character by character, including the source's own punctu
 - **Only one file can be bound as `output:`.** The launcher writes that file and says so in the child's task. A second deliverable, such as the remaining-items list, needs its path in the task text, and the child needs the `write` tool to produce it.
 - **Section names drift.** A stream's scope is written in headings, so a rename in `main.typ` silently empties a stream. Before a run, check every heading named in an agent file still exists, and that every top-level section is claimed by exactly one stream. The setup check found `Outages and ransomware attacks` claimed by none and two scopes naming headings that had been renamed.
 - **The repository `AGENTS.md` is inherited**, so the streams already know the house rules. Do not paste them into the task as well.
+- **A stream that chases one host can run three times as long as the rest.** Nations spent 29 minutes on blocked downloads while the others finished in 10. Every stream now carries a best-endeavours instruction: two attempts per source, then record what was tried, mark the claim unverified and move on. A report that says what it could not check is worth more than a complete one that arrives last.
+- **Editing an agent file mid-run changes nothing for the run in flight**, and the report written afterwards still looks current. Freeze the definitions for the duration; if one must change, rerun that stream rather than marking it stale afterwards.
+- **Line numbers rot within a commit.** Reports that cite `main.typ:123` are unusable after the first batch of fixes. The patch list's verbatim anchor is what survives: it either matches once, or the finding is stale.
+- **The citation style prints no date for a `type: Web` entry.** Dates on those keys are maintenance metadata, not text. Retable an entry as `Article` or `Report` when its date should show.
 
 ## 9. Definition of done
 
@@ -216,8 +232,10 @@ Quotations are checked character by character, including the source's own punctu
 - [ ] Every Critical finding has been checked against its source by the parent.
 - [ ] Figures were rendered and looked at.
 - [ ] A synthesis exists, and no current stream report is newer than it.
+- [ ] `review/findings.yml` exists, every finding in the report has an entry, and every anchor was applied or is recorded as unapplied.
 - [ ] `review/YYYY-MM-DD-report.md` and its `-remaining` file exist, and the report's `## Not reviewed` list matches the streams without a report.
 - [ ] The author has seen the report and decided what to apply.
+- [ ] When everything is applied, `make review-clean` has deleted `review/`.
 
 ## 10. Changing the set
 

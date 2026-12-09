@@ -31,8 +31,12 @@ def main() -> int:
     labels = set(re.findall(r"<(sec-[a-z0-9-]+)>", text))
     figures = {path.stem for path in (ROOT / "figs").glob("fig-*.typ")}
 
+    # The synthesis and the optional diff check audit reports, not sections.
+    not_streams = {"review-adjudicator", "review-diff"}
     agents = {}
     for path in sorted(AGENTS.glob("review-*.md")):
+        if path.stem in not_streams:
+            continue
         body = path.read_text(encoding="utf-8")
         scope = body.split("---", 2)[-1]
         agents[path.stem] = scope

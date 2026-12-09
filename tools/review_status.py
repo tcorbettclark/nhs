@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Report the state of the review streams and print the calls still needed.
 
-A stream's report is *current* when it was written after the newest source file
-it reads. It is *stale* when the note changed underneath it, *missing* when it
+A stream's report is *current* when it was written at the revision the note is
+now at, and after the newest source file it reads. The revision is read from
+`review/streams/<stream>.rev`, which the launcher writes before it starts a
+stream; without one the timestamp decides, as it always did. It is *stale* when the note changed underneath it, *missing* when it
 was never run, and *failed* when the report holds the launcher's failure text.
 
 Usage:
@@ -24,6 +26,7 @@ that list, marked with their date; without it they are recorded as not reviewed.
 """
 
 import argparse
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -43,9 +46,25 @@ def source_files():
 
 
 def streams():
+    # The synthesis and the optional diff check are not section streams: they
+    # read reports or a diff, not the note.
+    not_streams = {"review-adjudicator", "review-diff"}
     return sorted(
-        path.stem for path in AGENTS.glob("review-*.md") if path.stem != "review-adjudicator"
+        path.stem for path in AGENTS.glob("review-*.md") if path.stem not in not_streams
     )
+
+
+def head_rev():
+    result = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                            capture_output=True, text=True)
+    return result.stdout.strip() or None
+
+
+def report_rev(name):
+    rev_file = STREAMS / f"{name.replace('review-', '')}.rev"
+    if not rev_file.exists():
+        return None
+    return rev_file.read_text().strip() or None
 
 
 def newest_for(name):
@@ -65,6 +84,9 @@ def state(name, newest_source):
     text = report.read_text(encoding="utf-8", errors="replace")
     if FAILURE in text[:400]:
         return "failed", report, report.stat().st_mtime
+    rev, head = report_rev(name), head_rev()
+    if rev and head and rev != head:
+        return "stale", report, report.stat().st_mtime
     if report.stat().st_mtime < newest_source:
         return "stale", report, report.stat().st_mtime
     return "current", report, report.stat().st_mtime
@@ -169,13 +191,14 @@ def main() -> int:
             states[name] = ("stale", states[name][1], states[name][2])
 
     print(f"note changed last in {newest_name} ({datetime.fromtimestamp(newest_source):%Y-%m-%d %H:%M})\n")
-    print(f"{'stream':22} {'report':9}  written")
+    print(f"{'stream':22} {'report':9}  {'at':9}  written")
     rows = []
     for name in selected:
         condition, _, written = states[name]
         when = f"{datetime.fromtimestamp(written):%Y-%m-%d %H:%M}" if written else "-"
+        rev = report_rev(name) or "-"
         rows.append((name, condition))
-        print(f"{name:22} {condition:9}  {when}")
+        print(f"{name:22} {condition:9}  {rev:9}  {when}")
 
     to_run = [name for name, condition in rows if condition != "current"]
     current = [name for name in names if states[name][0] == "current"]

@@ -16,6 +16,12 @@ Read first: AGENTS.md, then the parts of main.typ in your scope, then refs.yml, 
 
 Evidence. You do not check sources; the section streams do. A figure agrees with the prose, the CSV it reads, or the convention in figs/lib.typ; say which, and quote the prose.
 
+Best endeavours. If a source cannot be fetched after two attempts (curl, then the fetch tool),
+record what you tried, mark the claim unverified rather than guessing, and carry on: do not
+stall the stream on one key. Where a page turns out to differ from what you expected, adjust
+the finding to what the page says and note the adjustment. Say in the report what you could
+not check, so the gap is written down rather than left looking reviewed.
+
 House rules. Check the prose in your scope against VOICE.md for every prose rule, and AGENTS.md for citations, formatting, initialisms and mechanics. For each breach give the line, the quoted text, the rule, and a proposed rewrite in the house voice. Do not propose preferences the rules do not require.
 
 Scope discipline. Audit the whole of your scope; a skipped citation wastes the run. Do not chase small numeric differences between publications of different dates; note them once as time-sensitive. Do not report the same fault twice.

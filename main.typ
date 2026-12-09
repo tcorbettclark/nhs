@@ -722,8 +722,9 @@ and on information given in the expectation that it would not be
 disclosed. #cite(<ico-health-info>)
 
 #strong[The Data (Use and Access) Act 2025.] The Act inserted Article
-15(1A) into the UK GDPR, so a search must be "based on a reasonable and
-proportionate search". It added a legal professional privilege exemption
+15(1A) into the UK GDPR, which bounds the duty: the controller must make a
+"reasonable and proportionate search" of the information it holds.
+#cite(<uk-gdpr-art15>) It added a legal professional privilege exemption
 to the law enforcement provisions of the Data Protection Act 2018
 (section 45A); the UK GDPR right of access already excluded privileged
 material under paragraph 19 of Schedule 2 to that Act. #cite(<duaa-s78>,
@@ -827,7 +828,9 @@ nations and the Isle of Man hold their records differently: each keeps
 them in a few hundred practices and a few dozen trusts or health boards.
 
 #datatable("data/nations.csv", (11%, 10%, 11%, 23%, 23%, 22%),
-  caption: [Patient-record arrangements by nation, December 2026. The
+  caption: [Patient-record arrangements in the four nations of the United
+  Kingdom, December 2026. The Isle of Man is described at the end of the
+  section. The
   populations are Office for National Statistics mid-2025 estimates;
   practice counts from each nation's own
   source; @sec-systems gives 6,215 practices and the trust EPR instances, and
@@ -844,10 +847,11 @@ and was bought by OneAdvanced.
 #cite(<phs-gp-lists>, <bbc-scotland-vision3>, <dhn-vision-scotland>)
 Practices have been migrating to Vision 3 since August 2025; four health
 boards had fully moved and about 67% of practices were on it by December
-2026. GPs described the system as "not fit for purpose", and one health
-board's FOI response showed Vision "may silently replace the original
-dosage instruction with its default" on a copied methotrexate
-prescription. The British Medical Association (BMA) says it is "extremely concerned by
+2026. Pamela Doran, practice manager at Kenmure Medical Practice in
+Bishopbriggs, said: "We are using a product that is not fit for purpose and
+we have real safety concerns around this." One health board's FOI response
+showed Vision "may silently replace the original dosage instruction with
+its default" on a copied methotrexate prescription. The British Medical Association (BMA) says it is "extremely concerned by
 the level of disruption experienced by some practices". The health
 secretary said the system was performing safely for hundreds of practices
 in Scotland and that reported incidents were falling.
@@ -857,14 +861,13 @@ The
 national programmes the Cabinet Secretary described to Parliament are
 platform- and data-level --- the National Digital Platform, a National
 Clinical Data Store, an Integrated Social Care and Health Record,
-regional clinical portals --- plus national summaries. The Cabinet
-Secretary's letter to Parliament records that community pharmacists "can
-now access the Emergency Care Summary (ECS) and Key Information Summary
-(KIS)", Scotland's analogues of the SCR.
+regional clinical portals --- plus national summaries. The Cabinet Secretary wrote to the Health, Social Care and Sport Committee
+on 17 January 2024 that community pharmacists "can now access the Emergency
+Care Summary (ECS) and Key Information Summary (KIS)", Scotland's analogues of the SCR.
 #cite(<sg-epr-letter>)
 
-MyCare.scot, which the Scottish Government calls the national "digital
-front door", launched for a dermatology cohort in NHS Lanarkshire in December 2025, went nationwide
+MyCare.scot, which Digital Healthcare Scotland calls its "Digital Front
+Door", launched for a dermatology cohort in NHS Lanarkshire in December 2025, went nationwide
 in April 2026 and reached the app stores in June 2026. The first version
 shows medications, allergies and vaccination history, and appointment
 booking is reported to be years away. #cite(<govscot-mycare>,
@@ -913,10 +916,10 @@ allows almost 300,000 people --- around 15% of the adult population --- to
 "view medication, appointments and some test results online". #cite(<doh-ni-encompass>)
 
 == Isle of Man
-The Isle of Man explains the odd geography of the Spine. The island runs
-no separate national platform. Its GPs run EMIS and its patients use the
-NHS App and NHS login, with NHS England Digital's directions recording
-the Isle of Man's access to both. #cite(<govim-emis>, <iom-nhsapp>)
+The Isle of Man sits inside the Spine's geography: NHS England Digital's
+directions record the island's access to the NHS App and NHS login, and its
+GPs run a patient IT system supplied through the Isle of Man Government.
+#cite(<govim-emis>, <iom-nhsapp>)
 
 = National programmes and patient-held records
 Several initiatives address the gap in @sec-rights, where access is owed
@@ -947,7 +950,7 @@ The Bill's fact sheet states that the approach to the SPR will be
 #cite(<spr-factsheet>)
 
 The SPR is to be built on existing EPRs and shared care records rather
-than replacing them, delivered through contracts with several suppliers
+than replacing them, delivered through contracts with multiple suppliers
 and no single supplier dominating. It will be rolled out first along the
 maternity and frailty pathways. #cite(<spr-factsheet>)
 
