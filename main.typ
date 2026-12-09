@@ -34,8 +34,7 @@
       are there?
     + How does data move between them, and where are the copies kept?
     + What is in the NHS App, and where does the data come from?
-    + What rights do patients have to see their data?
-    + What are the obligations of the providers?
+    + What rights do patients have, and what obligations reach the suppliers?
     + What are the relevant standards?
     + What are the differences among the devolved nations?
     + What are the recent and current initiatives?
@@ -44,68 +43,6 @@
     systems are not. England is covered in the most detail.
   ],
 )
-
-= Patients' rights to access their data <sec-rights>
-The right of access is a right to a copy on request. It is held against
-each organisation separately rather than against the NHS as a whole. It
-is subject to exemptions, and it does not amount to continuous digital
-access. #cite(<sar-patients>, <ico-health-info>)
-
-#strong[Legal right.] "You have a legal right to ask for a copy of the
-personal information a health or care organisation holds on you."
-#cite(<sar-patients>)
-
-#strong[Legal basis.] The right derives from the UK General Data
-Protection Regulation (UK GDPR), Article 15, and the Data Protection Act
-2018. #cite(<sar-nhsengland>, <ico-health-info>)
-
-#strong[Practical terms.] Access is in most cases free, must be answered
-within one month of receipt, and can be extended by up to two further
-months for complex requests. #cite(<ico-guide-subject-access>) Since
-5 February 2026 the one-month period has paused while a controller
-awaits clarification of the request. #cite(<duaa-s76>)
-
-#strong[Exemptions.] The Information Commissioner's Office (ICO)
-recognises an exemption where disclosure "would likely cause serious
-harm to the physical or mental health of any person". This is the
-#strong[serious harm test], available only to health professionals or to
-those under their direction. There are further rules on third-party
-information such as family members, on information processed by a court,
-and on information given in the expectation that it would not be
-disclosed. #cite(<ico-health-info>)
-
-#strong[The Data (Use and Access) Act 2025.] The Act inserted Article
-15(1A) into the UK GDPR, so a search must be "based on a reasonable and
-proportionate search". It added a legal professional privilege exemption
-to the law enforcement provisions of the Data Protection Act 2018
-(section 45A); the UK GDPR right of access already excluded privileged
-material under paragraph 19 of Schedule 2 to that Act. #cite(<duaa-s78>,
-<duaa-s79>, <dpa-sch2-p19>)
-
-#strong[Other rights.] Access is Article 15 of UK GDPR. The remaining
-individual rights --- rectification of inaccurate data (Article 16),
-erasure (Article 17), restriction (Article 18), portability (Article 20)
-and objection (Article 21) --- are owed by the same controllers.
-#cite(<ico-individual-rights>) A patient corrects an error by identifying
-which system holds it and asking that organisation, not "the NHS". The
-rights regime matches the fragmented storage described in @sec-systems.
-
-== Automatic online access
-GP practices must give patients online access to new record information
-under #strong[regulation 71ZA] of the National Health Service (General
-Medical Services Contracts) Regulations 2015, inserted in 2020 and
-substituted in 2023. #cite(<reg71za-legislation>, <si-2023-449>,
-<nhsengland-online-access>)
-
-Historic GP entries are not covered, and a patient obtains them with a
-subject access request. #cite(<nhsengland-online-access>,
-<nhsdigital-nhsapp-access>)
-
-Each trust decides which parts of a record to show (@sec-app).
-
-The House of Commons Library describes the position as legal rights plus
-"plans to improve data sharing in the NHS in England", not yet
-implemented. #cite(<commons-sn07103>)
 
 = Major systems holding patient data today <sec-systems>
 == The NPfIT inheritance
@@ -745,6 +682,138 @@ In October 2026 the App had 39.6 million registered users, 101.8 million
 login sessions, and 8.0 million repeat prescription orders.
 #cite(<nhsapp-stats-oct26>)
 
+= Patients' rights and supplier obligations <sec-rights>
+The right of access is a right to a copy on request. It is held against
+each organisation separately rather than against the NHS as a whole. It
+is subject to exemptions, and it does not amount to continuous digital
+access. #cite(<sar-patients>, <ico-health-info>)
+
+#strong[Legal right.] "You have a legal right to ask for a copy of the
+personal information a health or care organisation holds on you."
+#cite(<sar-patients>)
+
+#strong[Legal basis.] The right derives from the UK General Data
+Protection Regulation (UK GDPR), Article 15, and the Data Protection Act
+2018. #cite(<sar-nhsengland>, <ico-health-info>)
+
+#strong[Practical terms.] Access is in most cases free, must be answered
+within one month of receipt, and can be extended by up to two further
+months for complex requests. #cite(<ico-guide-subject-access>) Since
+5 February 2026 the one-month period has paused while a controller
+awaits clarification of the request. #cite(<duaa-s76>)
+
+#strong[Exemptions.] The Information Commissioner's Office (ICO)
+recognises an exemption where disclosure "would likely cause serious
+harm to the physical or mental health of any person". This is the
+#strong[serious harm test], available only to health professionals or to
+those under their direction. There are further rules on third-party
+information such as family members, on information processed by a court,
+and on information given in the expectation that it would not be
+disclosed. #cite(<ico-health-info>)
+
+#strong[The Data (Use and Access) Act 2025.] The Act inserted Article
+15(1A) into the UK GDPR, so a search must be "based on a reasonable and
+proportionate search". It added a legal professional privilege exemption
+to the law enforcement provisions of the Data Protection Act 2018
+(section 45A); the UK GDPR right of access already excluded privileged
+material under paragraph 19 of Schedule 2 to that Act. #cite(<duaa-s78>,
+<duaa-s79>, <dpa-sch2-p19>)
+
+#strong[Other rights.] Access is Article 15 of UK GDPR. The remaining
+individual rights --- rectification of inaccurate data (Article 16),
+erasure (Article 17), restriction (Article 18), portability (Article 20)
+and objection (Article 21) --- are owed by the same controllers.
+#cite(<ico-individual-rights>) A patient corrects an error by identifying
+which system holds it and asking that organisation, not "the NHS". The
+rights regime matches the fragmented storage described in @sec-systems.
+
+== Automatic online access
+GP practices must give patients online access to new record information
+under #strong[regulation 71ZA] of the National Health Service (General
+Medical Services Contracts) Regulations 2015, inserted in 2020 and
+substituted in 2023. #cite(<reg71za-legislation>, <si-2023-449>,
+<nhsengland-online-access>)
+
+Historic GP entries are not covered, and a patient obtains them with a
+subject access request. #cite(<nhsengland-online-access>,
+<nhsdigital-nhsapp-access>)
+
+Each trust decides which parts of a record to show (@sec-app).
+
+The House of Commons Library describes the position as legal rights plus
+"plans to improve data sharing in the NHS in England", not yet
+implemented. #cite(<commons-sn07103>)
+
+== Who owes the right
+Patients' rights are owed by the #strong[data controller], the NHS body
+holding the record. Suppliers are typically #strong[processors], and the
+obligations that reach them do so indirectly, through NHS contracts,
+framework terms and mandated information standards.
+
+NHS England publishes guidance on identifying controllers and
+processors because the distinction decides which party owes the right of
+access: a supplier processing data on a trust's instructions is a
+processor. #cite(<nhsdigital-controllers>)
+
+Standard trust--supplier contracts follow this, with "The Trust acts as
+the Data Controller" and the supplier as processor. A patient's Article
+15 request therefore goes to the practice or trust. In the typical
+processor arrangement the supplier owes the patient no freestanding duty
+and is not the one to answer the request, though controller status is
+decided case by case, and a supplier processing data for its own
+purposes would itself be a controller for that processing.
+#cite(<uhnm-dpa>, <nhsdigital-controllers>)
+
+== What reaches suppliers <sec-obligations>
+#datatable("data/obligations.csv", (21%, 14%, 37%, 28%),
+  caption: [Mechanisms that bind technology suppliers, directly or indirectly.
+  #cite(<reg71za-legislation>, <nhsengland-online-access>, <nhsdigital-im1>, <nhsdigital-gpconnect>, <nhs-standard-contract-general>, <nhs-standard-contract-service>, <nhsdigital-dspt>)])
+
+Patient-facing access is a product feature. Each trust decides whether
+to offer it. #cite(<icb-westnorthlondon>, <glos-portal>)
+
+Contractual transparency is contested where suppliers hold
+national-scale data. NHS England published the Palantir FDP contract at
+586 pages long; it "blocks out significant parts of the content,
+including most of the information under the heading 'protection of
+personal data'".
+#cite(<fdp-award>, <dhn-fdp-contract>, <fdp-explainer>)
+
+
+= Patient data standards <sec-standards>
+Many standards are published in a national directory, and several
+carry legal force under section 250 of the Health and Social Care Act
+2012. The binding core for records is #strong[SNOMED CT]
+(Systematized Nomenclature of Medicine Clinical Terms) for clinical
+coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
+Number for identity, #strong[dm+d] for medicines, and the
+#strong[DSPT] (Data Security and Protection Toolkit) for security. @sec-interfaces covers how those standards travel between systems.
+
+NHS England publishes the #strong[NHS Standards Directory], which lists
+standards that "help data work together for users in health and adult
+social care within England". Its roughly 90 topics run from access to
+records and continuity of care through coding, demographics, messaging
+and referrals to security, vaccination and women's health.
+#cite(<standards-directory>)
+
+#datatable("data/standards.csv", (22%, 36%, 42%),
+  caption: [Main standards relating to patient records.
+  #cite(<standards-fhir>, <standards-ukcore>, <dapb4020>, <hl7-fhir-overview>, <nhs-service-standard>, <nhsdigital-info-standards>, <nhsdigital-standards-collections>, <nhsdigital-api-catalogue>, <interopen-fhir-openehr>)])
+
+INTEROPen and the Ripple Foundation state that "Poor interoperability
+between health and social care applications remains a critical barrier
+to the effective digitisation of health and social care. Whilst HL7 FHIR
+is rapidly becoming established as the preferred data exchange standard
+in the UK, a number of NHS organisations and vendors are deploying
+applications built \[on other approaches\]." A 2023 review in
+Future Healthcare Journal records openEHR deployments in London and Wales
+alongside FHIR. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>)
+
+The Health Bill makes "#strong[interoperable by design, so NHS systems
+work seamlessly together]" an explicit requirement for the Single
+Patient Record (SPR).
+#cite(<spr-factsheet>)
+
 = The devolved nations <sec-nations>
 The counts above are England's. The other three nations answer the same
 fragmentation differently, at a scale where "every practice" and "every
@@ -834,75 +903,6 @@ The Isle of Man explains the odd geography of the Spine. The island runs
 no separate national platform. Its GPs run EMIS and its patients use the
 NHS App and NHS login, with NHS England Digital's directions recording
 the Isle of Man's access to both. #cite(<govim-emis>, <iom-nhsapp>)
-
-= Obligations of technology providers <sec-obligations>
-Patients' rights are owed by the #strong[data controller], the NHS body
-holding the record, not by the supplier. Suppliers are typically
-#strong[processors], and the obligations that reach them do so only
-indirectly, through NHS contracts, framework terms and mandated
-information standards.
-
-NHS England publishes guidance on identifying controllers and processors
-because the distinction decides which party owes the right of access.
-#cite(<nhsdigital-controllers>) A supplier processing data on a trust's
-instructions is a processor. #cite(<nhsdigital-controllers>)
-
-Standard trust--supplier contracts follow this, with "The Trust acts as
-the Data Controller" and the supplier as processor. A patient's Article
-15 request therefore goes to the practice or trust. In the typical
-processor arrangement the supplier owes the patient no freestanding duty
-and is not the one to answer the request, though controller status is
-decided case by case, and a supplier processing data for its own
-purposes would itself be a controller for that processing.
-#cite(<uhnm-dpa>, <nhsdigital-controllers>)
-
-#datatable("data/obligations.csv", (21%, 14%, 37%, 28%),
-  caption: [Mechanisms that bind technology suppliers, directly or indirectly.
-  #cite(<reg71za-legislation>, <nhsengland-online-access>, <nhsdigital-im1>, <nhsdigital-gpconnect>, <nhs-standard-contract-general>, <nhs-standard-contract-service>, <nhsdigital-dspt>)])
-
-Patient-facing access is a product feature. Each trust decides whether
-to offer it. #cite(<icb-westnorthlondon>, <glos-portal>)
-
-Contractual transparency is contested where suppliers hold
-national-scale data. NHS England published the Palantir FDP contract at
-586 pages long; it "blocks out significant parts of the content,
-including most of the information under the heading 'protection of
-personal data'".
-#cite(<fdp-award>, <dhn-fdp-contract>, <fdp-explainer>)
-
-= Patient data standards <sec-standards>
-Many standards are published in a national directory, and several
-carry legal force under section 250 of the Health and Social Care Act
-2012. The binding core for records is #strong[SNOMED CT]
-(Systematized Nomenclature of Medicine Clinical Terms) for clinical
-coding, #strong[UK Core FHIR R4] for exchange, #strong[PDS] and the NHS
-Number for identity, #strong[dm+d] for medicines, and the
-#strong[DSPT] (Data Security and Protection Toolkit) for security. @sec-interfaces covers how those standards travel between systems.
-
-NHS England publishes the #strong[NHS Standards Directory], which lists
-standards that "help data work together for users in health and adult
-social care within England". Its roughly 90 topics run from access to
-records and continuity of care through coding, demographics, messaging
-and referrals to security, vaccination and women's health.
-#cite(<standards-directory>)
-
-#datatable("data/standards.csv", (22%, 36%, 42%),
-  caption: [Main standards relating to patient records.
-  #cite(<standards-fhir>, <standards-ukcore>, <dapb4020>, <hl7-fhir-overview>, <nhs-service-standard>, <nhsdigital-info-standards>, <nhsdigital-standards-collections>, <nhsdigital-api-catalogue>, <interopen-fhir-openehr>)])
-
-INTEROPen and the Ripple Foundation state that "Poor interoperability
-between health and social care applications remains a critical barrier
-to the effective digitisation of health and social care. Whilst HL7 FHIR
-is rapidly becoming established as the preferred data exchange standard
-in the UK, a number of NHS organisations and vendors are deploying
-applications built \[on other approaches\]." A 2023 review in
-Future Healthcare Journal records openEHR deployments in London and Wales
-alongside FHIR. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>)
-
-The Health Bill makes "#strong[interoperable by design, so NHS systems
-work seamlessly together]" an explicit requirement for the Single
-Patient Record (SPR).
-#cite(<spr-factsheet>)
 
 = Recent and current initiatives
 Several initiatives address the gap in @sec-rights, where access is owed
