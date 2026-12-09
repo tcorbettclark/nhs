@@ -32,6 +32,8 @@
     + What are the major systems holding patient records today, and how many
       are there?
     + How does data move between them, and where are the copies kept?
+    + Which systems take part in a routine activity, such as a repeat
+      prescription, and in what order?
     + What is in the NHS App, and where does the data come from?
     + What rights do patients have, and what obligations reach the suppliers?
     + What are the relevant standards?
