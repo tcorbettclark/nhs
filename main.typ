@@ -32,8 +32,8 @@
 
     + What is in the NHS App, and where does the data come from?
     + What rights do patients have to see their data?
-    + What are the major systems holding patient records today?
-    + How many systems are there? Products? Instances?
+    + What are the major systems holding patient records today, and how many
+      are there?
     + How does data move between them, and where are the copies kept?
     + What are the differences among the devolved nations?
     + What are the obligations of the providers?
@@ -358,84 +358,13 @@ billion, and has been described as "the biggest IT failure ever seen".
 #cite(<nao-npfit>, <guardian-npfit>) The programme's electronic patient
 record (EPR) products are still in use. Lorenzo, an NPfIT-era product
 described as "much-delayed" by the Guardian in 2008, remains in eight
-trusts (@sec-epr-table).
-#cite(<guardian-lorenzo>) The national initiatives described later sit
-above existing systems rather than replacing them.
+trusts (@sec-epr-table). #cite(<guardian-lorenzo>)
 
 == National platforms
 #datatable("data/platforms.csv", (17%, 37%, 16%, 30%),
   caption: [National platforms holding patient data in England, Wales and the
   Isle of Man. #cite(<nhs-spine>, <dhn-datacentres>, <fdp-award>)])
 
-== Primary care
-#datatable("data/primary.csv", (15%, 31%, 15%, 39%),
-  caption: [Clinical systems used by GP practices in England.
-  #cite(<gponline-medicus>, <gponline-duopoly>, <tpp-uk-figures>,
-  <gponline-optum-emis>, <dhn-vision-scotland>)])
-
-The EMIS and SystmOne instances hold longitudinal records for most of
-the population; the trusts hold episodic records. GP data is also the
-only category that practices must open to patients without being asked
-(reg 71ZA).
-
-== Secondary care <sec-epr-table>
-#datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left },
-  caption: [EPR products in use across about 200 English trusts (209 rows in
-  the 6B table), by count, type and
-  vintage. #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)])
-#tablenote[Counts and type bands are derived from 6B's published table,
-which lists 209 trusts --- its text gives "all 214" --- and includes two
-trusts recorded with no EPR.]
-
-== Moving and keeping health records
-GP records move with the patient. When a patient changes practice, GP2GP
---- "part of the Spine secure messaging platform" --- "allows healthcare
-workers to transfer patients' electronic health records securely and
-quickly between their old and new practices", and the GP contract
-"requires practices to use the GP2GP facility for the transfer of
-patient records between practices". #cite(<gp2gp>,
-<nhsengland-gp2gp-contract>) GP2GP is not used where both practices use
-SystmOne. #cite(<gp2gp>)
-
-No national service transfers a hospital record between trusts. A
-trust's record stays in
-its own EPR, one per trust (@sec-epr-table), and a second trust treating
-the same patient builds its own. Exchange between trusts is limited to the
-discharge summary, which the NHS Standard Contract requires the trust to send to
-the GP (@sec-pipes), and, under the EPR integration programme, document
-pointers that let a clinician ask where a record is instead of receiving
-a copy. #cite(<toc-discharge-standard>, <nhse-epr-integration>)
-
-The Records Management Code of Practice sets retention. GP records
-of living patients are under "continual retention" and kept for ten
-years after death, while adult hospital records not covered by another
-section of the schedule are kept for at least eight years and children's
-records until the patient's 25th or 26th
-birthday. #cite(<records-retention>)
-
-== Other categories of system
-The 6B register tracks nineteen further categories of system for each
-trust, from
-patient administration systems and diagnostic order communications to
-electronic document management and e-rostering; @sec-categories lists them with their
-abbreviations expanded. One of them is patient portals (@sec-phr). GP
-practices
-separately run document management, digital triage and patient
-communication tools.
-#cite(<techregister>, <techregister-expansion>)
-
-== Shared care records
-Shared care records give clinicians a regional view of a patient's care.
-"Responsibility for delivering shared care records sits with local
-Integrated Care Boards", and unlike the SCR, which "is created from GP
-medical records only", a shared care record "brings together data from
-the various sources involved in an individual's care".
-#cite(<nhsengland-sharedcare>) But "they only work at a regional level
-and do not connect nationally, and they do not give patients direct
-access to their own information". #cite(<spr-factsheet>,
-<fhi-epr-snapshot>)
-
-= Counts of systems, products and instances
 == Instances
 NHS England reports that the Spine joins "over 44,000 healthcare IT
 systems in 26,000 organisations" across England, Wales and the Isle of
@@ -487,11 +416,20 @@ everything from ordering x-rays and reading lab results to A&E records
 and rotas. #cite(<bbc-15-logins>)
 
 == Primary care
-England has about 6,215 GP practices. "Around three in five … currently
-use EMIS IT systems, while around two in five use TPP (SystmOne)", so
-about 60% of practices use EMIS Web and about 40% SystmOne. Vision's
-nine remaining practices (0.1% of the total) sit outside those shares.
-#cite(<gponline-medicus>, <bjgp-ehr-market>)
+#datatable("data/primary.csv", (15%, 31%, 15%, 39%),
+  caption: [Clinical systems used by GP practices in England.
+  #cite(<gponline-medicus>, <gponline-duopoly>, <tpp-uk-figures>,
+  <gponline-optum-emis>, <dhn-vision-scotland>)])
+
+The EMIS and SystmOne instances hold longitudinal records for most of
+the population. England has about 6,215 GP practices. "Around three in
+five … currently use EMIS IT systems, while around two in five use TPP
+(SystmOne)", so about 60% of practices use EMIS Web and about 40%
+SystmOne. Vision's nine remaining practices (0.1% of the total) sit
+outside those shares. #cite(<gponline-medicus>, <bjgp-ehr-market>)
+
+GP data is the only category that practices must open to patients
+without being asked (reg 71ZA).
 
 A strategic adviser at the Department of Health and Social Care called
 "the duopoly of SystmOne and EMIS … unfit for purpose … a barrier to
@@ -503,7 +441,15 @@ the GP IT market in quarter of a century", Medicus Health, was approved
 in June 2025 and then ran at four sites covering 42,000 patients.
 #cite(<gponline-medicus>)
 
-== Secondary care
+== Secondary care <sec-epr-table>
+#datatable("data/epr.csv", (13%, 12%, 6%, 16%, 53%), aligns: (col, _) => if col == 2 { right } else { left },
+  caption: [EPR products in use across about 200 English trusts (209 rows in
+  the 6B table), by count, type and
+  vintage. #cite(<techregister-epr-list>, <epr-list-6b>, <dhn-dedalus-orbis>, <guardian-lorenzo>, <hansard-nhs-ict>, <fhi-dedalus>, <dhn-gosh-epic>, <dhn-cambridge-epic>)])
+#tablenote[Counts and type bands are derived from 6B's published table,
+which lists 209 trusts --- its text gives "all 214" --- and includes two
+trusts recorded with no EPR.]
+
 - About 209--214 EPR instances, typically one per trust, drawn from 31
   named systems: 24 commercial products and seven bespoke in-house
   builds. @sec-epr-table gives the breakdown by supplier and vintage.
@@ -549,35 +495,55 @@ comparable in size to the UK population. #cite(<tpp-uk-figures>)
 SystmOne held 20 million records in 2011 and about 36 million by
 2015. #cite(<dhn-systmone-20m>, <dhn-hester>)
 
-== Distinct products <sec-categories>
+== Other categories of system <sec-categories>
+The 6B register tracks nineteen further categories of system for each
+trust, from patient administration systems and diagnostic order
+communications to electronic document management and e-rostering. One of
+them is patient portals (@sec-phr). GP practices separately run document
+management, digital triage and patient communication tools.
+#cite(<techregister>, <techregister-expansion>)
+
 The 6B list names 31 distinct systems across English trusts --- 24
-commercial products and seven bespoke in-house builds. Beyond the EPR,
-the register tracks 19 further product categories per trust, 20 with the EPR.
+commercial products and seven bespoke in-house builds --- in 20
+categories, the EPR and the 19 others.
 
 #termtable("data/categories.csv", (17%, 27%, 56%), what: true,
   caption: [Categories of system tracked per trust in the 6B register.
   #cite(<techregister>, <techregister-expansion>)])
 
-Combining the two gives around a hundred distinct products --- about
-twenty categories with four to eight products each --- deployed around
+Combining the two gives around a hundred distinct products, four to
+eight in each category, deployed around
 44,000 times across 26,000 organisations. No published count exists.
 #cite(<techregister-epr-list>, <techregister>)
 
-== Outages and ransomware attacks
+== Shared care records
+Shared care records give clinicians a regional view of a patient's care.
+"Responsibility for delivering shared care records sits with local
+Integrated Care Boards", and unlike the SCR, which "is created from GP
+medical records only", a shared care record "brings together data from
+the various sources involved in an individual's care".
+#cite(<nhsengland-sharedcare>) But "they only work at a regional level
+and do not connect nationally, and they do not give patients direct
+access to their own information". #cite(<spr-factsheet>,
+<fhi-epr-snapshot>)
+
+= Outages and ransomware attacks
+Three incidents each took a hosted service offline for the organisations
+using it.
+
 - In August 2022, ransomware at Advanced --- whose products include the
   CareNotes EPR in @sec-epr-table --- took hosted NHS software offline,
   including 111, and data was stolen. #cite(<cw-advanced>)
+- In June 2024, ransomware at Synnovis, a pathology provider co-owned
+  by Guy's and St Thomas' and King's College Hospital trusts, disrupted
+  blood testing across south-east London and postponed thousands of
+  appointments and procedures across the affected trusts.
+  #cite(<nhsengland-synnovis>)
 - On 4 November 2024, an EMIS outage left practices on a system used at
   "more than half of practices across the country" unable to see records
   or book appointments; one GP described "a recurrent issue, with the
   EMIS system going down four or five times in 2024".
   #cite(<gponline-emis-outage>)
-- In June 2024, ransomware at Synnovis, a pathology provider co-owned
-  by Guy's and St Thomas' and King's College Hospital trusts, disrupted
-  blood testing across south-east London and postponed thousands of
-  appointments and procedures across the affected trusts.
-    #cite(<nhsengland-synnovis>)
-
 
 = Stores, copies, indexes, transfers and portals <sec-plumbing>
 #strong[System responsibilities:] a store holds the record, a copy
@@ -599,7 +565,7 @@ Two systems hold the record.
   caption: [Location and retention of GP records.
   #cite(<records-retention>, <gponline-medicus>, <tpp-uk-figures>)])
 
-#strong[EMIS Web.] #emph[Stores] the longitudinal GP record for about
+#strong[EMIS Web.] #emph[Stores] the longitudinal GP record for
 about 60% of practices, covering
 consultations, coded entries, test results, documents and appointments.
 #emph[Accepts] entries from practice staff; transfers by GP2GP when a
@@ -618,6 +584,13 @@ community and mental health care. #emph[Accepts] as EMIS Web.
 #emph[Serves] as EMIS Web, the App reading through IM1. #emph[Direction]
 both. #emph[Copy] none beyond itself: the system of record.
 #cite(<tpp-uk-figures>, <gponline-medicus>, <nhsapp-tech-spec>)
+
+The Records Management Code of Practice sets retention. GP records
+of living patients are under "continual retention" and kept for ten
+years after death, while adult hospital records not covered by another
+section of the schedule are kept for at least eight years and children's
+records until the patient's 25th or 26th
+birthday. #cite(<records-retention>)
 
 Three national services hold copies of parts of it.
 #datatable("data/copies.csv", (16%, 34%, 20%, 18%, 12%),
@@ -721,6 +694,24 @@ organisation, about 22,000 active mailboxes in a month, moving 30 to
 pathology result back to the GP and the PDS trace. GP2GP uses the HL7
 V3 message format on the Spine secure messaging platform.
 #cite(<mesh-service>, <pds-mesh-api>, <gp2gp-hl7v3>)
+
+GP records move with the patient. When a patient changes practice, GP2GP
+--- "part of the Spine secure messaging platform" --- "allows healthcare
+workers to transfer patients' electronic health records securely and
+quickly between their old and new practices", and the GP contract
+"requires practices to use the GP2GP facility for the transfer of
+patient records between practices". #cite(<gp2gp>,
+<nhsengland-gp2gp-contract>) GP2GP is not used where both practices use
+SystmOne. #cite(<gp2gp>)
+
+No national service transfers a hospital record between trusts. A
+trust's record stays in
+its own EPR, one per trust (@sec-epr-table), and a second trust treating
+the same patient builds its own. Exchange between trusts is limited to the
+discharge summary, which the NHS Standard Contract requires the trust to send to
+the GP (@sec-pipes), and, under the EPR integration programme, document
+pointers that let a clinician ask where a record is instead of receiving
+a copy. #cite(<toc-discharge-standard>, <nhse-epr-integration>)
 
 The Transfer of Care standard for acute inpatient discharge governs "the
 creation and issue of ... discharge documents from acute trusts to GP
