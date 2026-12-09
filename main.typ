@@ -4,7 +4,6 @@
 #import "theme.typ": *
 #import "figs/fig-app.typ": fig as fig-app
 #import "figs/fig-booking.typ": fig as fig-booking
-#import "figs/minimap.typ": minimap
 #import "figs/fig-plumbing.typ": fig as fig-plumbing
 #import "figs/fig-counts.typ": fig as fig-counts
 
@@ -454,19 +453,23 @@ deprecated in favour of a FHIR replacement.
 #cite(<gpconnect-send-document>, <gpconnect-pfs>, <eps-tracker-api>)
 The six classes are drawn together in @fig-plumbing on #ref(<fig-plumbing>, form: "page").
 
-= Routine activities <sec-activities>
-#figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
-  and transactions, with the node ids used in Routine activities.
-  #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
-  <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
-  <nhsapp-tech-spec>)]) <fig-plumbing>
-
-The map above draws every system that holds or moves a record, and each
-activity in this section follows the nodes it uses.
+// The map gets a page of its own, landscape, because every activity below
+// refers back to it and a reader cannot trace a route on a drawing set to
+// text width. The heading goes with the plate, or the page before it ends
+// with a heading and nothing under it.
+#page(flipped: true, margin: (x: 1.6cm, y: 1.3cm))[
+  = Routine activities <sec-activities>
+  #figure(fig-plumbing, caption: [Stores, copies, indexes, transfers, portals
+    and transactions, with the node ids used in the activities.
+    #cite(<nhs-spine>, <scr-service>, <eps-service>, <pds-service>,
+    <pca-how>, <nrl-service>, <mesh-service>, <ncrs-service>,
+    <nhsapp-tech-spec>)]) <fig-plumbing>
+]
 
 Every routine activity that moves a record between two holders appears
 here. Failure and degraded service are in @sec-outages. Each step gives
-the id of the system at each end, so a reader can trace it on the map.
+the id of the system at each end, so a reader can trace it on the map at
+@fig-plumbing on #ref(<fig-plumbing>, form: "page").
 
 #block(above: 6pt, below: 8pt)[
   #set text(size: 8.5pt)
@@ -535,9 +538,6 @@ patient changes it.
 A patient asks for a repeat item in order to have a prescriber issue it
 without an appointment. A prescriber issues it so that the dispenser can
 supply it, and EPS carries the prescription there and the outcome back.
-
-#figure(minimap(active: ("P2", "T2", "S1", "C2", "X1")),
-  caption: [The nodes of a repeat prescription on the map.]) <fig-mm-test>
 
 #activity-table((
   ("1", [Patient], node-chip("P2"), [The request for an item], [], [#cite(<nhsapp-prescriptions>)]),

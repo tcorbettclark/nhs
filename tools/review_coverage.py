@@ -23,8 +23,10 @@ def main() -> int:
 
     sections = []  # (title, label or None, line number)
     for number, line in enumerate(text.splitlines(), start=1):
-        if re.match(r"^= ", line):
-            title = line[2:].strip()
+        # A top-level heading may sit inside a page block: the map page is
+        # landscape, and its heading belongs with the plate.
+        if re.match(r"^\s*= ", line):
+            title = line.split("=", 1)[1].strip()
             label = re.search(r"<(sec-[a-z0-9-]+)>", title)
             sections.append((title.split("<")[0].strip(), label and label.group(1), number))
 

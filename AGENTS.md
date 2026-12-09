@@ -75,7 +75,13 @@ These look like errors; they are not.
 - Tables: CSV in `data/`, first row the header, rendered with
   `#datatable(path, widths, caption: [...])`. Widths are percentages summing to
   100. First column bold unless `bold-first: false`.
-- Figures: the map is `figs/fig-plumbing.typ`, the App routes are
+- Figures: the map is a plate. It sits on a landscape page of its own
+  (`#page(flipped: true)[...]`), because every activity in `Routine
+  activities` refers back to it and a route cannot be traced on a drawing
+  set to text width. The section heading goes inside that page, or the page
+  before ends with a heading and nothing under it. `tools/review_coverage.py`
+  therefore reads an indented top-level heading as a section. Do not move it
+  back into a column of text. The App routes are
   `figs/fig-app.typ`; both read their node ids from `data/nodes.csv`. An
   activity's sequence belongs in its table, not in a second drawing: a drawing
   is kept only where a branch or a pair of opposite hops needs showing, which
