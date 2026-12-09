@@ -1,4 +1,4 @@
 Copy,Of what,Holder,Kept for,In the App
-SCR,"Current medication, allergies and adverse reactions, plus additional information where the patient agreed","NHS England, on the Spine","Until the patient tells the practice they do not want one","No"
+SCR,"Current medication, allergies and adverse reactions, plus additional information where the patient agreed","NHS England, on the Spine","Until the patient declines the additional information by form","No"
 "EPS dispense record","The prescription and what was dispensed","NHS England; the NHS Business Services Authority (NHSBSA) for payment","For payment and audit","Status and barcode only"
 "Message inbox","Correspondence sent by a provider","NHS England, NHS App Messaging Service","For as long as the NHS login exists","Yes"

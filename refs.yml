@@ -1,3 +1,34 @@
+snomed-ct:
+  type: Web
+  author: "NHS England Digital"
+  title: "SNOMED CT"
+  url: "https://digital.nhs.uk/services/terminology-and-classifications/snomed-ct"
+
+dm-d:
+  type: Web
+  author: "NHS Business Services Authority"
+  title: "Dictionary of medicines and devices (dm+d)"
+  url: "https://www.nhsbsa.nhs.uk/pharmacies-gp-practices-and-appliance-contractors/dictionary-medicines-and-devices-dmd"
+
+opcs4-icd10:
+  type: Web
+  author: "NHS England Digital"
+  title: "Clinical Classifications"
+  url: "https://digital.nhs.uk/services/terminology-and-classifications/clinical-classifications"
+
+prsb-standards:
+  type: Web
+  author: "Professional Record Standards Body"
+  title: "Standards"
+  url: "https://theprsb.org/standards/"
+
+hsca-s250:
+  type: Web
+  author: "legislation.gov.uk"
+  title: "Health and Social Care Act 2012, section 250"
+  date: 2012
+  url: "https://www.legislation.gov.uk/ukpga/2012/7/section/250"
+
 # Bibliography for the NHS patient-record research note.
 # Cited from main.typ as #cite(<key>); numbering is generated at build time.
 # Order here is irrelevant: the style numbers by first citation.
@@ -626,7 +657,7 @@ nhs-wales-app:
   type: Web
   author: "NHS Wales"
   title: "NHS Wales App: getting started"
-  url: "https://app.nhs.wales/patient"
+  url: "https://app.nhs.wales/"
 
 nhs-wales-app-help:
   type: Web
@@ -851,12 +882,6 @@ nrl-service:
   author: "NHS England Digital"
   title: "National Record Locator (NRL)"
   url: "https://digital.nhs.uk/services/national-record-locator"
-
-nhse-epr-integration:
-  type: Web
-  author: "NHS England Digital"
-  title: "EPR integration with the NHS App"
-  url: "https://web.archive.org/web/20260502004935/https://github.com/NHSDigital/nhse-epr-integration"
 
 gpconnect-pfs:
   type: Web
