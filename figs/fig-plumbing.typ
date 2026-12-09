@@ -55,7 +55,7 @@
   "  eps -> app [label=\"status\"]",
   "  pds -> app [label=\"demographics\"]",
   "  pca -> app [label=\"appointments\"]",
-  "  app -> nrl [style=dotted, label=\"pointer\"]",
+  "  nrl -> app [label=\"pointers\"]",
   "  eps -> pharm [label=\"dispense\"]",
   "  trust -> mesh [label=\"discharge\"]",
   "  trust -> nrl [label=\"pointer\"]",
@@ -64,7 +64,7 @@
   "  pds -> mesh [label=\"bulk extracts\"]",
   "  app -> tportal [style=dotted, label=\"link\"]",
   "  tportal -> trust",
-  "  ooh -> scr",
+  "  scr -> ooh",
   "  scr -> ncrs",
   "}",
 ).join("\n")

@@ -1,13 +1,13 @@
 Product,Vendor,Trusts,Trust types,Vintage / notes
 Millennium,Oracle Health (Cerner),41,Acute,US; Millennium 1990s; NPfIT-era supplier
 Rio,Access,26,Mental health / community,UK; the standard mental health and community system
-SystmOne,TPP,24,"Community, mental health, specialist",1997; cloud/SaaS from the start
+SystmOne,TPP,24,"Community, mental health",1997; cloud/SaaS from the start
 Epic,Epic,18,"Large acute, specialist, children's","US; NHS entry via Cambridge (2014), GOSH (2017); big-bang deployments"
 CareFlow,System C,17,"Acute, integrated care",UK (McKesson lineage)
 Nervecentre,Nervecentre,13,Acute,"UK; started as an emergency department (ED) system and electronic prescribing and medicines administration (ePMA), expanded to EPR"
 Expanse,MEDITECH,11,"Acute, children's",US; newer NHS entrant
 Sunrise,Altera (Allscripts),11,Acute,US
-Lorenzo,Dedalus,8,Acute,"NPfIT-era (2002–2011); famously delayed; Dedalus announced it would ""cease offering"" Lorenzo in the UK and switch to ORBIS (March 2022)"
+Lorenzo,Dedalus,8,"Acute, mental health, community, specialist","NPfIT-era (2002–2011); much delayed; Dedalus announced it would ""cease offering"" Lorenzo in the UK and switch to ORBIS (March 2022)"
 Bespoke in-house,various,7,"Specialist, ambulance","PICS, PPM+, eP2, CHARTS, YAS ePR, Clinical Web Portal, UHS EPR"
 "Siren Nova, MobiMed, Ortivus ePCR",ESO / Ortivus,5,Ambulance (ePCR),Distinct technology class
 Miya,Alcidion,4,Acute,Patient-flow heritage

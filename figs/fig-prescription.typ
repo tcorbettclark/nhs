@@ -1,5 +1,5 @@
 // Figure: a repeat prescription from request to collection.
-// A solid arrow is a message, a dotted arrow a response, as Mermaid draws them.
+// A solid arrow is a message or a response; dotted is reserved for a link that moves the user and no data.
 #import "@preview/merman:0.7.0": mermaid
 #let fig = mermaid(
   "sequenceDiagram
@@ -14,7 +14,7 @@
     GP->>EPS: prescription
     EPS->>Ph: prescription
     Ph->>EPS: dispensed
-    EPS-->>App: status and barcode
+    EPS->>App: status and barcode
     EPS->>BS: dispense record for payment",
   theme: "neutral",
   site-config: (themeVariables: (fontFamily: "Libertinus Serif")),

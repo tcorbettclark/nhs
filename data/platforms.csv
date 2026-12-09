@@ -1,8 +1,8 @@
 System,What it holds,Age,Scale
-NHS Spine (Spine ii),"Messaging backbone; hosts EPS, PDS, SCR, GP Connect, NCRS, MESH, e-RS","Live since August 2014; moved to cloud, all physical data centres decommissioned Jan 2024","44,000+ systems, 26,000 organisations; 1.3 billion messages/month ≈ 43 million/day; ""platinum service"" 24/7"
+NHS Spine (Spine ii),"National messaging service; hosts EPS, PDS, SCR, GP Connect, NCRS; carries GP2GP","Live since August 2014; moved to cloud, all physical data centres decommissioned Jan 2024","44,000+ systems, 26,000 organisations; 1.3 billion messages/month ≈ 43 million/day; ""platinum service"" 24/7"
 PDS,"Demographics, NHS Number",Long-standing,National
 EPS,Prescriptions,2000s–,National (~all pharmacies)
 SCR,Medications/allergies summary,2000s,National
 NCRS,National care records view,2010s–,National
-NHS App,"Front-end only; keeps messages, not records",2019–,"16.7m unique users in England in Sept 2026, up 24% year on year"
+NHS App,"Shows data held by other systems; keeps messages, not records",2019–,"16.7m unique users in England in Sept 2026, up 24% year on year"
 NHS Federated Data Platform (FDP),Operational analytics platform,Awarded Dec 2023,"£182.2m contract, Palantir"
