@@ -45,6 +45,13 @@
 
     England is covered in the most detail.
   ],
+  notice: [
+    This note may be used as a source for retrieval-augmented generation and
+    other machine reading. Every factual statement carries its own citation,
+    so an answer drawn from it should cite the source named. Figures are
+    current at the date on the cover. Machine-readable edition:
+    #link("https://github.com/tcorbettclark/nhs/blob/main/nhs-patient-records.md")[nhs-patient-records.md].
+  ],
 )
 
 = Systems overview <sec-systems>
@@ -104,9 +111,9 @@ messages a month. #cite(<mesh-service>) The system count has grown by 57%, from 
 
 Those systems comprise roughly 6,215 practice-level instances, 209--214
 trust-level EPR instances, and further hospice, dentistry, optometry, and
-social care systems. The 209 trusts include the community, mental health
+social care systems. The 209 trusts include the community, mental health,
 and ambulance trusts counted below. Systems without a Spine connection,
-including local departmental tools, spreadsheets, imaging archives and
+including local departmental tools, spreadsheets, imaging archives, and
 rota systems, are not counted in these figures.
 
 England had 10,388 community pharmacies open at 31 March 2026. Each is a
@@ -176,8 +183,8 @@ The 6B table gives three counts. The first is about 207--214 EPR instances,
 typically one per trust, drawn from 31 named systems: 24 commercial
 products and seven bespoke in-house builds. The second is the largest
 deployments, as counts of trusts. The third is the trusts by organisation
-type. @fig-epr-kinds draws the products by kind and the trusts by type;
-@fig-counts draws the nine largest deployments.
+type. @fig-epr-kinds gives the products by kind and the trusts by type;
+@fig-counts gives the nine largest deployments.
 
 #figure(fig-epr-kinds, caption: [EPR products by kind and trusts by
   organisation type. #cite(<epr-list-6b>)]) <fig-epr-kinds>
@@ -493,7 +500,7 @@ independent provider of ordinary and day-case admissions. #cite(<toc-discharge-s
     <nhsapp-tech-spec>)]) <fig-plumbing>
 ]
 
-Each subsection below walks through a different routine activity, using the same ids as shown in the map at @fig-plumbing on #ref(<fig-plumbing>, form: "page").
+Each subsection below walks through a different routine activity, using the same ids as shown in the map at @fig-plumbing on #pageref(<fig-plumbing>).
 
 == Registering at a practice
 A patient joins a practice so that one practice holds the record of their
@@ -845,7 +852,7 @@ online identity proofing --- fall back on the rights in @sec-rights.
 == Proxy access
 GP practices can grant #strong[family and carer access], also known as
 proxy access. The NHS website states that a parent, family member or carer "may be able
-to add someone to your NHS App" to order prescriptions, book appointments
+to add someone to your NHS App" to order prescriptions, book appointments,
 or view all or part of the GP health record, but that "You and the other
 person need to be registered at the same GP surgery to do this."
 #cite(<nhsuk-proxy-access>, <nhsuk-carer-access>) Like the rest of digital
@@ -893,7 +900,7 @@ itself never appears in the App.
   <pca-how>, <nhsapp-messaging-privacy>)])
 
 NHS England's specification lists three integration patterns for the
-App's twenty integrations. @fig-patterns on #ref(<fig-patterns>, form: "page") and below splits the API pattern by which organisation holds the interface.
+App's twenty integrations. @fig-patterns on #pageref(<fig-patterns>) and below splits the API pattern by which organisation holds the interface.
 
 - #strong[National API.] The App calls the NHS API platform, which calls
   the producer, with the NHS login ID token, and formats the

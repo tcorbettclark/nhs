@@ -19,7 +19,12 @@
   else { ks.map(k => base-cite(k)).join([, ]) }
 }
 
-#let report(title: "", author: "", date: "", about: none, repo: none, body) = {
+// The Markdown edition is built with --input target=html. A page reference is
+// meaningless there, so a figure reference gives its number, not its page.
+#let html-target = sys.inputs.at("target", default: "paged") == "html"
+#let pageref(label) = if html-target { ref(label) } else { ref(label, form: "page") }
+
+#let report(title: "", author: "", date: "", about: none, notice: none, repo: none, body) = {
   set document(title: title, author: author)
 
   set page(
@@ -76,6 +81,16 @@
   show figure.where(kind: table): set block(breakable: true)
   show table: set block(breakable: true)
 
+  // The HTML edition is the source of the Markdown one: it carries the body
+  // only, because the cover and contents are rebuilt as front matter.
+  if html-target {
+    if about != none {
+      about
+    }
+    body
+    return
+  }
+
   // Title page: title, author, date and About, then the contents on their
   // own page.
   v(5em)
@@ -96,9 +111,15 @@
   v(4em)
 
   // About carries its own heading and is set on the title page, which then
-  // breaks to the contents.
+  // breaks to the contents. A reuse declaration sits under it, passed
+  // separately so that About stays a contents list.
   if about != none {
     about
+  }
+  if notice != none {
+    block(above: 2.2em, width: 100%)[
+      #text(size: 8.5pt, fill: luma(70))[#notice]
+    ]
   }
   pagebreak()
 

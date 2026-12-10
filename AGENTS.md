@@ -83,6 +83,13 @@ These look like errors; they are not.
 
 - Build: `make`. Output is `nhs_YYYY-MM-DD.pdf`, stamped by the `date` input.
   PDFs are gitignored; do not commit them.
+- Machine-readable edition: `make md` renders the note to HTML with
+  `--input target=html` and converts it to `nhs-patient-records.md` with
+  `tools/markdown.py`. That file is committed, because a retrieval pipeline
+  should not need Typst. In HTML mode the template exports the body only, and a
+  figure that draws in the PDF must render its data as a table, or the Markdown
+  loses it: `fig-counts`, `fig-epr-kinds` and `fig-plumbing` each do this. The
+  cover links the file. Regenerate it whenever the note changes.
 - Tables: CSV in `data/`, first row the header, rendered with
   `#datatable(path, widths, caption: [...])`. Widths are percentages summing to
   100. First column bold unless `bold-first: false`.

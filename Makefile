@@ -13,6 +13,13 @@ app-extension.pdf: app-extension.typ theme.typ refs.yml $(wildcard data/*.csv)
 
 app-extension: app-extension.pdf
 
+# Markdown edition for machine reading, from the same source: the HTML export
+# carries the body only, and a figure renders its data as a table. Committed,
+# so a RAG pipeline needs no Typst.
+md:
+	typst compile --features html --format html --input date=$(DATE) --input target=html main.typ /tmp/nhs-note.html
+	python3 tools/markdown.py /tmp/nhs-note.html nhs-patient-records.md --date $(DATE)
+
 # Glossary rows must cover every term in the prose and agree with every
 # expansion written there. Run before a release build.
 check:
@@ -61,4 +68,4 @@ preview: $(PDF)
 clean:
 	rm -f nhs_*.pdf data.pdf
 
-.PHONY: check review-check review-status review-apply review-quotes review-clean figs watch preview clean app-extension
+.PHONY: md check review-check review-status review-apply review-quotes review-clean figs watch preview clean app-extension

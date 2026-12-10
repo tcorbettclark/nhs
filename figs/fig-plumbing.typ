@@ -5,6 +5,9 @@
 #import "@preview/diagraph:0.3.8": render
 #import "palette.typ": node-class, class-swatch
 
+// The HTML edition has no drawings, so it carries the edges as a table.
+#let html-target = sys.inputs.at("target", default: "paged") == "html"
+
 #let nodes = csv("../data/nodes.csv").slice(1).map(r => (
   id: r.at(0),
   name: r.at(1),
@@ -21,6 +24,44 @@
       + "\", fontcolor=\"" + c.font + "\", style=\"" + style
       + "\", penwidth=" + c.pen + "]"
   )
+}
+
+#let edges = (
+  ("S1", "C1", "upload", false),
+  ("S1", "C2", "prescribe", false),
+  ("S1", "I1", "register", false),
+  ("I1", "S1", "identity", false),
+  ("S1", "T1", "GP2GP", false),
+  ("T1", "S1", "discharge, results", false),
+  ("T2", "P2", "read", false),
+  ("P2", "T2", "write", false),
+  ("T2", "S1", "queries", false),
+  ("C2", "P2", "status", false),
+  ("I1", "P2", "demographics", false),
+  ("I2", "P2", "appointments", false),
+  ("I3", "P2", "pointers", false),
+  ("C2", "X1", "dispense", false),
+  ("S2", "T1", "discharge", false),
+  ("S2", "I3", "pointer", false),
+  ("S2", "I2", "slots", false),
+  ("I2", "S2", "booking", false),
+  ("X2", "I2", "referrals", false),
+  ("T1", "I1", "trace request", false),
+  ("I1", "T1", "reply", false),
+  ("P2", "P3", "link", true),
+  ("S2", "P3", "documents", false),
+  ("C1", "X3", "summary", false),
+  ("T2", "X3", "entries", false),
+  ("C1", "P1", "summary", false),
+  ("I1", "P1", "demographics", false),
+  ("C1", "P3", "summary", false),
+  ("P1", "I1", "birth notification", false),
+)
+
+#let edge-line(e) = {
+  let style = if e.at(3) { "style=dotted, arrowhead=none, " } else { "" }
+  let label = "label=\"" + e.at(2) + "\""
+  "  " + e.at(0) + " -> " + e.at(1) + " [" + style + label + "]"
 }
 
 #let dot = (
@@ -46,35 +87,7 @@
   node("X2"),
   node("P3"),
   node("X3"),
-  "  S1 -> C1 [label=\"upload\"]",
-  "  S1 -> C2 [label=\"prescribe\"]",
-  "  S1 -> I1 [label=\"register\"]",
-  "  I1 -> S1 [label=\"identity\"]",
-  "  S1 -> T1 [label=\"GP2GP\"]",
-  "  T1 -> S1 [label=\"discharge, results\"]",
-  "  T2 -> P2 [label=\"read\"]",
-  "  P2 -> T2 [label=\"write\"]",
-  "  T2 -> S1 [label=\"queries\"]",
-  "  C2 -> P2 [label=\"status\"]",
-  "  I1 -> P2 [label=\"demographics\"]",
-  "  I2 -> P2 [label=\"appointments\"]",
-  "  I3 -> P2 [label=\"pointers\"]",
-  "  C2 -> X1 [label=\"dispense\"]",
-  "  S2 -> T1 [label=\"discharge\"]",
-  "  S2 -> I3 [label=\"pointer\"]",
-  "  S2 -> I2 [label=\"slots\"]",
-  "  I2 -> S2 [label=\"booking\"]",
-  "  X2 -> I2 [label=\"referrals\"]",
-  "  T1 -> I1 [label=\"trace request\"]",
-  "  I1 -> T1 [label=\"reply\"]",
-  "  P2 -> P3 [style=dotted, arrowhead=none, label=\"link\"]",
-  "  S2 -> P3 [label=\"documents\"]",
-  "  C1 -> X3 [label=\"summary\"]",
-  "  T2 -> X3 [label=\"entries\"]",
-  "  C1 -> P1 [label=\"summary\"]",
-  "  I1 -> P1 [label=\"demographics\"]",
-  "  C1 -> P3 [label=\"summary\"]",
-  "  P1 -> I1 [label=\"birth notification\"]",
+  ..edges.map(edge-line),
   "}",
 ).join("\n")
 
@@ -90,7 +103,10 @@
   )
 }
 
-#let fig = block(width: 100%)[
+#let fig = if html-target {
+  table(columns: (auto, auto, auto), table.header([From], [To], [Carries]),
+    ..edges.map(e => ([#e.at(0)], [#e.at(1)], [#e.at(2)])).flatten())
+} else { block(width: 100%)[
   #render(dot, width: 100%)
   #v(6pt)
   #align(center, grid(
@@ -104,7 +120,7 @@
     Not shown: the rest of a trust's systems, community and mental health
     records, and the App's other integrations.
   ]
-]
+] }
 
 #set page(width: 13.6cm, height: auto, margin: 0.4cm)
 #set text(font: "Libertinus Serif", size: 8pt)
