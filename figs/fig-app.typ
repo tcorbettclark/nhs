@@ -6,7 +6,7 @@
 #let fig = arch(
   left: (title: [NHS App], note: [no record of its own]),
   lanes: (
-    (gate: [NHS API platform], note: [national API, FHIR], source: [PDS, EPS, NHS Blood and Transplant], write: true),
+    (gate: [NHS API platform], note: [national API, FHIR], source: [PDS, EPS, and NHS Blood and Transplant], write: true),
     (gate: [IM1 or GP Connect], note: [supplier interface], source: [GP system], write: true),
     (gate: [Patient Care Aggregator], note: [aggregator], source: [e-RS, booking system], write: true),
     (gate: [Another organisation's site], note: [embedded web application], link: true, span: true),

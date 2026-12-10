@@ -1,4 +1,4 @@
-// Figure: stores, copies, indexes, transfers and portals.
+// Figure: stores, copies, indexes, transfers, and portals.
 // The node class decides the fill, the border weight and the dash pattern.
 // Node ids and names come from data/nodes.csv, so the figure, the tables in
 // Routine activities and the check that compares them read one source.
@@ -70,6 +70,7 @@
   "  P2 -> P3 [style=dotted, arrowhead=none, label=\"link\"]",
   "  S2 -> P3 [label=\"documents\"]",
   "  C1 -> X3 [label=\"summary\"]",
+  "  T2 -> X3 [label=\"entries\"]",
   "  C1 -> P1 [label=\"summary\"]",
   "  I1 -> P1 [label=\"demographics\"]",
   "  C1 -> P3 [label=\"summary\"]",

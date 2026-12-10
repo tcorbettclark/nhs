@@ -148,7 +148,8 @@
 // A ladder: one column per actor, one message per row. An actor is a node id
 // from data/nodes.csv, which brings its name and the class mark of the map, or
 // any other label, which is drawn as a plain box: a patient is not a node.
-// The ladder is the picture of a step table, so the two are read together.
+// The ladder is the picture of a step table, so the two are read together, and
+// each message carries the step number the table gives it.
 #import "palette.typ": node-class
 
 #let ladder-nodes = csv("../data/nodes.csv").slice(1).map(r => (
@@ -202,12 +203,12 @@
       line((xs.at(i), -head-h), (xs.at(i), if foot { foot-y } else { last - 0.30 }),
         stroke: (paint: luma(140), thickness: 0.4pt, dash: "dashed"))
     }
-    for (k, (from, to, what)) in steps.enumerate() {
+    for (k, (num, from, to, what)) in steps.enumerate() {
       let y = first - k * row
       let a = at-id(from)
       let b = at-id(to)
       line((a, y), (b, y), stroke: 0.5pt, mark: (end: ">", scale: 0.45))
-      content(((a + b) / 2, y + 0.15), text(size: label-size)[#what])
+      content(((a + b) / 2, y + 0.15), text(size: label-size)[#num #what])
     }
     for id in actors {
       actor-box(id, 0.0)

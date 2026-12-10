@@ -2,7 +2,7 @@ Product,Vendor,Trusts,Trust types,Vintage / notes
 Millennium,Oracle Health (Cerner),41,Acute,US; Millennium 1990s; NPfIT-era supplier
 Rio,Access,26,Mental health / community,UK; the standard mental health and community system
 SystmOne,TPP,24,"Community, mental health",1997; cloud/SaaS from the start
-Epic,Epic,18,"Large acute, specialist, children's","US; NHS entry via Cambridge (2014), GOSH (2017); big-bang deployments"
+Epic,Epic,18,"Large acute, specialist, and children's","US; NHS entry via Cambridge (2014), GOSH (2017); big-bang deployments"
 CareFlow,System C,17,"Acute, integrated care",UK (McKesson lineage)
 Nervecentre,Nervecentre,13,Acute,"UK; started as an emergency department (ED) system and electronic prescribing and medicines administration (ePMA), expanded to EPR"
 Expanse,MEDITECH,11,"Acute, children's",US; newer NHS entrant

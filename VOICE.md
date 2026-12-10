@@ -92,7 +92,9 @@ actor and a number.
 ## Punctuation and emphasis
 
 25. Periods, commas, parentheses. Set the aside, the gloss and the
-    justification in parentheses, one pair at a time.
+    justification in parentheses, one pair at a time. Use the serial comma
+    before the last item of a list of three or more, as in "stores, copies,
+    and indexes".
 26. One em dash, for the appositive aside, one or two a page: "the SCR --- 96%
     of people, GP-sourced --- and shared care records". Never as a dramatic
     pause.

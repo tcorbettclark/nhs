@@ -45,8 +45,10 @@ These look like errors; they are not.
 - System descriptions use a five-field pattern (*Stores*, *Accepts*, *Serves*,
   *Direction*, *Copy*). Keep the order and the wording. The five fields state
   the rule for one system; a row of a `Routine activities` table states one
-  instance of it. Where the two disagree, the row or the field is wrong, and
-  the activities stream reports which.
+  instance of it. Each field is its own line, and a description states every
+  field in full rather than pointing at another system's ("Accepts as EMIS
+  Web"). Where the two disagree, the row or the field is wrong, and the
+  activities stream reports which.
 - `= Routine activities` has one `==` per activity, in the order a patient or a
   clinician meets them, and each activity ends by saying where the record
   rests. Each activity draws a ladder and prints a table from the same rows, so
@@ -92,11 +94,9 @@ These look like errors; they are not.
   therefore reads an indented top-level heading as a section. Do not move it
   back into a column of text. The App routes are
   `figs/fig-app.typ`; both read their node ids from `data/nodes.csv`. An
-  activity's sequence belongs in its table, not in a second drawing: a drawing
-  is kept only where a branch or a pair of opposite hops needs showing, which
-  is why the appointment lookup keeps one and the prescription does not. That
-  one is a ladder from `figs/lib.typ`, headed once at the top: six rows do not
-  need the actors named again at the foot.
+  activity's sequence belongs in its table, and the ladder is drawn from the
+  same rows, one arrow per step, each arrow labelled with the step number the
+  table gives it. No activity carries a second drawing.
 - Glossary: `data/glossary.csv` is the single source for identity facts (term,
   expansion, type, what, pedigree, scope, nations, status, cite). The body keeps
   its own wording and its own five-field descriptions; the glossary holds
@@ -113,8 +113,8 @@ These look like errors; they are not.
   middle marks the direction the data travels, and a dotted line means a link is
   opened and nothing passes through. The plumbing graph colours each node by
   class (store, copy, index, transfer, portal, transaction) and keys the classes
-  under the drawing. Charts read their numbers from the CSV the table already
-  uses. `make figs` builds each figure alone. Packages are pinned
+  under the drawing. Charts read their numbers from a CSV in `data/`, the same
+  one a table uses where the section has a table. `make figs` builds each figure alone. Packages are pinned
   (`@preview/cetz`, `diagraph`, `primaviz`), so the first build on a
   clean machine needs network once.
 - Cross-references: put `<sec-name>` on a heading and use `@sec-name`. Prefer

@@ -32,7 +32,7 @@ FIGURE = ROOT / "figs" / "fig-plumbing.typ"
 SECTION = "= Routine activities"
 # Subsections that carry prose rather than steps. Anything else under the
 # section heading is an activity and must have a table.
-NO_STEPS: set[str] = {"Reach of the App"}
+NO_STEPS: set[str] = set()
 
 CLASS_LETTER = {
     "store": "S",

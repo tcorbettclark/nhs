@@ -19,7 +19,7 @@
   else { ks.map(k => base-cite(k)).join([, ]) }
 }
 
-#let report(title: "", author: "", date: "", about: none, body) = {
+#let report(title: "", author: "", date: "", about: none, repo: none, body) = {
   set document(title: title, author: author)
 
   set page(
@@ -87,6 +87,11 @@
 
     #v(0.4em)
     #text(size: 11.5pt, fill: luma(70))[#date]
+
+    #if repo != none {
+      v(0.5em)
+      text(size: 9pt)[#link(repo)]
+    }
   ]
   v(4em)
 
@@ -298,7 +303,7 @@
       if a not in actors { actors.push(a) }
     }
   }
-  let steps = rows.map(r => (r.at(1), r.at(2), r.at(3)))
+  let steps = rows.map(r => (r.at(0), r.at(1), r.at(2), r.at(3)))
   figure(ladder(actors: actors, steps: steps), caption: caption)
 }
 

@@ -10,7 +10,7 @@ Specification,Covers,Published as
 "Transfer of Care Acute Inpatient Discharge","The discharge document a trust sends to a practice over MESH","Standards directory"
 "MESH API","Organisation-to-organisation transport, with workflow IDs and delivery reports","API catalogue"
 "National Record Locator – FHIR API","Where a shared document is, and how to retrieve it","API catalogue"
-"Booking and Referral – FHIR API (BaRS)","Referrals, bookings and document pointers","Standards directory"
+"Booking and Referral – FHIR API (BaRS)","Referrals, bookings, and document pointers","Standards directory"
 "EPS FHIR Prescribing API; EPS Prescription Tracker FHIR API","Creating a prescription; tracking one","API catalogue"
 "PDS – FHIR API; PDS MESH","Demographics and NHS number; bulk extracts","API catalogue"
 "e-RS Patient Care – FHIR API","Referrals and bookings, on behalf of the aggregator","API catalogue"
