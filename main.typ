@@ -1210,7 +1210,7 @@ directions record the island's access to the NHS App and NHS login, and its
 GPs run a patient IT system supplied through the Isle of Man Government.
 #cite(<govim-emis>, <iom-nhsapp>)
 
-= Current initiatives
+= Current initiatives <sec-initiatives>
 Several initiatives address the gap in @sec-rights, where access is owed
 by each controller separately. Two are national programmes and one is a
 patient-held record (@sec-phr). Each sits above the existing records

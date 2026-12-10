@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check that the review streams still cover the note.
 
-`REVIEW.md` names sections by heading and label, so a rename in `main.typ`
-silently empties a stream. This script fails when:
+A stream names a section by its heading or by the section's own `sec-` label,
+so a rename in `main.typ` does not silently empty a stream as long as the
+stream holds the label. This script fails when:
 
   * a top-level section in `main.typ` is named by no stream, or
   * a stream names a `sec-` label that `main.typ` does not define.
@@ -50,11 +51,18 @@ def main() -> int:
     problems = []
 
     for title, label, number in sections:
-        claimed = [name for name, body in agents.items() if title.lower() in body.lower()]
+        claimed = []
+        for name, body in agents.items():
+            quoted = title.lower() in body.lower()
+            labelled = label is not None and label in body
+            if quoted or labelled:
+                claimed.append(name)
         if not claimed:
-            problems.append(
-                f"main.typ:{number}: `= {title}` is in no stream's scope"
-            )
+            if label is None:
+                reason = "has no label, and no stream quotes the heading"
+            else:
+                reason = f"({label}) is in no stream's scope"
+            problems.append(f"main.typ:{number}: `= {title}` {reason}")
 
     for name, body in agents.items():
         for label in set(re.findall(r"\b(sec-[a-z0-9-]+)\b", body)):
