@@ -253,7 +253,7 @@
   let n = node-of(id)
   grid(
     columns: (auto, auto),
-    column-gutter: 3pt,
+    column-gutter: 5pt,
     align: horizon,
     class-swatch(n.class, w: 9pt, h: 6.5pt),
     text(font: sans, size: 8pt)[#id],
