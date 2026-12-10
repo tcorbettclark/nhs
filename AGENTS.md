@@ -91,8 +91,12 @@ These look like errors; they are not.
   need Typst and a link to it should not go stale; the cover links it. In HTML mode the template
   exports the body only, and a figure that draws in the PDF must render its
   data as a table, or the Markdown loses it: `fig-counts`, `fig-epr-kinds` and
-  `fig-plumbing` each do this. `llms.txt` at the repository root indexes that
-  edition for agents, following the llms.txt convention; keep its links current.
+  `fig-plumbing` each do this. The same run writes one file per numbered
+  section to `out/sections/`, with an index, for a fetch that caps before the
+  whole note arrives; those files are committed too. `llms.txt` at the
+  repository root indexes the edition and the sections, following the llms.txt
+  convention; its section list is generated between markers by
+  `tools/markdown.py`, so do not edit that block by hand.
 - Tables: CSV in `data/`, first row the header, rendered with
   `#datatable(path, widths, caption: [...])`. Widths are percentages summing to
   100. First column bold unless `bold-first: false`.

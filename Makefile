@@ -20,7 +20,8 @@ $(PDF): $(DEPS) | $(OUT)
 
 # The Markdown edition is built from the HTML export of the same source: the
 # template exports the body only, and a figure renders its data as a table.
-# Committed, because a retrieval pipeline should not need Typst.
+# Committed, because a retrieval pipeline should not need Typst. The script
+# also writes out/sections/ and refreshes the section list in llms.txt.
 $(MD): $(DEPS) tools/markdown.py | $(OUT)
 	typst compile --features html --format html --input date=$(DATE) --input target=html main.typ $(OUT)/.note.html
 	python3 tools/markdown.py $(OUT)/.note.html $@ --date $(DATE)

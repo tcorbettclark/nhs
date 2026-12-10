@@ -25,6 +25,10 @@ READING_NOTE = """\
 This is the Markdown edition of a cited research note. The PDF is the edition of
 record; this file exists so that a machine can read it.
 
+- This file is the complete note: About, twelve numbered sections and the
+  reference list, in that order. Section 1 has nine subsections. If a copy
+  stops before the References, it was truncated; fetch the rest rather than
+  inferring the contents from About or the list below.
 - Headings carry the same numbers as the PDF. A `###` subsection is the natural
   retrieval unit; keep its heading with the text.
 - Citation numbers such as [12] refer to the reference list at the end, which
@@ -36,6 +40,8 @@ record; this file exists so that a machine can read it.
   same rows.
 - Every factual statement carries its citation, and a quotation keeps the
   source's wording and punctuation.
+- Each numbered section is also published on its own under `sections/`, for a
+  fetch that caps before the whole file arrives.
 - Figures and counts are current at the date on the cover. A later edition may
   differ.
 """
@@ -92,6 +98,10 @@ def main() -> int:
     parser.add_argument("html", type=Path)
     parser.add_argument("markdown", type=Path)
     parser.add_argument("--date", default="")
+    parser.add_argument(
+        "--base-url",
+        default="https://raw.githubusercontent.com/tcorbettclark/nhs/main",
+    )
     args = parser.parse_args()
 
     page = args.html.read_text(encoding="utf-8")
@@ -125,9 +135,96 @@ def main() -> int:
         "## About\n\nThis document addresses the following questions:",
         1,
     )
-    args.markdown.write_text("\n".join(front) + READING_NOTE + "\n" + body, encoding="utf-8")
-    print(f"{args.markdown}: {len(body.splitlines())} lines")
+    # A contents list makes the note's extent visible in the first few thousand
+    # tokens, so a truncated fetch cannot mistake section 1 for the whole file.
+    headings = [
+        h for h in re.findall(r"^## (.+)$", body, re.M)
+        if h not in {"About", "Contents", "References"}
+    ]
+    contents = "## Contents\n\n" + "\n".join(f"- {h}" for h in headings) + "\n\n"
+    body = contents + body
+    body = body.rstrip()
+    args.markdown.write_text(
+        "\n".join(front) + READING_NOTE + "\n" + body
+        + "\n\n---\n\nEnd of the note.\n",
+        encoding="utf-8",
+    )
+
+    chunks = section_chunks(body)
+    sections_dir = args.markdown.parent / "sections"
+    sections_dir.mkdir(exist_ok=True)
+    for old in sections_dir.glob("*.md"):
+        old.unlink()
+    for number, heading, text in chunks:
+        name = f"{number:02d}-{slug(heading)}.md"
+        head = [
+            "---",
+            f'title: "{number} {heading}"',
+            f"part: {number}",
+            f"of: {len(chunks)}",
+            f'date: "{args.date}"',
+            'parent: "out/nhs.md"',
+            'source: "https://github.com/tcorbettclark/nhs"',
+            "---",
+            "",
+        ]
+        lead = (
+            f"Part {number} of {len(chunks)} of *{title}*. The complete note is "
+            "`out/nhs.md`; its reference list is at the end, and the section, "
+            "table and figure numbers in the text resolve there.\n"
+        )
+        (sections_dir / name).write_text(
+            "\n".join(head) + f"# {number} {heading}\n\n" + lead + "\n" + text + "\n",
+            encoding="utf-8",
+        )
+    index = ["# Sections", "", f"*{title}*, section by section.", ""]
+    index += [
+        f"- [{n} {h}]({args.base_url}/out/sections/{n:02d}-{slug(h)}.md)"
+        for n, h, _ in chunks
+    ]
+    index += ["", f"- [The complete note]({args.base_url}/out/nhs.md)", ""]
+    (sections_dir / "index.md").write_text("\n".join(index), encoding="utf-8")
+
+    update_llms(args.base_url, chunks)
+    print(f"{args.markdown}: {len(body.splitlines())} lines, {len(chunks)} sections")
     return 0
+
+
+def section_chunks(body: str) -> list[tuple[int, str, str]]:
+    out = []
+    for chunk in re.split(r"^## ", body, flags=re.M)[1:]:
+        heading, _, text = chunk.partition("\n")
+        match = re.match(r"(\d+)\s+(.*)", heading.strip())
+        if match:
+            out.append((int(match.group(1)), match.group(2).strip(), text.strip()))
+    return out
+
+
+def slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def update_llms(base_url: str, chunks: list[tuple[int, str, str]]) -> None:
+    path = Path(__file__).resolve().parent.parent / "llms.txt"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="utf-8")
+    start, end = "<!-- sections:start -->", "<!-- sections:end -->"
+    if start not in text or end not in text:
+        return
+    block = [start, "## Sections", ""]
+    block += [
+        f"- [{n} {h}]({base_url}/out/sections/{n:02d}-{slug(h)}.md)"
+        for n, h, _ in chunks
+    ]
+    block += [end]
+    text = re.sub(
+        re.escape(start) + r".*?" + re.escape(end),
+        "\n".join(block),
+        text,
+        flags=re.S,
+    )
+    path.write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":

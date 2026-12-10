@@ -499,7 +499,7 @@ independent provider of ordinary and day-case admissions. #cite(<toc-discharge-s
     <nhsapp-tech-spec>)]) <fig-plumbing>
 ]
 
-Each subsection below walks through a different routine activity, using the same ids as shown in the map at @fig-plumbing on #pageref(<fig-plumbing>).
+Each subsection below walks through a different routine activity, using the same ids as shown in the map at @fig-plumbing.
 
 == Registering at a practice
 A patient joins a practice so that one practice holds the record of their
@@ -899,7 +899,7 @@ itself never appears in the App.
   <pca-how>, <nhsapp-messaging-privacy>)])
 
 NHS England's specification lists three integration patterns for the
-App's twenty integrations. @fig-patterns on #pageref(<fig-patterns>) and below splits the API pattern by which organisation holds the interface.
+App's twenty integrations. @fig-patterns sets them out, splitting the API pattern by which organisation holds the interface.
 
 - #strong[National API.] The App calls the NHS API platform, which calls
   the producer, with the NHS login ID token, and formats the

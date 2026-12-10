@@ -10,6 +10,10 @@ source: "https://github.com/tcorbettclark/nhs"
 This is the Markdown edition of a cited research note. The PDF is the edition of
 record; this file exists so that a machine can read it.
 
+- This file is the complete note: About, twelve numbered sections and the
+  reference list, in that order. Section 1 has nine subsections. If a copy
+  stops before the References, it was truncated; fetch the rest rather than
+  inferring the contents from About or the list below.
 - Headings carry the same numbers as the PDF. A `###` subsection is the natural
   retrieval unit; keep its heading with the text.
 - Citation numbers such as [12] refer to the reference list at the end, which
@@ -21,8 +25,25 @@ record; this file exists so that a machine can read it.
   same rows.
 - Every factual statement carries its citation, and a quotation keeps the
   source's wording and punctuation.
+- Each numbered section is also published on its own under `sections/`, for a
+  fetch that caps before the whole file arrives.
 - Figures and counts are current at the date on the cover. A later edition may
   differ.
+
+## Contents
+
+- 1 Systems overview
+- 2 System breakdown by type
+- 3 Routine activities
+- 4 The NHS App
+- 5 Patients’ rights and supplier obligations
+- 6 Patient data standards
+- 7 The devolved nations
+- 8 Current initiatives
+- 9 Outages and ransomware attacks
+- 10 Summary
+- 11 Glossary
+- 12 Appendix
 
 ## About
 
@@ -439,7 +460,7 @@ The Transfer of Care standard for acute inpatient discharge governs “the creat
 | C1   | P3  | summary            |
 | P1   | I1  | birth notification |
 
-Each subsection below walks through a different routine activity, using the same ids as shown in the map at Table 12 on Table 12.
+Each subsection below walks through a different routine activity, using the same ids as shown in the map at Table 12.
 
 ### 3.1 Registering at a practice
 
@@ -708,7 +729,7 @@ Appointments and referrals come from the e-Referral Service (e-RS) and the Patie
 | **Nominated pharmacy** | PDS, with NHS Service Search for the choice | National API | Read and write | No in the App; it is a PDS record |
 | **Organ donation decision** | NHS Blood and Transplant | National API | Write | No in the App; held by NHS Blood and Transplant |
 
-NHS England’s specification lists three integration patterns for the App’s twenty integrations. Figure 15 on Figure 15 and below splits the API pattern by which organisation holds the interface.
+NHS England’s specification lists three integration patterns for the App’s twenty integrations. Figure 15 sets them out, splitting the API pattern by which organisation holds the interface.
 
 - **National API.** The App calls the NHS API platform, which calls the producer, with the NHS login ID token, and formats the answer for the screen.
 - **Supplier interface.** The GP record, its documents and test results, and the repeat request go through IM1 to the practice’s system.
@@ -1343,3 +1364,7 @@ Statutes and regulations that create duties over records.
 - [153] Digital Health and Care NI, “encompass.” \[Online\]. Available: <https://dhcni.hscni.net/digital-portfolio/encompass/>
 - [154] Information Commissioner's Office, “Individual rights (UK GDPR guidance and resources).” \[Online\]. Available: <https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/>
 - [155] NHS England Digital, “NHS App Management Information — September 2026.” \[Online\]. Available: <https://digital.nhs.uk/data-and-information/publications/statistical/nhs-app-statistics/september-2026>
+
+---
+
+End of the note.

@@ -19,10 +19,8 @@
   else { ks.map(k => base-cite(k)).join([, ]) }
 }
 
-// The Markdown edition is built with --input target=html. A page reference is
-// meaningless there, so a figure reference gives its number, not its page.
+// The Markdown edition is built with --input target=html.
 #let html-target = sys.inputs.at("target", default: "paged") == "html"
-#let pageref(label) = if html-target { ref(label) } else { ref(label, form: "page") }
 
 #let report(
   title: "",
