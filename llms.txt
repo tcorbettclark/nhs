@@ -1,0 +1,19 @@
+# Research on Patient Records in the NHS
+
+> A cited research note on how patient records are held and moved in the NHS, in England and the devolved nations. Every factual statement carries its citation, and the sources are listed at the end of the note.
+
+- Markdown edition, for agents: https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/nhs.md
+- Repository: https://github.com/tcorbettclark/nhs
+
+## Files
+
+- [Research on Patient Records in the NHS](https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/nhs.md): the whole note in Markdown, with headings, tables and the reference list. A `###` subsection is the natural retrieval unit; keep its heading with the text.
+- [References](https://raw.githubusercontent.com/tcorbettclark/nhs/main/refs.yml): the bibliography as YAML, every key the note cites.
+- [System nodes](https://raw.githubusercontent.com/tcorbettclark/nhs/main/data/nodes.csv): node ids, names and classes used in the system map and the activity tables.
+- [Glossary](https://raw.githubusercontent.com/tcorbettclark/nhs/main/data/glossary.csv): identity facts for each term: expansion, type, what it is, pedigree, scope and source.
+
+## Notes
+
+- The PDF is the edition of record; it is built locally with `make` and not kept in the repository.
+- Figures and counts are current at the date in the Markdown's front matter. A later edition may differ.
+- Cite the source each claim names, not the note.

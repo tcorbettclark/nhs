@@ -47,9 +47,9 @@
   ],
   notice: [
     LLM agent edition:
-    #link("https://github.com/tcorbettclark/nhs/blob/main/out/nhs.md")[https://github.com/tcorbettclark/nhs/blob/main/out/nhs.md]
+    #link("https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/nhs.md")[https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/nhs.md]
   ],
-  description: "Research note on how NHS patient records are held and moved. LLM agent edition (Markdown): https://github.com/tcorbettclark/nhs/blob/main/out/nhs.md",
+  description: "Research note on how NHS patient records are held and moved. LLM agent edition (Markdown): https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/nhs.md",
   keywords: ("NHS", "patient records", "health records", "interoperability", "NHS App"),
 )
 
