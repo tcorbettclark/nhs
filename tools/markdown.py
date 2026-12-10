@@ -112,7 +112,7 @@ def main() -> int:
         f'title: "{title}"',
         f'author: "{author}"',
         f'date: "{args.date}"',
-        'edition: "Markdown, for machine reading"',
+        'edition: "LLM agent edition (Markdown)"',
         'source: "https://github.com/tcorbettclark/nhs"',
         "---",
         "",

@@ -9,3 +9,6 @@
 
 # Review audit trail (untracked by design, see REVIEW.md)
 review/
+
+# Build intermediates
+*.html

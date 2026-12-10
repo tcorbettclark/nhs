@@ -1,24 +1,36 @@
-# Output is stamped with the build date: nhs_YYYY-MM-DD.pdf
+# Three documents, one build: the note in two forms and the App working note.
+# All three are stamped with the build date and written to out/.
 DATE := $(shell date "+%Y-%m-%d")
+OUT  := out
 
-PDF  := nhs_$(DATE).pdf
+PDF := $(OUT)/nhs_$(DATE).pdf
+MD  := $(OUT)/nhs_$(DATE).md
+APP := $(OUT)/app-extension.pdf
+
 DEPS := main.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ)
 
-$(PDF): $(DEPS)
+all: $(PDF) $(MD) $(APP)
+
+$(OUT):
+	mkdir -p $(OUT)
+
+$(PDF): $(DEPS) | $(OUT)
 	typst compile main.typ $@ --input date=$(DATE)
 
-# Working note on extending the App. Separate from the research note's build.
-app-extension.pdf: app-extension.typ theme.typ refs.yml $(wildcard data/*.csv)
+# The Markdown edition is built from the HTML export of the same source: the
+# template exports the body only, and a figure renders its data as a table.
+# Committed, because a retrieval pipeline should not need Typst.
+$(MD): $(DEPS) tools/markdown.py | $(OUT)
+	typst compile --features html --format html --input date=$(DATE) --input target=html main.typ $(OUT)/.note.html
+	python3 tools/markdown.py $(OUT)/.note.html $@ --date $(DATE)
+	rm -f $(OUT)/.note.html
+
+# Working note on extending the App. Separate source, same build and date.
+$(APP): app-extension.typ theme.typ refs.yml $(wildcard data/*.csv) | $(OUT)
 	typst compile app-extension.typ $@ --input date=$(DATE)
 
-app-extension: app-extension.pdf
-
-# Markdown edition for machine reading, from the same source: the HTML export
-# carries the body only, and a figure renders its data as a table. Committed,
-# so a RAG pipeline needs no Typst.
-md:
-	typst compile --features html --format html --input date=$(DATE) --input target=html main.typ /tmp/nhs-note.html
-	python3 tools/markdown.py /tmp/nhs-note.html nhs-patient-records.md --date $(DATE)
+app-extension: $(APP)
+md: $(MD)
 
 # Glossary rows must cover every term in the prose and agree with every
 # expansion written there. Run before a release build.
@@ -60,12 +72,15 @@ figs: $(FIGS)
 	@ls -1 figs/*.pdf
 
 watch:
-	typst watch main.typ nhs.pdf --input date=$(DATE)
+	@mkdir -p $(OUT)
+	typst watch main.typ $(OUT)/nhs.pdf --input date=$(DATE)
 
 preview: $(PDF)
 	pdftoppm -png -r 110 $(PDF) /tmp/nhs-page
 
+# The Markdown edition is committed, so clean removes the PDFs and the
+# temporary HTML but keeps whatever is tracked in out/.
 clean:
-	rm -f nhs_*.pdf data.pdf
+	rm -f $(OUT)/*.pdf $(OUT)/.note.html nhs_*.pdf app-extension.pdf data.pdf
 
-.PHONY: md check review-check review-status review-apply review-quotes review-clean figs watch preview clean app-extension
+.PHONY: all md app-extension check review-check review-status review-apply review-quotes review-clean figs watch preview clean

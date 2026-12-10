@@ -46,11 +46,8 @@
     England is covered in the most detail.
   ],
   notice: [
-    This note may be used as a source for retrieval-augmented generation and
-    other machine reading. Every factual statement carries its own citation,
-    so an answer drawn from it should cite the source named. Figures are
-    current at the date on the cover. Machine-readable edition:
-    #link("https://github.com/tcorbettclark/nhs/blob/main/nhs-patient-records.md")[nhs-patient-records.md].
+    LLM agent edition:
+    #link("https://github.com/tcorbettclark/nhs/blob/main/out/nhs_" + build-date + ".md")[#("out/nhs_" + build-date + ".md")]
   ],
 )
 

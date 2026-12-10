@@ -24,7 +24,7 @@ GLOSSARY = ROOT / "data" / "glossary.csv"
 # date format, initials of people, markup, and the in-house build and vendor
 # names that appear inside one row of epr.csv.
 ALLOW = {
-    "A&E", "API", "CSV", "GP", "ID", "IT", "NHS", "PDF", "REST", "UK", "URL",
+    "A&E", "API", "CSV", "GP", "ID", "IT", "LLM", "NHS", "PDF", "REST", "UK", "URL",
     "HTML", "CT", "US", "DD", "MM", "YYYY-MM-DD", "TBC", "TCC", "OFFICIAL",
     "RS", "MAXIMS", "IMS", "EGTON",
     "CHARTS", "PICS", "PPM", "UHS", "YAS", "ESO", "EPCR", "CGI", "GOSH",
