@@ -28,8 +28,8 @@ actor and a number.
    is, what an index holds or what a portal does. Start with the claim about
    the specific system.
 7. State the thing. Never reach it by rejecting a strawman ("not X but Y",
-   "not just A but B"), including in a heading: "What is not in the App"
-   becomes "Limits of the App".
+   "not just A but B"), including in a heading: "What the App cannot do"
+   becomes "Limitations".
 8. Prefer the number, the date, the named rule, the system or the file. "About
    3,700 practices", not "a large number of practices". No triads of
    adjectives ("faster, safer and more joined up").

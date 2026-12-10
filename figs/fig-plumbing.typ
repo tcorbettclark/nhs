@@ -71,6 +71,7 @@
   "  S2 -> P3 [label=\"documents\"]",
   "  C1 -> X3 [label=\"summary\"]",
   "  C1 -> P1 [label=\"summary\"]",
+  "  I1 -> P1 [label=\"demographics\"]",
   "  C1 -> P3 [label=\"summary\"]",
   "  P1 -> I1 [label=\"birth notification\"]",
   "}",
@@ -97,11 +98,10 @@
     swatch("store", "store"), swatch("copy", "copy"), swatch("index", "index"),
     swatch("transfer", "transfer"), swatch("portal", "portal"), swatch("transaction", "transaction"),
   ))
-  #v(5pt)
+  #v(3pt)
   #text(size: 7.5pt, style: "italic")[
-    Not shown: the rest of a trust's systems, the message inbox the App
-    holds, community and mental health records, and the other services to
-    which the App links.
+    Not shown: the rest of a trust's systems, community and mental health
+    records, and the App's other integrations.
   ]
 ]
 
