@@ -137,12 +137,15 @@ def main() -> int:
     )
     # A contents list makes the note's extent visible in the first few thousand
     # tokens, so a truncated fetch cannot mistake section 1 for the whole file.
-    headings = [
-        h for h in re.findall(r"^## (.+)$", body, re.M)
-        if h not in {"About", "Contents", "References"}
+    # Each entry links its own file, so the links are seen before any cap hits.
+    chunks = section_chunks(body)
+    contents = ["## Contents", ""]
+    contents += [
+        f"- [{n} {h}]({args.base_url}/out/sections/{n:02d}-{slug(h)}.md)"
+        for n, h, _ in chunks
     ]
-    contents = "## Contents\n\n" + "\n".join(f"- {h}" for h in headings) + "\n\n"
-    body = contents + body
+    contents += ["", ""]
+    body = "\n".join(contents) + body
     body = body.rstrip()
     args.markdown.write_text(
         "\n".join(front) + READING_NOTE + "\n" + body
@@ -150,7 +153,6 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    chunks = section_chunks(body)
     sections_dir = args.markdown.parent / "sections"
     sections_dir.mkdir(exist_ok=True)
     for old in sections_dir.glob("*.md"):
