@@ -24,8 +24,23 @@
 #let html-target = sys.inputs.at("target", default: "paged") == "html"
 #let pageref(label) = if html-target { ref(label) } else { ref(label, form: "page") }
 
-#let report(title: "", author: "", date: "", about: none, notice: none, repo: none, body) = {
-  set document(title: title, author: author)
+#let report(
+  title: "",
+  author: "",
+  date: "",
+  about: none,
+  notice: none,
+  repo: none,
+  description: none,
+  keywords: (),
+  body,
+) = {
+  set document(
+    title: title,
+    author: author,
+    description: description,
+    keywords: keywords,
+  )
 
   set page(
     paper: "a4",
@@ -107,6 +122,11 @@
       v(0.5em)
       text(size: 9pt)[#link(repo)]
     }
+
+    #if notice != none {
+      v(0.7em)
+      text(size: 9pt, fill: luma(70))[#notice]
+    }
   ]
   v(4em)
 
@@ -115,11 +135,6 @@
   // separately so that About stays a contents list.
   if about != none {
     about
-  }
-  if notice != none {
-    block(above: 2.2em, width: 100%)[
-      #text(size: 8.5pt, fill: luma(70))[#notice]
-    ]
   }
   pagebreak()
 
