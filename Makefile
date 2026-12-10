@@ -1,10 +1,11 @@
 # Three documents, one build: the note in two forms and the App working note.
-# All three are stamped with the build date and written to out/.
+# Everything is written to out/. The PDFs carry the build date; the Markdown
+# edition keeps one stable name, because a link to it should not go stale.
 DATE := $(shell date "+%Y-%m-%d")
 OUT  := out
 
 PDF := $(OUT)/nhs_$(DATE).pdf
-MD  := $(OUT)/nhs_$(DATE).md
+MD  := $(OUT)/nhs.md
 APP := $(OUT)/app-extension.pdf
 
 DEPS := main.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ)

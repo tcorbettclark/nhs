@@ -47,7 +47,7 @@
   ],
   notice: [
     LLM agent edition:
-    #link("https://github.com/tcorbettclark/nhs/blob/main/out/nhs_" + build-date + ".md")[#("out/nhs_" + build-date + ".md")]
+    #link("https://github.com/tcorbettclark/nhs/blob/main/out/nhs.md")[out/nhs.md]
   ],
 )
 

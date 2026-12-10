@@ -81,14 +81,14 @@ These look like errors; they are not.
 
 ## Repository mechanics
 
-- Build: `make` writes three files to `out/`, all stamped by the `date` input:
-  `nhs_YYYY-MM-DD.pdf`, `nhs_YYYY-MM-DD.md` and `app-extension.pdf`. PDFs are
-  gitignored; the Markdown edition is committed. `make md` and
+- Build: `make` writes three files to `out/`: `nhs_YYYY-MM-DD.pdf`,
+  `nhs.md` and `app-extension.pdf`, the PDFs stamped by the `date` input. PDFs
+  are gitignored; the Markdown edition is committed. `make md` and
   `make app-extension` build one of them.
 - Machine-readable edition: the Markdown file is the note's HTML export
   (`--input target=html`) converted by `tools/markdown.py`. It is committed
-  with the same date as the PDF, because a retrieval pipeline should not need
-  Typst, and the cover links its path in `out/`. In HTML mode the template
+  under one stable name, `out/nhs.md`, because a retrieval pipeline should not
+  need Typst and a link to it should not go stale; the cover links it. In HTML mode the template
   exports the body only, and a figure that draws in the PDF must render its
   data as a table, or the Markdown loses it: `fig-counts`, `fig-epr-kinds` and
   `fig-plumbing` each do this.
