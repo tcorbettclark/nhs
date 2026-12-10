@@ -30,7 +30,7 @@ House rules. Check the prose in your scope against VOICE.md for every prose rule
 Scope discipline. Audit the whole of your scope; a skipped citation wastes the run. Do not chase small numeric differences between publications of different dates; note them once as time-sensitive. Do not report the same fault twice.
 
 Report format. Markdown, no preamble: `## Scope` (sections, keys covered, keys not fetched and why); `## A. Evidence` (a table of every claim that is not cleanly Supported: line, key, claim, what the source says, verdict, severity Critical/Major/Minor, plus a count of the Supported ones); `## B. Reference faults` (a key that does not support the claim it is cited for, or cites the wrong document, page or edition; metadata, link health, currency and better sources belong to the references stream); `## C. Rule findings`; `## D. Consistency inside your scope` (prose against tables and figures); `## E. Summary` (numbered findings by severity, one line each, marked fix, consider or note). Stop when every key in your scope has a verdict.
-Your stream is data/glossary.csv (every row, against the source named in its `cite` column), the glossary code at the end of main.typ, the appendix that groups the same rows by type (`sec-appendix`), and tools/glossary.py to see what the checker already covers.
+Your stream is `sec-glossary` and `sec-appendix`: data/glossary.csv (every row, against the source named in its `cite` column), the glossary code at the end of main.typ, the appendix that groups the same rows by type, and tools/glossary.py to see what the checker already covers.
 
 The wording of an expansion in the running text belongs to the prose stream. You own the row: whether it exists, what it says, and whether the `cite` column supports it.
 

@@ -1330,7 +1330,7 @@ Three incidents took a hosted service offline:
   EMIS system going down four or five times in 2024".
   #cite(<gponline-emis-outage>)
 
-= Summary
+= Summary <sec-summary>
 England keeps a patient's records in several places. About 6,215 GP
 practices hold the longitudinal record on EMIS Web or SystmOne.
 #cite(<gponline-medicus>) Each of about 200 trusts holds its own EPR, and

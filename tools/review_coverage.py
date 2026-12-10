@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check that the review streams still cover the note.
 
-A stream names a section by its heading or by the section's own `sec-` label,
-so a rename in `main.typ` does not silently empty a stream as long as the
-stream holds the label. This script fails when:
+A stream addresses a section by its `sec-` label, never by its heading, so a
+rename never touches a stream. This script fails when:
 
-  * a top-level section in `main.typ` is named by no stream, or
+  * a top-level section has no label, or
+  * a top-level section's label is named by no stream, or
   * a stream names a `sec-` label that `main.typ` does not define.
 
 Run it before a review and after any restructuring of the note.
@@ -51,18 +51,16 @@ def main() -> int:
     problems = []
 
     for title, label, number in sections:
-        claimed = []
-        for name, body in agents.items():
-            quoted = title.lower() in body.lower()
-            labelled = label is not None and label in body
-            if quoted or labelled:
-                claimed.append(name)
+        if label is None:
+            problems.append(
+                f"main.typ:{number}: `= {title}` has no sec- label, and streams address sections by label"
+            )
+            continue
+        claimed = [name for name, body in agents.items() if label in body]
         if not claimed:
-            if label is None:
-                reason = "has no label, and no stream quotes the heading"
-            else:
-                reason = f"({label}) is in no stream's scope"
-            problems.append(f"main.typ:{number}: `= {title}` {reason}")
+            problems.append(
+                f"main.typ:{number}: `= {title}` ({label}) is in no stream's scope"
+            )
 
     for name, body in agents.items():
         for label in set(re.findall(r"\b(sec-[a-z0-9-]+)\b", body)):

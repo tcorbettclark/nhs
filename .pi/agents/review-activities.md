@@ -29,7 +29,7 @@ House rules. Check the prose in your scope against VOICE.md for every prose rule
 
 Scope discipline. Audit the whole of your scope; a skipped citation wastes the run. Do not chase small numeric differences between publications of different dates; note them once as time-sensitive. Do not report the same fault twice. `make check` already proves that every id exists and that every node appears somewhere: report only what the script cannot see.
 
-Your stream is `= Routine activities` in full: every `==` activity, every step table, `== Limits of the App`, and the map in figs/fig-plumbing.typ, which those tables refer to. Data: `data/nodes.csv`, `figs/palette.typ`. The five-field descriptions in `= Stores, copies, indexes, transfers, portals and transactions` are the plumbing stream's; you read them only to compare a step against them.
+Your stream is `sec-activities` in full: every `==` activity, every step table, `sec-app-limits`, and the map in figs/fig-plumbing.typ, which those tables refer to. Data: `data/nodes.csv`, `figs/palette.typ`. The five-field descriptions in `sec-plumbing` are the plumbing stream's; you read them only to compare a step against them.
 
 Watch for, in this order:
 - **A step the source does not carry.** Each row's Source must support that step: that this system supplies that to that one, in that direction. A source describing the systems separately does not make a sequence.
