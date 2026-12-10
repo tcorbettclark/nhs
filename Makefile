@@ -7,6 +7,12 @@ DEPS := main.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ
 $(PDF): $(DEPS)
 	typst compile main.typ $@ --input date=$(DATE)
 
+# Working note on extending the App. Separate from the research note's build.
+app-extension.pdf: app-extension.typ theme.typ refs.yml $(wildcard data/*.csv)
+	typst compile app-extension.typ $@ --input date=$(DATE)
+
+app-extension: app-extension.pdf
+
 # Glossary rows must cover every term in the prose and agree with every
 # expansion written there. Run before a release build.
 check:
@@ -55,4 +61,4 @@ preview: $(PDF)
 clean:
 	rm -f nhs_*.pdf data.pdf
 
-.PHONY: check review-check review-status review-apply review-quotes review-clean figs watch preview clean
+.PHONY: check review-check review-status review-apply review-quotes review-clean figs watch preview clean app-extension
