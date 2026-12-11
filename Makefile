@@ -35,7 +35,8 @@ app-extension: $(APP)
 md: $(MD)
 
 # Glossary rows must cover every term in the prose and agree with every
-# expansion written there. Run before a release build.
+# expansion written there. The App note prints the terms it uses, so its list
+# must match the words in app-extension.typ. Run before a release build.
 check:
 	python3 tools/glossary.py
 	python3 tools/nodes.py

@@ -120,7 +120,11 @@ These look like errors; they are not.
   an expansion in the text disagrees. The glossary prints the type as a
   two-letter code (Or, Pr, Se, Sy, In, St, Te, La) with a legend above the
   table, and each type section opens with one sentence saying what that type of
-  thing is; the CSV holds the full word.
+  thing is; the CSV holds the full word. `app-extension.typ` prints the terms
+  its own text uses, held in its `#let app-terms` tuple and filtered from the
+  same rows, with no type column and no grouping by type; `make check` fails
+  when that tuple and the file disagree, because Typst cannot read the prose it
+  is setting.
 - Figures: `figs/fig-*.typ`, each exporting `fig`, imported by `main.typ` and
   wrapped in `#figure` with a noun-phrase caption. The lane diagram uses
   `figs/lib.typ`, where a dot marks the end that asks first, an arrowhead in the

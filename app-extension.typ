@@ -637,5 +637,24 @@ model or an exchange. None gives the App a national patient route to the
 trust record. A broker leaves the App's one API in place and adds no store; a
 copy adds one store behind it.
 
+= Glossary <sec-glossary>
+
+// Typst cannot read its own prose, so the terms the glossary prints are
+// written out here and `make check` fails if this list and the words in this
+// file disagree. A term counts as used if it or one of its aliases in
+// data/glossary.csv appears in the file.
+#let app-terms = (
+  "111", "DAPB4020", "EMIS", "EMIS Web", "EPR", "EPS", "e-RS", "FDP",
+  "FHIR", "GP Connect", "IM1", "ITK3", "Medicus", "MESH", "NCRS",
+  "NHS App", "NHS login", "NRL", "PCA", "PDS", "PHR",
+  "Records Management Code of Practice", "SCR", "Spine", "SPR", "SystmOne",
+  "UK Core FHIR R4", "Wayfinder",
+)
+#gloss-table(
+  gloss-rows.filter(r => r.term in app-terms),
+  cols: ("term", "expansion", "what", "pedigree", "cite"),
+  widths: (19%, 19%, 28%, 28%, 6%),
+)
+
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)
