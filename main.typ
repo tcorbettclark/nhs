@@ -26,9 +26,11 @@
       #align(center)[
         #set text(font: sans, size: 14pt, weight: "bold")
         About
+        #v(1em)
       ]
     ]
-    This document addresses the following questions:
+
+    This document synthesises information from public sources to try to address the following questions:
 
     + What are the major systems holding patient records today, and how many
       are there?
