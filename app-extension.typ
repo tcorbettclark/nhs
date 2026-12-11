@@ -187,8 +187,8 @@ it through the National Care Records Service and some through a regional
 shared care record application. #cite(<nrl-service>) No patient queries it,
 and no trust running a patient-facing FHIR document endpoint could be found.
 
-Patients Know Best could be a possible approach as it accepts documents from
-trusts and publishes its own FHIR R4 API. #cite(<pkb-document-reference>,
+Patients Know Best is a possible approach. It accepts documents from trusts
+and publishes its own FHIR R4 API. #cite(<pkb-document-reference>,
 <pkb-fhir-api>) However, only 31 of about 200 trusts use it, and organisations
 pay for it. #cite(<techregister-pkb>, <pkb-1in6>, <epr-list-6b>) The platform
 holds the copy, so the patient's rights, retention, and correction attach to
