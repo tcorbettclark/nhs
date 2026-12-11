@@ -7,6 +7,7 @@
 #import "figs/fig-opt-a.typ": fig as fig-opt-a
 #import "figs/fig-opt-b.typ": fig as fig-opt-b
 #import "figs/fig-opt-c.typ": fig as fig-opt-c
+#import "figs/fig-opt-d.typ": fig as fig-opt-d
 
 #let build-date = sys.inputs.at("date", default: "2026-12-10")
 #let stamp = datetime(
@@ -26,8 +27,8 @@
 )
 
 #show: report.with(
-  title: "Possible approaches to extend the NHS App",
-  author: "TCC",
+  title: "Approaches to extend the NHS App",
+  author: "Dr Timothy Corbett-Clark",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
   about: [
     #block(above: 0pt, below: 0.9em, width: 100%)[
@@ -39,28 +40,30 @@
     The document explores approaches to extend the NHS App. It covers:
 
     + Scope of an extension, with assumptions.
-    + Quick overview of the App today.
-    + Three possible approaches.
+    + Overview of the App today.
+    + Four possible approaches.
     + Challenges and benefits.
     + Open questions and issues.
+    + TODO: complete once rest of doc updated
   ],
 )
 
 = The scope <sec-scope>
-The NHS App provides patients with access to their GP records and some related hospital data, but it does not
-include records created by trusts during any hospital treatments. What would it take to add those hospital records?
+The NHS App provides patients with access to their GP records and some related hospital data, but it does not include records created by trusts during any hospital treatments.
+What would it take to add those hospital records?
 
-The scope is:
+The working assumptions/requirements are:
 
 - Read-only access to a copy of the patient's own hospital records, as permitted by the originating trust.
-- Ultimately include records from all trust types, but starting with acute.
+- The records do not need to be structured; just human readable.
+- Ultimately include records from all trust types, but starting with acute care trusts.
 - Show clear provenance and timestamp metadata.
 - Optional notification to the patient when new data appears in their record.
-- No integration or linkage with existing information displayed in the App is necessary.
+- No integration or linkage with existing information displayed in the App.
 - England only (the NHS App is England and the Isle of Man; Wales, Scotland and Northern Ireland have their own apps and records).
-- Imaging, social care, private care and write paths are out of scope.
+- Imaging, social care, and private care are out of scope.
 
-The primary objective is to find practical and uncomplicated approaches which could be implemented relatively quickly using existing systems and providers.
+The ideal approach will be practical and uncomplicated, and able to be implemented relatively quickly using existing systems and providers.
 It should not increase the complexity of an already overly complicated landscape; nor should it hinder or conflict with any existing major initiatives.
 
 = The App today <sec-app-today>
@@ -98,12 +101,8 @@ Care Record (SCR), the National Care Records Service (NCRS), the pharmacy
 system or 111. The SCR and NCRS are clinician-facing and have no patient
 route. #cite(<scr-service>, <ncrs-service>)
 
-== The gaps, including records from trusts
-The trust's clinical record is the broadest missing category: 209 trusts
-across 31 EPR products, against two GP systems holding most of the GP
-record. #cite(<epr-list-6b>)
-
-The App does not show clinical records from hospitals, but it does show some information from hospitals: appointments, referrals, waiting-list position, letters, and questionnaires. The record created by a trust during patient treatment is absent. #cite(<nhsapp-documents>, <pca-how>)
+== Data missing from the App
+The App does not show clinical records from hospitals, although it does show some information from hospitals: appointments, referrals, waiting-list position, letters, and questionnaires. The record created by a trust during patient treatment is absent. #cite(<nhsapp-documents>, <pca-how>)
 
 The other gaps are the historic GP record (the App shows only entries added
 after the practice switched access on), mental health and community
@@ -111,7 +110,7 @@ records, imaging, social care, private care, patient-generated data, and
 dental, optometry, and pharmacy records. Each has a different holder and a
 different legal regime. #cite(<gp-records-app>)
 
-== Routes for data from a trust
+== Existing routes for data from a trust
 A route from a trust to the App exists for documents, appointments,
 referrals, and discharges. None reads the trust's EPR. The routes divide
 into five kinds:
@@ -136,52 +135,137 @@ A patient-facing query needs a policy and information-governance change.
 #cite(<nrl-service>, <nhsapp-documents>)
 
 = Possible approaches <sec-options>
-Three approaches remain. Approach A is the NRL document pointer. Approach B
-is a broker in front of trust systems. Approach C is a national copy. They
-differ in what the trust must build, what the App must call, and whether
-they add a store. A and B use a Fast Healthcare Interoperability Resources
-(FHIR) interface at the trust.
+
+To explore the edges and consequences, four different approaches are described below.
 
 #wtable(
   ([Approach], [What the App calls], [What the trust implements], [Central copy], [Coverage], [Main risk]),
   (
     ([A. NRL document access], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [Documents only], [The trust must publish and redact; no structured data]),
-    ([B. National trust record broker], [One national API], [A FHIR facade or an adapter to the trust's interfaces], [None by default; optional short cache], [Structured data across trusts], [A national programme; funding; central policy]),
-    ([C. National copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Structured data and documents], [Retention, controller status, staleness, cost, duplication]),
+    ([B. MESH to the practice], [The GP record], [A document sent to the practice over MESH], [At the practice (GP record)], [Documents the practice files], [The practice must collect and file; new document types need a standard]),
+    ([C. National trust record broker], [One national API], [A FHIR facade or an adapter to the trust's interfaces], [None by default; optional short cache], [Structured data across trusts], [A national programme; funding; central policy]),
+    ([D. National copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Structured data and documents], [Retention, controller status, staleness, cost, duplication]),
   ),
   (17%, 20%, 25%, 12%, 12%, 14%),
-  caption: [Possible approaches to the App, from a pointer to a national copy.],
+  caption: [Possible approaches to extending the App.],
 )
-#tablenote[The figures use the research note's node ids and class marks. The
-  national copy and the broker are not nodes in the research note's map;
-  they are drawn as plain boxes.]
 
 == Approach A: NRL document access <sec-approach-a>
-The trust publishes a `DocumentReference` for each document it wants the
-patient to see: a discharge summary, a clinic letter, an appointment
-outcome, a questionnaire, a result letter. The NRL indexes the pointer by
-NHS number, document type, author, and date. The App queries the NRL with
-the patient's NHS number, receives the pointers, and fetches the content
-from the trust's `Binary` endpoint. The trust remains the holder and the
-controller; the App keeps nothing, or a short-lived encrypted copy with an
+The National Record Locator (NRL) is an index that holds a
+pointer for each shared document: what the document is, who holds it, and how
+to fetch it. The pointer is searched by NHS number, and the content stays
+with the trust. #cite(<nrl-service>)
+
+The NRL has been live since 2018. #cite(<nrl-service>) The pointer is a FHIR
+STU3 `DocumentReference` under the `NRL-DocumentReference-1` profile, and the
+search API is FHIR as well. Version 2.8 of the API is in production and
+version 3 is in beta. #cite(<nrl-pointer-resource>, <nrl-api-catalogue>) The
+pointer holds an absolute URL for the document on the provider's system, and
+the consumer fetches the content from that URL through the Spine Secure
+Proxy (SSP). #cite(<nrl-retrieval>, <nrl-service>) The live retrieval format
+is an unstructured document, a PDF or text with its MIME type; the
+structured formats, an allergy list, an observation list and a vaccination
+list, are listed as upcoming. #cite(<nrl-retrieval>) None of them is a FHIR
+`Binary` read.
+
+The records in active use are care and emergency plans: mental health crisis
+plans, ReSPECT forms, Treatment Escalation Plans, advance care plans,
+end-of-life plans, and International Patient Summary PDFs.
+#cite(<nrl-service>, <nrl-roadmap>)
+
+The publisher is not always the trust. Mental health trusts publish from
+their own record system; NHS England reported a live defect in November 2026
+in documents uploaded with The Access Group software. #cite(<nrl-service>)
+Regional shared care record platforms --- Graphnet, Interweave, Orion,
+InterSystems, Plexus, and Bettercare --- publish on behalf of trusts, and
+Interweave publishes International Patient Summary PDFs for University
+Hospitals Leicester and Humber Teaching Hospital. #cite(<nrl-roadmap>)
+
+Today the NRL is clinician-facing. #cite(<nrl-service>) Most consumers read
+it through the National Care Records Service and some through a regional
+shared care record application. #cite(<nrl-service>) No patient queries it,
+and no trust running a patient-facing FHIR document endpoint could be found. The patient-facing route that exists is a third-party platform:
+Patients Know Best accepts documents from trusts and publishes its own FHIR
+R4 API. #cite(<pkb-document-reference>, <pkb-fhir-api>)
+
+The NRL roadmap refers to the change needed by this approach. It lists "Support
+healthcare worker and patient access authentication modes" and "Onboard the
+NHS App as a consumer" as future work, and it plans to embed retrieval in
+the NRL "so that separate onboarding and endpoint configuration is not
+required". #cite(<nrl-roadmap>)
+
+Under this approach, the trust publishes a patient-visible document to an
+endpoint of its own: a `DocumentReference` for the pointer and a `Binary`
+for the content. The trust registers the pointer in the NRL. The App queries
+the NRL with the patient's NHS number, receives the pointer, and fetches the
+content from the trust's endpoint. The trust remains the holder and the
+controller. The App keeps no copy; a short-lived cache, if used, needs an
 explicit rule. The pointer and the fetch are in @fig-opt-a.
 #figure(fig-opt-a, caption: [The NRL pointer and the document fetch.]) <fig-opt-a>
 
-Approach A is the smallest increment. It reuses the NRL, the FHIR document
-model and the App's existing documents section. It gives patients the
-discharge summary and the clinic letter, which the trust already produces.
-It does not give structured observations, a medication list, an allergy
-list, graphs, or search across trusts. It also depends on the trust
-publishing and redacting each document, which is a staff cost.
+The `Binary` endpoint is part of the design, not an existing pattern: no
+live NRL retrieval format returns a FHIR resource. A trust that publishes
+today exposes a URL behind the SSP, and each endpoint needs onboarding and
+configuration. #cite(<nrl-retrieval>, <nrl-roadmap>) The App authenticates
+the patient through NHS login, and the trust authorises the request and
+confirms that the NHS number belongs to its record.
+#cite(<nhsapp-tech-spec>) A new endpoint would use FHIR R4, which UK Core
+FHIR R4 mandates for exchange. #cite(<standards-ukcore>, <dapb4020>) The NRL
+query stays on the NRL's FHIR STU3 pointer model.
+#cite(<nrl-pointer-resource>)
 
-The research note's discharge activity already produces the document: the
-trust sends the summary to the practice over MESH. #cite(<toc-discharge-standard>,
-<mesh-service>) A trust could publish the same summary to the NRL at the
-same time, so the patient sees it without waiting for the practice to file
-it. That is a proposal; the research note does not describe a trust
-publishing to the NRL for patients.
+The `Binary` can carry a PDF, text, or an image a person can read: a scanned
+letter or a photograph of a letter. Radiology images are out of scope. The
+App renders the content; no structured data is required.
 
-== Approach B: National trust record broker <sec-approach-b>
+Each trust must expose a patient-facing document endpoint, publish the
+document, and redact it. The NRL only points; it does not supply the content.
+A trust that does not publish cannot be reached by this route. The live
+examples are plans a clinician writes for other clinicians, not the clinic
+letters and discharge summaries a patient asks for; a discharge summary
+reaches a practice over MESH today (@sec-approach-b).
+#cite(<nrl-service>, <toc-discharge-standard>)
+
+== Approach B: MESH to the practice and the GP record <sec-approach-b>
+The Message Exchange for Social Care and Health (MESH) is a national
+store-and-forward transport. The existing route is the Transfer of Care
+acute inpatient discharge standard: the trust sends the discharge summary to
+the practice over MESH, and the practice files it in the GP record.
+#cite(<toc-discharge-standard>, <mesh-service>)
+
+Today the App reads the GP record. It shows the discharge summary only after
+the practice has filed it. The App does not query MESH and cannot fetch from
+it; MESH has no patient-facing endpoint. #cite(<nhsapp-tech-spec>,
+<nhsapp-documents>)
+
+Under this approach, the trust uses the same route for other patient record
+documents: a clinic letter, an appointment outcome, a result letter, or a
+scanned document. The trust sends the document to the practice over MESH, and
+the practice files it in the GP record. The App then shows it through the GP
+record. #cite(<toc-discharge-standard>, <mesh-service>)
+
+The document can be a PDF, text, or an image a person can read. Radiology
+images are out of scope. The App renders what the practice holds; no
+structured data is required. The route is in @fig-opt-b.
+#figure(fig-opt-b, caption: [The MESH route to the practice and the App.]) <fig-opt-b>
+
+This is an indirect route. The end result is patient record data in the App,
+but it arrives through the GP system. The trust remains the holder of the
+source; the practice holds a filed copy; the App reads the GP record.
+
+The route reuses a mechanism already in place for discharge. It does not need
+a new patient-facing trust API or a national store. The cost is at the
+practice: it must collect the document and file it. The trust and the
+practice need a standard or a local agreement for the document types beyond
+the discharge summary. The patient sees the document only after the practice
+files it.
+
+This approach meets the objective for displayable documents, but it depends
+on the practice. It is a fallback where the practice already receives and
+files the document. It is not a direct route to the trust's record, and it
+does not cover documents the practice does not file.
+
+== Approach C: National trust record broker <sec-approach-c>
 This note calls the broker Trust Connect as a working name. A national
 mediation service sits in front of trust EPRs, as GP Connect sits in front
 of GP systems. The App calls the broker; the broker matches the record to
@@ -189,8 +273,8 @@ the patient, applies the trust's policy, calls the trust's FHIR facade or an
 adapter, normalises the answer and returns it. The trust stays the holder
 and the controller of the source. The broker holds no clinical record; an
 optional short cache is bounded and is not a copy. The broker is in
-@fig-opt-b.
-#figure(fig-opt-b, caption: [A broker in front of trust systems.]) <fig-opt-b>
+@fig-opt-c.
+#figure(fig-opt-c, caption: [A broker in front of trust systems.]) <fig-opt-c>
 
 The broker needs five components:
 
@@ -216,7 +300,7 @@ model. The design rule is match, ask, return, and discard; an open-ended
 cache would become a copy. The broker pattern is the one GP Connect uses in
 front of GP systems. #cite(<nhsdigital-gpconnect>, <im1-standards>)
 
-== Approach C: National copy <sec-approach-c>
+== Approach D: National copy <sec-approach-d>
 A national store joins data from EPRs and shared care records, and the App
 reads the copy. A copy is in scope. A first copy is thin: documents and a
 core set (demographics, encounters, conditions, medications, allergies,
@@ -227,8 +311,8 @@ record, available to clinicians and patients, with patients viewing a core
 set in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) The SPR
 is to be built on existing EPRs and shared care records, delivered through
 contracts with multiple suppliers. #cite(<spr-factsheet>) The write and read
-paths are in @fig-opt-c.
-#figure(fig-opt-c, caption: [A national copy fed by trusts and read by the App.]) <fig-opt-c>
+paths are in @fig-opt-d.
+#figure(fig-opt-d, caption: [A national copy fed by trusts and read by the App.]) <fig-opt-d>
 
 A copy gives availability, a consistent experience, aggregation,
 and graphs. It also creates the problems the research note describes: a second
@@ -251,60 +335,61 @@ The approaches differ in the record they hold, the work they ask of a trust,
 and the store they add. The table gives the differences.
 
 #wtable(
-  ([Challenge], [A. NRL document access], [B. Broker], [C. National copy]),
+  ([Challenge], [A. NRL], [B. MESH], [C. Broker], [D. National copy]),
   (
-    ([Record type], [Documents only], [Documents and structured data], [Documents and structured data]),
-    ([Coverage], [Trust by trust; only trusts that publish], [Trust by trust; only trusts behind the broker], [Trust by trust; only trusts that feed the copy]),
-    ([Trust-side work], [Publish and redact each document], [A FHIR facade or adapter, and a local identifier match], [A feed or adapter to the copy]),
-    ([Integration count], [Reuses the NRL; one document endpoint per trust], [One broker contract; an adapter per EPR product], [One copy contract; a feed per trust]),
-    ([The store], [None], [None by default; an optional short cache], [A national copy with retention, controller and staleness]),
-    ([Identity linkage], [The NRL query by NHS number], [PDS match and a trust-side check], [PDS match and a trust-side check]),
-    ([Permissions], [The trust chooses what to publish], [A policy engine and a permission receipt], [A policy engine and a permission receipt]),
-    ([Clinical safety], [The document is already produced], [Structured data can alarm or mislead], [Structured data can alarm or mislead]),
-    ([Freshness], [The source is the holder], [The source is the holder; the answer is live], [The copy can be stale; show the last refresh]),
-    ([Funding], [The smallest cost], [A national programme and adapters], [New infrastructure and a run cost]),
+    ([Record type], [Documents only], [Documents only], [Documents and structured data], [Documents and structured data]),
+    ([Coverage], [Trusts that publish], [Trusts that send and practices that file], [Trusts behind the broker], [Trusts that feed the copy]),
+    ([Trust-side work], [Publish and redact, and expose an endpoint], [Send the document to the practice], [A FHIR facade or adapter, and a local identifier match], [A feed or adapter to the copy]),
+    ([Integration count], [Reuses the NRL; one endpoint per trust], [Reuses MESH; one route per trust and practice], [One broker contract; an adapter per EPR product], [One copy contract; a feed per trust]),
+    ([The store], [None], [A filed copy in the GP record], [None by default; an optional short cache], [A national copy with retention, controller and staleness]),
+    ([Identity linkage], [The NRL query by NHS number], [The practice's GP record identity], [PDS match and a trust-side check], [PDS match and a trust-side check]),
+    ([Permissions], [The trust chooses what to publish], [The trust chooses what to send; the practice files it], [A policy engine and a permission receipt], [A policy engine and a permission receipt]),
+    ([Clinical safety], [The document is already produced], [The document is already produced], [Structured data can alarm or mislead], [Structured data can alarm or mislead]),
+    ([Freshness], [At the source], [After the practice files], [At the source; the answer is live], [The copy can be stale; show the last refresh]),
+    ([Funding], [The smallest cost], [Practice capacity], [A national programme and adapters], [New infrastructure and a run cost]),
   ),
-  (14%, 27%, 29%, 30%),
-  caption: [Challenges for the three approaches.],
+  (12%, 20%, 22%, 22%, 24%),
+  caption: [Challenges for the four approaches.],
 )
 
 Three challenges separate the approaches.
 
-#strong[The record type.] Approach A gives the patient documents: the
-discharge summary and the clinic letter the trust already produces.
-Approaches B and C give documents and structured data, which needs a FHIR
+#strong[The record type.] Approaches A and B give the patient documents:
+the discharge summary and the clinic letter the trust already produces.
+Approaches C and D give documents and structured data, which needs a FHIR
 facade or adapter and a core set. The record type decides whether the work
 is a document publication or a clinical data feed.
 
-#strong[The store.] Approach A adds no store. Approach B adds a broker, but
-no new record store; an optional short cache is bounded. Approach C adds a
-national copy, with a retention rule, a controller analysis, a correction
-route, and a freshness measure. The copy can answer when a trust is down,
-and it can be stale. The source stays authoritative, and a correction goes
-to the source.
+#strong[The store.] Approach A adds no store. Approach B relies on the GP
+record: the practice files the document, and the App reads it. Approach C
+adds a broker, but no new record store; an optional short cache is bounded.
+Approach D adds a national copy, with a retention rule, a controller
+analysis, a correction route, and a freshness measure. The copy can answer
+when a trust is down, and it can be stale. The source stays authoritative,
+and a correction goes to the source.
 
-#strong[The commercial model.] Approach A is the smallest cost: the trust
-publishes documents it already produces. Approach B is a national programme
-with a broker and adapters. Approach C adds new infrastructure and a run
-cost. Without a funded baseline, the trusts with the oldest EPRs are likely
-to be the last to join.
+#strong[The commercial model.] Approaches A and B are the smallest cost:
+the trust publishes or sends documents it already produces. Approach C is a
+national programme with a broker and adapters. Approach D adds new
+infrastructure and a run cost. Without a funded baseline, the trusts with the
+oldest EPRs are likely to be the last to join.
 
 = Benefits <sec-benefits>
 The benefits and costs differ by approach.
 
 #wtable(
-  ([Benefit], [A. NRL document access], [B. Broker], [C. National copy]),
+  ([Benefit], [A. NRL], [B. MESH], [C. Broker], [D. National copy]),
   (
-    ([Documents], [Yes], [Yes], [Yes]),
-    ([Structured record], [No], [Yes], [Yes]),
-    ([Aggregation and search across trusts], [No], [Yes], [Yes]),
-    ([Freshness], [At the source], [At the source], [The copy shows the last refresh]),
-    ([Correction], [At the source], [At the source], [To the source; the copy refreshes]),
-    ([Time to value], [The shortest], [A national programme], [New infrastructure]),
-    ([Cost], [The lowest], [A broker and adapters], [A store and a run cost]),
-    ([Store risk], [None], [An optional short cache], [A second store]),
+    ([Documents], [Yes], [Yes], [Yes], [Yes]),
+    ([Structured record], [No], [No], [Yes], [Yes]),
+    ([Aggregation and search across trusts], [No], [No], [Yes], [Yes]),
+    ([Freshness], [At the source], [After the practice files], [At the source], [The copy shows the last refresh]),
+    ([Correction], [At the source], [At the source, through the practice], [At the source], [To the source; the copy refreshes]),
+    ([Time to value], [The shortest], [Short where the practice already files], [A national programme], [New infrastructure]),
+    ([Cost], [The lowest], [Practice capacity], [A broker and adapters], [A store and a run cost]),
+    ([Store risk], [None], [A filed copy in the GP record], [An optional short cache], [A second store]),
   ),
-  (26%, 24%, 25%, 25%),
+  (20%, 20%, 22%, 19%, 19%),
   caption: [Benefits and costs by approach.],
 )
 
@@ -312,11 +397,15 @@ Approach A gives the patient the documents the trust already produces. It
 does not give a structured record, a medication list, a graph, or search
 across trusts. It is the smallest increment and it adds no store.
 
-Approach B gives documents and structured data through one broker contract.
+Approach B gives the same documents through the GP record. It reuses the
+discharge route and depends on the practice filing the document. It adds a
+filed copy in the GP record.
+
+Approach C gives documents and structured data through one broker contract.
 It repeats the broker pattern that GP Connect uses in front of GP systems.
 It adds no store.
 
-Approach C gives the whole view from one national copy. It is the obvious
+Approach D gives the whole view from one national copy. It is the obvious
 complete solution and it adds new infrastructure and a second store.
 
 The research note records no outcome data for any of these. The benefits
@@ -390,7 +479,7 @@ Three questions remain.
   requirements such a mandate would carry. #cite(<hsca-s250>, <dapb4020>)
 + #strong[Who owns and operates the copy?] NHS England, a trust, a supplier
   or a joint arrangement. The answer decides the controller map, the DPIA
-  and the liability if Approach C is chosen.
+  and the liability if Approach D is chosen.
 + #strong[How does this fit existing plans such as the SPR?] The SPR will
   join patient data from existing systems, with patients viewing a core set
   in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) A broker or

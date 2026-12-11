@@ -1,15 +1,15 @@
-// Figure: approach B, a broker in front of trust systems.
-// The App calls the broker; the broker calls the trust and returns the answer.
-// The broker holds no clinical record, so there is no copy in this route.
+// Figure: approach B, MESH to the practice and the GP record.
+// The trust sends to the practice; the App reads the filed document from the
+// GP record. MESH is transport, not a patient-facing endpoint.
 #import "lib.typ": ladder
 
 #let fig = ladder(
-  actors: ("P2", "Trust Connect", "S2"),
+  actors: ("S2", "T1", "S1", "P2"),
   steps: (
-    (1, "P2", "Trust Connect", "request record"),
-    (2, "Trust Connect", "S2", "FHIR query"),
-    (3, "S2", "Trust Connect", "record"),
-    (4, "Trust Connect", "P2", "record"),
+    (1, "S2", "T1", "send document"),
+    (2, "T1", "S1", "collect and file"),
+    (3, "P2", "S1", "read document"),
+    (4, "S1", "P2", "document"),
   ),
 )
 

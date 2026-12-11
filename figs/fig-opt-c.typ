@@ -1,13 +1,15 @@
-// Figure: approach C, a national copy fed by trusts and read by the App.
-// The source remains the holder; the copy carries provenance.
+// Figure: approach C, a broker in front of trust systems.
+// The App calls the broker; the broker calls the trust and returns the answer.
+// The broker holds no clinical record, so there is no copy in this route.
 #import "lib.typ": ladder
 
 #let fig = ladder(
-  actors: ("S2", "National copy", "P2"),
+  actors: ("P2", "Trust Connect", "S2"),
   steps: (
-    (1, "S2", "National copy", "feed document"),
-    (2, "P2", "National copy", "read"),
-    (3, "National copy", "P2", "record with provenance"),
+    (1, "P2", "Trust Connect", "request record"),
+    (2, "Trust Connect", "S2", "FHIR query"),
+    (3, "S2", "Trust Connect", "record"),
+    (4, "Trust Connect", "P2", "record"),
   ),
 )
 

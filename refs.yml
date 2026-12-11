@@ -896,6 +896,44 @@ nrl-service:
   url: "https://digital.nhs.uk/services/national-record-locator"
   date: 2026-11-09
 
+nrl-retrieval:
+  type: Web
+  author: "NHS England Digital"
+  title: "Retrieval overview"
+  url: "https://nhsconnect.github.io/FHIR-NRLS-API/retrieval_overview.html"
+
+nrl-pointer-resource:
+  type: Web
+  author: "NHS England Digital"
+  title: "Pointer FHIR resource (DocumentReference)"
+  url: "https://nhsconnect.github.io/FHIR-NRLS-API/pointer_fhir_resource.html"
+
+nrl-api-catalogue:
+  type: Web
+  author: "NHS England Digital"
+  title: "National Record Locator - FHIR API"
+  url: "https://digital.nhs.uk/developer/api-catalogue/national-record-locator-fhir"
+  date: 2026-11-09
+
+nrl-roadmap:
+  type: Web
+  author: "NHS England Digital"
+  title: "National Record Locator roadmap"
+  url: "https://digital.nhs.uk/services/national-record-locator/roadmap"
+
+pkb-fhir-api:
+  type: Web
+  author: "Patients Know Best"
+  title: "FHIR APIs"
+  url: "https://resource.hub.patientsknowbest.com/wiki/spaces/api/pages/3363602489/FHIR+APIs"
+
+pkb-document-reference:
+  type: Web
+  author: "Patients Know Best"
+  title: "Facade DocumentReference"
+  url: "https://resource.hub.patientsknowbest.com/wiki/spaces/api/pages/3364847910/Facade+DocumentReference"
+  date: 2023-06-29
+
 gpconnect-pfs:
   type: Web
   author: "NHS England Digital"
