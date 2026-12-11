@@ -185,11 +185,16 @@ Hospitals Leicester and Humber Teaching Hospital. #cite(<nrl-roadmap>)
 Today the NRL is clinician-facing. #cite(<nrl-service>) Most consumers read
 it through the National Care Records Service and some through a regional
 shared care record application. #cite(<nrl-service>) No patient queries it,
-and no trust running a patient-facing FHIR document endpoint could be found. The patient-facing route that exists is a third-party platform:
-Patients Know Best accepts documents from trusts and publishes its own FHIR
-R4 API. #cite(<pkb-document-reference>, <pkb-fhir-api>)
+and no trust running a patient-facing FHIR document endpoint could be found.
 
-The NRL roadmap refers to the change needed by this approach. It lists "Support
+Patients Know Best could be a possible approach as it accepts documents from
+trusts and publishes its own FHIR R4 API. #cite(<pkb-document-reference>,
+<pkb-fhir-api>) However, only 31 of about 200 trusts use it, and organisations
+pay for it. #cite(<techregister-pkb>, <pkb-1in6>, <epr-list-6b>) The platform
+holds the copy, so the patient's rights, retention, and correction attach to
+that copy as well as to the trust's record. #cite(<nhsdigital-controllers>)
+
+The NRL roadmap refers to the change the NRL route needs. It lists "Support
 healthcare worker and patient access authentication modes" and "Onboard the
 NHS App as a consumer" as future work, and it plans to embed retrieval in
 the NRL "so that separate onboarding and endpoint configuration is not
@@ -701,7 +706,6 @@ answer says what it does and why it is not the route.
   (
     ([Is openEHR relevant?], [openEHR is a clinical data model and repository. Some NHS organisations and vendors use it in London and Wales. FHIR is the exchange standard, UK Core FHIR R4 is mandated by DAPB4020, and openEHR is not a mandated national standard. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>, <standards-ukcore>, <dapb4020>)]),
     ([Why not an API on NCRS?], [NCRS stores chargeable status. Everything else it shows comes from another service. It is clinician-facing, has no patient route and holds no copy of the trust EPR. #cite(<ncrs-service>)]),
-    ([Can we use PKB?], [PKB reports 8 million registered patients, one in six adults, 31 trust implementations, integration into the NHS App and NHS Wales App, GP data copied through IM1 and patient-entered data. Organisations pay for it. Coverage is trust by trust, and most registered patients do not log in. #cite(<pkb-1in6>, <pkb-gp>, <pkb-home>, <techregister-pkb>)]),
     ([Why not read the SCR?], [The SCR is a GP summary for direct care, held as a national copy. It has no patient route and holds no trust record. #cite(<scr-service>)]),
     ([Why not use the NRL alone?], [The NRL indexes document pointers by NHS number. It carries no structured record, and the research note describes its asker as a clinician. A patient-facing query needs a policy change as well as an App screen. #cite(<nrl-service>, <nhsapp-documents>)]),
     ([Why not use a portal link-out?], [A link-out is a weblink. It leaves the patient with a list of portals, each with its own design and access rules, and the App cannot aggregate, search or measure across them. The data never passes through the App. It is not a route to the trust record. #cite(<nhsapp-tech-spec>, <nhsapp-documents>)]),
@@ -713,7 +717,6 @@ answer says what it does and why it is not the route.
     ([Why not use GP Connect?], [GP Connect is the national mediation service in front of GP systems. It does not read a trust EPR, so it is not a route to the trust record. #cite(<nhsdigital-gpconnect>, <im1-standards>)]),
     ([Why not put an API at each trust?], [The App would need an integration with each trust. About 200 trusts across 31 EPR products make that too many. Approach C reuses the PCA, which the App already reads from, and the shared care records already in place (@sec-approach-c). #cite(<epr-list-6b>)]),
     ([Do we need a new standard?], [FHIR R4 with UK Core profiles is already mandated for the exchange, and a record query can be profiled on it. A new standard would add a conformance burden without adding a route. #cite(<standards-ukcore>, <dapb4020>, <standards-fhir>)]),
-    ([Can patients upload their own documents?], [A patient-held record such as PKB already accepts patient-entered data and GP data through IM1. It is a separate holder, its coverage is voluntary, and it does not read the trust EPR. #cite(<pkb-1in6>, <pkb-gp>)]),
   ),
   (24%, 76%),
   caption: [Candidate routes and standards, and their limits.],
