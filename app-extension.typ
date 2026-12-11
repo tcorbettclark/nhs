@@ -142,16 +142,16 @@ To explore the edges and consequences, four different approaches are described b
 #wtable(
   ([Approach], [What the App calls], [What the trust implements], [Central copy], [Coverage], [Main risk]),
   (
-    ([A. NRL document access], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [Documents only], [The trust must publish and redact; no structured data]),
-    ([B. MESH to the practice], [The GP record], [A document sent to the practice over MESH], [At the practice (GP record)], [Documents the practice files], [The practice must collect and file; new document types need a standard]),
-    ([C. Broker from existing services], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [None added; regional copies], [Trusts that join a shared care record; the rest direct], [Coverage follows the platforms; a patient-facing rule at each trust]),
-    ([D. National copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Structured data and documents], [Retention, controller status, staleness, cost, duplication]),
+    ([A. The NRL and a trust endpoint], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [Documents only], [The trust must publish and redact; no structured data]),
+    ([B. A copy in the GP record, over MESH], [The GP record], [A document sent to the practice over MESH], [At the practice (GP record)], [Documents the practice files], [The practice must collect and file; new document types need a standard]),
+    ([C. The PCA and a shared care record], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [None added; regional copies], [Trusts that join a shared care record; the rest direct], [Coverage follows the platforms; a patient-facing rule at each trust]),
+    ([D. A national copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Structured data and documents], [Retention, controller status, staleness, cost, duplication]),
   ),
   (17%, 20%, 25%, 12%, 12%, 14%),
   caption: [Possible approaches to extending the App.],
 )
 
-== Approach A: NRL document access <sec-approach-a>
+== Approach A: The NRL, then a document endpoint at each trust <sec-approach-a>
 The National Record Locator (NRL) is an index that holds a
 pointer for each shared document: what the document is, who holds it, and how
 to fetch it. The pointer is searched by NHS number, and the content stays
@@ -244,7 +244,7 @@ To implement this approach, five things must change:
 - Each trust's endpoint must be onboarded and configured in the NRL and
   the SSP before the App can reach it. #cite(<nrl-retrieval>, <nrl-roadmap>)
 
-== Approach B: MESH to the practice and the GP record <sec-approach-b>
+== Approach B: A copy filed in the GP record, sent over MESH <sec-approach-b>
 The Message Exchange for Social Care and Health (MESH) is a national
 store-and-forward transport with a mailbox (unrelated to email!) for each connected organisation.
 The sender uploads a message, and MESH holds it until the recipient retrieves
@@ -367,7 +367,7 @@ To implement this approach, five things must change:
 - The App needs no change: it already reads the GP record through IM1 and
   renders a PDF or an image. #cite(<im1-standards>, <nhsapp-tech-spec>)
 
-== Approach C: A broker from existing services <sec-approach-c>
+== Approach C: The PCA, then a shared care record or the EPR <sec-approach-c>
 The App already reads hospital appointments, referrals, and documents from a
 national aggregator. The Patient Care Aggregator (PCA) holds record locators,
 which identify the booking system that holds a patient's data, so that the
@@ -464,7 +464,7 @@ To implement this approach, five things must change:
 - The App must show the record with the source organisation and the date on
   each item.
 
-== Approach D: National copy <sec-approach-d>
+== Approach D: A national copy <sec-approach-d>
 A national copy of part of the GP record already runs. The SCR is uploaded
 automatically from the GP clinical systems and holds the current medication,
 allergies, and adverse reactions, plus additional information where the
@@ -493,46 +493,41 @@ Federated Data Platform (FDP) is an operational analytics platform; it does
 not hold the patient record and it does not give the App a patient view.
 #cite(<fdp-award>, <fdp-explainer>, <kingsfund-spr>)
 
-Under this approach a national store joins data from EPRs and shared care
-records, and the App reads the copy. A copy is in scope. A first copy is
-thin: documents and a core set (demographics, encounters, conditions,
-medications, allergies, and selected results). The SPR is the long-term
-vehicle; the copy must have a migration path to it. The write and read
-paths are in @fig-opt-d.
+Under this approach a national store would join data from EPRs and shared care
+records, and the App would read the copy. A national copy is one way to build
+the SPR. The write and read paths are in @fig-opt-d.
 #figure(fig-opt-d, caption: [A national copy fed by trusts and read by the App.]) <fig-opt-d>
 
-A copy gives availability, a consistent experience, aggregation,
-and graphs. It also creates the problems the research note describes: a second
-holder, a retention rule, controller status determined case by case, a
-correction route, staleness, and a security concentration.
-#cite(<nhsdigital-controllers>)
+A copy would give availability, a consistent experience, aggregation, and
+graphs. It would need a retention rule, a controller analysis, a correction
+route, and a freshness measure, and it would concentrate the record in one
+place (@sec-challenges). #cite(<nhsdigital-controllers>)
 
-The design constraint is provenance, retention, and a migration path.
-Every item carries the source organisation, the source record identifier,
-the version, the date, and the last refresh. The source remains
-authoritative. A correction goes to the source, and the copy refreshes. The
-copy excludes imaging and holds only the structured fields and documents in
-the core set.
+Each record would carry the source organisation, the source record
+identifier, the version, the date, and the last refresh. The source would
+remain authoritative. A correction would go to the source, and the copy would
+refresh.
 
-The retention rule is new work. The source record has one already: a GP
+The copy would need a retention rule. The source record has one already: a GP
 record of a living patient is under continual retention and is kept for ten
 years after death, and an adult record the schedule does not cover elsewhere
-is kept for at least eight years. #cite(<records-retention>) The copy needs
-a rule for each item, and a legal hold has to override it.
+is kept for at least eight years. #cite(<records-retention>) The copy would
+need a rule for each record.
 
-The feed is per trust or per EPR product: about 200 trusts drawing on 31 EPR
-products, against one automatic upload from the two GP systems.
-#cite(<epr-list-6b>, <scr-service>) The copy is available when the trust is down,
-and it can be stale, so the App shows the last refresh with each item.
+The feed would be per trust or per EPR product: about 200 trusts drawing on 31
+EPR products, against one automatic upload from the two GP systems.
+#cite(<epr-list-6b>, <scr-service>) The copy would be available when the trust
+is down, and it could be stale, so the App would show the last refresh with
+each record.
 
 To implement this approach, five things must change:
 
-- Each trust, or its EPR supplier, must feed the copy, and every item must
+- Each trust, or its EPR supplier, must feed the copy, and every record must
   carry provenance: source organisation, source record identifier, version,
   date, and last refresh. #cite(<epr-list-6b>)
 - The copy operator must be named, with a controller or processor status, a
   lawful basis, and a DPIA that maps each flow. #cite(<nhsdigital-controllers>)
-- Each item needs a retention rule; the source record has one in the Records
+- Each record needs a retention rule; the source record has one in the Records
   Management Code of Practice. #cite(<records-retention>)
 - A correction and a deletion must reach the source and the copy, and the
   copy operator owes the patient's rights as a separate holding.
@@ -545,7 +540,7 @@ The approaches differ in the record they hold, the work they ask of a trust,
 and the store they add. The table gives the differences.
 
 #wtable(
-  ([Challenge], [A. NRL], [B. MESH], [C. Broker], [D. National copy]),
+  ([Challenge], [A. NRL], [B. MESH], [C. PCA], [D. National copy]),
   (
     ([Record type], [Documents only], [Documents only], [Documents and structured data], [Documents and structured data]),
     ([Coverage], [Trusts that publish], [Trusts that send and practices that file], [Trusts that join a shared care record], [Trusts that feed the copy]),
@@ -590,7 +585,7 @@ oldest EPRs are likely to be the last to join.
 The benefits and costs differ by approach.
 
 #wtable(
-  ([Benefit], [A. NRL], [B. MESH], [C. Broker], [D. National copy]),
+  ([Benefit], [A. NRL], [B. MESH], [C. PCA], [D. National copy]),
   (
     ([Documents], [Yes], [Yes], [Yes], [Yes]),
     ([Structured record], [No], [No], [Yes], [Yes]),
