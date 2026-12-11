@@ -367,10 +367,31 @@ To implement this approach, five things must change:
   renders a PDF or an image. #cite(<im1-standards>, <nhsapp-tech-spec>)
 
 == Approach C: National trust record broker <sec-approach-c>
-This note calls the broker Trust Connect as a working name. A national
-mediation service sits in front of trust EPRs, as GP Connect sits in front
-of GP systems. The App calls the broker; the broker matches the record to
-the patient, applies the trust's policy, calls the trust's FHIR facade or an
+A broker already runs in front of the GP systems. GP Connect is a set of
+APIs and a mediation service in front of the practice's system, so that a
+consumer integrates once rather than once per supplier. It holds no copy:
+the response is assembled from the practice's system at the time of the
+call. #cite(<nhsdigital-gpconnect>, <gpconnect-how>, <gpconnect-pfs>)
+
+GP Connect serves clinicians through Access Record and patients through the
+Patient Facing APIs, which the App uses where the practice runs Medicus.
+Send Document pushes a PDF the other way, into the practice.
+#cite(<gpconnect-pfs>, <gpconnect-send-document>, <nhsapp-tech-spec>) NHS
+England states that "Providing access to patient records via GP Connect is
+mandated for all GP practices in England", and it sets compliance and
+governance requirements on each consumer before that consumer may call the
+service. #cite(<nhsdigital-gpconnect>)
+
+No such service sits in front of the trust EPRs. The trust estate is 209
+trusts across 31 EPR products, against two GP systems holding most of the
+GP record. #cite(<epr-list-6b>) NCRS shows that a national service can read
+across other services, but it stores the chargeable status and shows
+everything else from another service; it is a portal. #cite(<ncrs-service>)
+
+Under this approach the App calls one national mediation service in front of
+the trust EPRs, as GP Connect sits in front of GP systems. This note calls
+it Trust Connect as a working name. The broker matches the record to the
+patient, applies the trust's policy, calls the trust's FHIR facade or an
 adapter, normalises the answer and returns it. The trust stays the holder
 and the controller of the source. The broker holds no clinical record; an
 optional short cache is bounded and is not a copy. The broker is in
@@ -394,24 +415,83 @@ The broker needs five components:
 - #strong[An audit and consent record.] Who asked, for which patient, for
   which organisation, under which permission, and what was returned.
 
+The contract between the App and the broker would carry FHIR R4 with UK Core
+profiles, which DAPB4020 mandates for exchange. #cite(<standards-ukcore>,
+<dapb4020>) The broker then needs a target for each EPR product it reaches:
+31 products across 209 trusts, against two GP systems behind GP Connect.
+#cite(<epr-list-6b>)
+
+The identity check has a GP precedent. IM1 pairs a consumer with each
+supplier, and each practice authorises the pairing locally, so that the
+patient's NHS number is confirmed against the record before anything is
+returned. #cite(<im1-standards>, <nhsapp-tech-spec>) A trust route needs the
+equivalent at each trust.
+
+The directory is new work as well. PDS holds the registered practice for
+each patient and names no trust, so no national service can say from the
+NHS number which trust holds a record. #cite(<pds-service>)
+
+A trust with neither a facade nor an adapter cannot be reached, and the
+broker needs a funding line, a legal basis and an operating model before
+any trust is connected. The answer is live, so the route fails when the
+trust's system is down.
+
 The broker is the approach because it gives the App one contract and the
-trusts one conformance target. It does not add a store. It is also a
-national programme with a funding line, a legal basis and an operating
-model. The design rule is match, ask, return, and discard; an open-ended
-cache would become a copy. The broker pattern is the one GP Connect uses in
-front of GP systems. #cite(<nhsdigital-gpconnect>, <im1-standards>)
+trusts one conformance target, and it adds no store. The design rule is
+match, ask, return, and discard; an open-ended cache would become a copy.
+The broker pattern is the one GP Connect uses in front of GP systems.
+#cite(<nhsdigital-gpconnect>, <im1-standards>)
+
+To implement this approach, five things must change:
+
+- NHS England must build and run the broker, hold the contract with the App,
+  and fund the adapters.
+- Each trust must expose a FHIR R4 endpoint with UK Core, or its EPR supplier
+  must offer an adapter for the product. #cite(<standards-ukcore>,
+  <dapb4020>, <epr-list-6b>)
+- A directory must record which trust holds a record for an NHS number, and
+  the broker must match that number to the trust's local identifier.
+  #cite(<pds-service>, <epr-list-6b>)
+- Each trust must confirm that the NHS number belongs to its own record
+  before it returns anything. #cite(<im1-standards>, <nhsapp-tech-spec>)
+- Each trust must run a policy engine and issue a permission receipt, and the
+  broker must keep an audit record of who asked, for which patient, and what
+  was returned. #cite(<nhsdigital-gpconnect>)
 
 == Approach D: National copy <sec-approach-d>
-A national store joins data from EPRs and shared care records, and the App
-reads the copy. A copy is in scope. A first copy is thin: documents and a
-core set (demographics, encounters, conditions, medications, allergies,
-and selected results). The SPR is the long-term vehicle; the
-copy must have a migration path to it.
-The SPR will join patient data from existing source systems into one
-record, available to clinicians and patients, with patients viewing a core
-set in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) The SPR
+A national copy of part of the GP record already runs. The SCR is uploaded
+automatically from the GP clinical systems and holds the current medication,
+allergies, and adverse reactions, plus additional information where the
+patient has agreed to it. #cite(<scr-service>, <scr-viewing>) NHS England
+Digital put the coverage at over 96% of people in England in June 2020.
+#cite(<scr-viewing>) Clinicians read it through NCRS, trust portals, 111,
+and out-of-hours services. #cite(<scr-service>)
+
+The SCR shows what an automatic upload covers. Each GP system pushes the
+fields it holds, and the rest of the GP record stays at the practice.
+#cite(<scr-service>) No national copy holds the trust record. Regional
+shared care records are copies for clinicians within a region, and they have
+no national patient route. #cite(<nhsengland-sharedcare>)
+
+The SPR is the planned one. It will join patient data from existing source
+systems into one record, for clinicians and for patients, with patients
+viewing a core set in the App from 2028 and the whole population by 2030. It
 is to be built on existing EPRs and shared care records, delivered through
-contracts with multiple suppliers. #cite(<spr-factsheet>) The write and read
+contracts with multiple suppliers, and rolled out first along the maternity
+and frailty pathways. #cite(<spr-factsheet>, <spr-nhsengland>,
+<kingsfund-spr>) The Health Bill would supply the statutory framework, and
+the same bill abolishes NHS England and transfers its functions to the
+Department of Health and Social Care and to integrated care boards.
+#cite(<spr-factsheet>, <lords-bill-brief>, <commons-cbp11078>) The
+Federated Data Platform (FDP) is an operational analytics platform; it does
+not hold the patient record and it does not give the App a patient view.
+#cite(<fdp-award>, <fdp-explainer>, <kingsfund-spr>)
+
+Under this approach a national store joins data from EPRs and shared care
+records, and the App reads the copy. A copy is in scope. A first copy is
+thin: documents and a core set (demographics, encounters, conditions,
+medications, allergies, and selected results). The SPR is the long-term
+vehicle; the copy must have a migration path to it. The write and read
 paths are in @fig-opt-d.
 #figure(fig-opt-d, caption: [A national copy fed by trusts and read by the App.]) <fig-opt-d>
 
@@ -419,17 +499,40 @@ A copy gives availability, a consistent experience, aggregation,
 and graphs. It also creates the problems the research note describes: a second
 holder, a retention rule, controller status decided case by case, a
 correction route, staleness, and a security concentration.
-#cite(<nhsdigital-controllers>) The Federated Data Platform (FDP) is a
-separate operational analytics platform; it does not hold the patient
-record and it does not substitute for it.
-#cite(<fdp-award>, <fdp-explainer>, <kingsfund-spr>)
+#cite(<nhsdigital-controllers>)
 
 The design constraint is provenance, retention, and a migration path.
 Every item carries the source organisation, the source record identifier,
 the version, the date, and the last refresh. The source remains
 authoritative. A correction goes to the source, and the copy refreshes. The
 copy excludes imaging and holds only the structured fields and documents in
-the core set. The SPR is the long-term national join.
+the core set.
+
+The retention rule is new work. The source record has one already: a GP
+record of a living patient is under continual retention and is kept for ten
+years after death, and an adult record the schedule does not cover elsewhere
+is kept for at least eight years. #cite(<records-retention>) The copy needs
+a rule for each item, and a legal hold has to override it.
+
+The feed is per trust or per EPR product: 209 trusts across 31 EPR products,
+against one automatic upload from two GP systems. #cite(<epr-list-6b>,
+<scr-service>) The copy answers when the trust is down, and it can be stale,
+so the App shows the last refresh with each item.
+
+To implement this approach, five things must change:
+
+- Each trust, or its EPR supplier, must feed the copy, and every item must
+  carry provenance: source organisation, source record identifier, version,
+  date, and last refresh. #cite(<epr-list-6b>)
+- The copy operator must be named, with a controller or processor status, a
+  lawful basis, and a DPIA that maps each flow. #cite(<nhsdigital-controllers>)
+- Each item needs a retention rule; the source record has one in the Records
+  Management Code of Practice. #cite(<records-retention>)
+- A correction and a deletion must reach the source and the copy, and the
+  copy operator owes the patient's rights as a separate holding.
+  #cite(<ico-individual-rights>)
+- The copy needs a migration path to the SPR, whose design and statutory
+  basis are not settled. #cite(<spr-factsheet>, <commons-cbp11078>)
 
 = Challenges <sec-challenges>
 The approaches differ in the record they hold, the work they ask of a trust,
