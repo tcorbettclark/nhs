@@ -215,21 +215,5 @@ success evidence. Each needs discovery before a design choice.
   caption: [What this note does not know.],
 )
 
-= Source map <sec-source-map>
-#wtable(
-  ([Topic], [Where in the research note], [Sources]),
-  (
-    ([The App's limits], [The NHS App; Hospital data; Limits of the App], [#cite(<nhsapp-tech-spec>, <nhsapp-documents>, <gp-records-app>)]),
-    ([Routes and retention], [Stores, copies, indexes, transfers, portals, and transactions; Routine activities], [#cite(<nrl-service>, <pca-how>, <mesh-service>, <toc-discharge-standard>)]),
-    ([Rights and contracts], [Patients' rights and supplier obligations], [#cite(<uk-gdpr-art15>, <reg71za-legislation>, <nhs-standard-contract-general>, <nhs-standard-contract-service>)]),
-    ([Standards], [Patient data standards; Relevant specifications], [#cite(<standards-directory>, <standards-ukcore>, <dapb4020>, <standards-fhir>)]),
-    ([The nations], [The devolved nations], [#cite(<nhs-wales-app>, <govscot-mycare>, <doh-ni-encompass>)]),
-    ([National programmes], [National programmes and patient-held records], [#cite(<spr-factsheet>, <pkb-1in6>, <fdp-award>)]),
-    ([Outages], [Outages and ransomware attacks], [#cite(<cw-advanced>, <nhsengland-synnovis>, <gponline-emis-outage>)]),
-  ),
-  (18%, 38%, 44%),
-  caption: [Where the factual claims in this note come from.],
-)
-
 #heading(numbering: none)[References]
 #bibliography("refs.yml", style: "ieee", title: none)
