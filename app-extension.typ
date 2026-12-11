@@ -7,6 +7,7 @@
 #import "figs/fig-opt-a.typ": fig as fig-opt-a
 #import "figs/fig-opt-b.typ": fig as fig-opt-b
 #import "figs/fig-opt-c.typ": fig as fig-opt-c
+#import "figs/fig-opt-c-direct.typ": fig as fig-opt-c-direct
 #import "figs/fig-opt-d.typ": fig as fig-opt-d
 
 #let build-date = sys.inputs.at("date", default: "2026-12-10")
@@ -143,7 +144,7 @@ To explore the edges and consequences, four different approaches are described b
   (
     ([A. NRL document access], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [Documents only], [The trust must publish and redact; no structured data]),
     ([B. MESH to the practice], [The GP record], [A document sent to the practice over MESH], [At the practice (GP record)], [Documents the practice files], [The practice must collect and file; new document types need a standard]),
-    ([C. Broker from existing services], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [None], [Trusts that join a shared care record; the rest direct], [Coverage follows the platforms; a patient-facing rule at each trust]),
+    ([C. Broker from existing services], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [None added; regional copies], [Trusts that join a shared care record; the rest direct], [Coverage follows the platforms; a patient-facing rule at each trust]),
     ([D. National copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Structured data and documents], [Retention, controller status, staleness, cost, duplication]),
   ),
   (17%, 20%, 25%, 12%, 12%, 14%),
@@ -376,7 +377,7 @@ the API to the App: "the patient-facing Patient Care Aggregator API can only
 be used by our own NHS App". #cite(<pca-how>, <wayfinder-spec>)
 
 A regional shared care record joins providers within a region for clinicians,
-and holds data from each of them #cite(<nhsengland-sharedcare>). Six
+and holds a copy of data from several of them #cite(<nhsengland-sharedcare>). Six
 platforms --- Graphnet, Interweave, Orion, InterSystems, Plexus, and
 Bettercare --- publish on behalf of trusts to the NRL. #cite(<nrl-roadmap>)
 Each trust also runs its own EPR: about 200 trusts, drawing on 31 products.
@@ -393,18 +394,19 @@ practices on Medicus only. #cite(<nhsdigital-im1>, <im1-standards>,
 
 None of them reads the trust record for a patient. The PCA carries
 appointments, referrals, documents, and questionnaires, and no record. The
-shared care records are regional and have no patient route. NCRS reads across
-services for clinicians, but it stores the chargeable status and is a portal.
-#cite(<ncrs-service>, <nhsengland-sharedcare>) No instrument requires an EPR
-supplier to provide an interface mechanism (@sec-contracts).
+shared care records are regional and give patients no direct access.
+#cite(<nhsengland-sharedcare>, <spr-factsheet>) NCRS reads across services for
+clinicians, but it stores the chargeable status and is a portal.
+#cite(<ncrs-service>) No instrument requires an EPR supplier to provide an
+interface mechanism (@sec-contracts).
 
-Under this approach the App reads a record from the PCA, as it reads
-appointments. The PCA holds a locator for the trust, or for the regional
-shared care record that holds the trust's data, as it holds a locator for
-each booking system. It reads from that shared care record, which returns
-what it holds for the patient. Where the trust is in no shared care record,
-the trust returns the record from its EPR. The route is in @fig-opt-c.
-#figure(fig-opt-c, caption: [The App's route through the PCA, extended to the trust record.]) <fig-opt-c>
+Under this approach the App reads a record from the PCA, in the same way it
+reads appointments. The PCA holds a locator for the trust, or for the regional
+shared care record that holds the trust's data, similar to how it holds a
+locator for each booking system. Where the trust takes part in a shared care
+record, the PCA reads the copy that record holds, when the request is made.
+The route is in @fig-opt-c.
+#figure(fig-opt-c, caption: [The route through a regional shared care record.]) <fig-opt-c>
 
 No service is added. The broker is the PCA and the regional shared care
 records. The data is assembled for the request and not kept, which is the rule
@@ -418,31 +420,32 @@ merged result. #cite(<pca-how>, <wayfinder-spec>) This approach assumes the
 same merge for a record. The specification records merging for appointments
 and slots, not for a clinical record.
 
-The record a trust returns would carry FHIR R4 with UK Core profiles, which
+The record from a trust would carry FHIR R4 with UK Core profiles, which
 DAPB4020 mandates for exchange. #cite(<standards-ukcore>, <dapb4020>) The
 trust confirms that the NHS number belongs to its record before it returns
-anything, as the GP route's IM1 linkage check does. #cite(<nhsapp-tech-spec>,
-<im1-standards>)
+anything. #cite(<nhsapp-tech-spec>)
 
 Coverage depends on the region. A trust that takes part in a regional shared
-care record has its data in that record, and the PCA reads it there. A trust
-that takes part in none must return the record from its EPR, or wait for its
-region's shared care record to include it. A shared care record serves
-clinicians today, so the trust's rules decide what the App may show. The data
-comes from the source at the time of the request, so the route fails when the
-trust or the shared care record is down.
+care record has a copy of its data in that record, and the PCA reads it there.
+A trust that does not take part returns the record
+from its EPR, or waits for a shared care record to include it. A shared care
+record serves clinicians today, so the trust's rules determine what the App
+may show.
+
+The two routes fail differently. Where the record comes from a shared care
+record, the route fails when that record is down, and the note does not know
+how current its copy is. Where the trust returns the record from its EPR, the
+data comes from the source at the time of the request, and the route fails
+when the trust is down. The direct route is in @fig-opt-c-direct.
+#figure(fig-opt-c-direct, caption: [The direct route to a trust in no shared care record.]) <fig-opt-c-direct>
 
 The SPR will be built on existing EPRs and shared care records, delivered
 through contracts with multiple suppliers. #cite(<spr-factsheet>) This
 approach adds no service that the SPR would replace, and the shared care
 record that returns data today is one the SPR will join.
 
-The App needs no new integration, and a trust that takes part in a regional
-shared care record adds no interface. The record arrives on the call the App
-already makes for appointments, and the shared care record returns it to the
-PCA. Two things change: the PCA holds one more locator, and each shared care
-record returns one more kind of data. It adds no national service and no
-store.
+The approach needs no new national service, no store, and no interface at any
+trust that takes part in a regional shared care record.
 
 To implement this approach, five things must change:
 
@@ -453,11 +456,11 @@ To implement this approach, five things must change:
   in FHIR R4 with UK Core. #cite(<nhsengland-sharedcare>, <standards-ukcore>,
   <dapb4020>)
 - A trust in no shared care record must return the record from its EPR, or
-  wait for its region's shared care record to include it.
+  wait for a shared care record to include it.
   #cite(<epr-list-6b>, <nhsengland-sharedcare>)
 - Each trust must set a patient-facing rule for what it returns, and confirm
-  that the NHS number belongs to its record before it returns it.
-  #cite(<nhsapp-tech-spec>, <im1-standards>)
+  that the NHS number belongs to its record before it returns the record or
+  feeds the copy. #cite(<nhsapp-tech-spec>)
 - The App must show the record with the source organisation and the date on
   each item.
 
@@ -473,8 +476,8 @@ and out-of-hours services. #cite(<scr-service>)
 The SCR shows what an automatic upload covers. Each GP system pushes the
 fields it holds, and the rest of the GP record stays at the practice.
 #cite(<scr-service>) No national copy holds the trust record. Regional
-shared care records are copies for clinicians within a region, and they have
-no national patient route. #cite(<nhsengland-sharedcare>)
+shared care records are copies for clinicians within a region, and they give
+patients no direct access. #cite(<nhsengland-sharedcare>, <spr-factsheet>)
 
 The SPR is the planned one. It will join patient data from existing source
 systems into one record, for clinicians and for patients, with patients
@@ -500,7 +503,7 @@ paths are in @fig-opt-d.
 
 A copy gives availability, a consistent experience, aggregation,
 and graphs. It also creates the problems the research note describes: a second
-holder, a retention rule, controller status decided case by case, a
+holder, a retention rule, controller status determined case by case, a
 correction route, staleness, and a security concentration.
 #cite(<nhsdigital-controllers>)
 
@@ -548,11 +551,11 @@ and the store they add. The table gives the differences.
     ([Coverage], [Trusts that publish], [Trusts that send and practices that file], [Trusts that join a shared care record], [Trusts that feed the copy]),
     ([Trust-side work], [Publish and redact, and expose an endpoint], [Send the document to the practice], [Return a record, match the patient, and set what may be shown], [A feed or adapter to the copy]),
     ([Integration count], [Reuses the NRL; one endpoint per trust], [Reuses MESH; one route per trust and practice], [Reuses the PCA; a locator per trust, or per shared care record], [One store for the App; a feed per trust]),
-    ([The store], [None], [A filed copy in the GP record], [None: the PCA is transient by design], [A national copy with retention, controller and staleness]),
+    ([The store], [None], [A filed copy in the GP record], [None added; the record's copy is used], [A national copy with retention, controller and staleness]),
     ([Identity linkage], [The NRL query by NHS number], [The practice's GP record identity], [PDS match and a trust-side check], [PDS match and a trust-side check]),
     ([Permissions], [The trust chooses what to publish], [The trust chooses what to send; the practice files it], [The trust's patient-facing rule], [A policy engine and a permission receipt]),
     ([Clinical safety], [The document is already produced], [The document is already produced], [Structured data can alarm or mislead], [Structured data can alarm or mislead]),
-    ([Freshness], [At the source], [After the practice files], [At the source; the answer is live], [The copy can be stale; show the last refresh]),
+    ([Freshness], [At the source], [After the practice files], [The record's copy, or the source], [The copy can be stale; show the last refresh]),
     ([Funding], [The smallest cost], [Practice capacity], [Platform work at the shared care records], [New infrastructure and a run cost]),
   ),
   (12%, 20%, 22%, 22%, 24%),
@@ -593,11 +596,11 @@ The benefits and costs differ by approach.
     ([Structured record], [No], [No], [Yes], [Yes]),
     ([Aggregation for one patient], [No], [No], [Yes, through the PCA merge], [Yes]),
     ([Search across trusts], [No], [No], [No], [Yes]),
-    ([Freshness], [At the source], [After the practice files], [At the source], [The copy shows the last refresh]),
-    ([Correction], [At the source], [At the source, through the practice], [At the source], [To the source; the copy refreshes]),
+    ([Freshness], [At the source], [After the practice files], [The record's copy, or the source], [The copy shows the last refresh]),
+    ([Correction], [At the source], [At the source, through the practice], [To the source], [To the source; the copy refreshes]),
     ([Time to value], [The shortest], [Short where the practice already files], [A platform change, not a build], [New infrastructure]),
     ([Cost], [The lowest], [Practice capacity], [Platform work; no new service], [A store and a run cost]),
-    ([Store risk], [None], [A filed copy in the GP record], [None: the PCA is transient by design], [A second store]),
+    ([Store risk], [None], [A filed copy in the GP record], [None added; the copy is the record's], [A second store]),
   ),
   (20%, 20%, 22%, 19%, 19%),
   caption: [Benefits and costs by approach.],
@@ -642,7 +645,7 @@ request; none creates a duty to expose a record.
     ([GP IT Futures and Digital Care Services], [Requires foundation suppliers to provide an interface mechanism; IM1 and the GP Connect Patient Facing Services (PFS)], [No equivalent obligation for EPR suppliers], [NHS England; the framework], [Medium]),
     ([Section 250 of the Health and Social Care Act 2012], [Information standards carry legal force for the bodies and providers they name], [No patient-access API or copy standard is identified], [DHSC; the Data Alliance Partnership Board], [High]),
     ([The Data Security and Protection Toolkit (DSPT)], [Self-assessment and supplier contracts], [It does not create a patient-access duty], [NHS organisations], [Low]),
-    ([Controller and processor arrangements], [The trust is usually the controller; the supplier is usually the processor; the copy operator and the App's status are decided case by case], [The trust-to-NHS England basis for the copy and the broker is not described], [The trust; NHS England; legal advice], [High]),
+    ([Controller and processor arrangements], [The trust is usually the controller; the supplier is usually the processor; the copy operator and the App's status are determined case by case], [The trust-to-NHS England basis for the copy and the broker is not described], [The trust; NHS England; legal advice], [High]),
     ([Liability and indemnity], [The trust is responsible for the record; the supplier for the software], [Who answers for a wrong, missing or stale display in the App], [The trust; NHS England; the supplier], [High]),
     ([Records management and retention], [The source record has a retention schedule; the copy has none], [How long the copy keeps each item, how a patient revokes it and how a legal hold overrides deletion], [NHS England; the trust; the copy operator], [High]),
     ([Patient rights over the copy], [Article 15 and Article 16 are owed by the source controller], [How a request reaches the copy, and how a correction reaches the source and the copy], [The trust; NHS England; legal advice], [High]),
@@ -712,7 +715,7 @@ answer says what it does and why it is not the route.
     ([Why not read the SCR?], [The SCR is a GP summary for direct care, held as a national copy. It has no patient route and holds no trust record. #cite(<scr-service>)]),
     ([Why not use the NRL alone?], [The NRL indexes document pointers by NHS number. It carries no structured record, and the research note describes its asker as a clinician. A patient-facing query needs a policy change as well as an App screen. #cite(<nrl-service>, <nhsapp-documents>)]),
     ([Why not use a portal link-out?], [A link-out is a weblink. It leaves the patient with a list of portals, each with its own design and access rules, and the App cannot aggregate, search or measure across them. The data never passes through the App. It is not a route to the trust record. #cite(<nhsapp-tech-spec>, <nhsapp-documents>)]),
-    ([Why not use a shared care record?], [A shared care record joins providers within a region for clinicians. It is regional, its coverage is incomplete, and it has no national patient route. Approach C reads it through the PCA, not as the App's route, so the limit stays: a trust that joins no shared care record needs another route. #cite(<nhsengland-sharedcare>)]),
+    ([Why not use a shared care record?], [A shared care record joins providers within a region for clinicians. It is regional, its coverage is incomplete, and it has no national patient route. Approach C reads it through the PCA, not as the App's route, so the limit stays: a trust that joins no shared care record needs another route. #cite(<nhsengland-sharedcare>, <spr-factsheet>)]),
     ([Should the App hold the record?], [The App holds messages and session state. A clinical record in the App would make it a controller and a record holder, with retention, correction, and liability duties it does not have today. The copy is a separate store with its own controller analysis.]),
     ([Is the Federated Data Platform the answer?], [The FDP is an operational analytics platform. It does not hold the patient record and does not give the App a patient view. #cite(<fdp-award>, <fdp-explainer>, <kingsfund-spr>)]),
     ([Why not wait for the SPR?], [The SPR will join patient data from existing systems into one record, with patients viewing a core set in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) A trust that exposes its record today creates the source the SPR needs, and a copy with the SPR's provenance fields can migrate.]),
