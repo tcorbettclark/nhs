@@ -26,7 +26,7 @@
 )
 
 #show: report.with(
-  title: "Extending the NHS App",
+  title: "Possible approaches to extend the NHS App",
   author: "TCC",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
   about: [
@@ -36,60 +36,43 @@
         About
       ]
     ]
-    The note covers:
+    The document explores approaches to extend the NHS App. It covers:
 
-    + The problem and the three approaches.
-    + The App today: patient-supplied data, the read surface, the gaps, and
-      the routes from a trust.
-    + The three approaches.
-    + The challenges.
-    + The benefits.
-    + The contractual obstacles.
-    + The open questions and issues.
-    + Questions and answers that rule out a route.
-    + The gaps in this note and the sources for its claims.
+    + Scope of an extension, with assumptions.
+    + Quick overview of the App today.
+    + Three possible approaches.
+    + Challenges and benefits.
+    + Open questions and issues.
   ],
 )
 
-= The problem <sec-problem>
-The NHS App reads the GP record and the hospital data around it. It does not
-read the record a trust creates while it treats the patient. This note asks
-what it would take to add that record and compares three approaches:
-Approach A, the NRL document pointer; Approach B, a broker in front of trust
-systems; and Approach C, a national copy. It compares approaches; it does
-not set a delivery sequence.
+= The scope <sec-scope>
+The NHS App provides patients with access to their GP records and some related hospital data, but it does not
+include records created by trusts during any hospital treatments. What would it take to add those hospital records?
 
-The scope is settled:
+The scope is:
 
-#wtable(
-  ([Question], [Decision]),
-  (
-    ([Product], [A patient view in the NHS App]),
-    ([Trust types], [All types over time; acute first]),
-    ([Scope], [Documents first, then a core set; all types over time]),
-    ([Control], [The patient agrees, grants and revokes access, sees the audit and controls proxy access. The trust still withholds exempt content]),
-    ([Copy], [A copy is acceptable where an approach uses one; it carries provenance and a migration path to the Single Patient Record (SPR)]),
-  ),
-  (20%, 80%),
-  caption: [The settled questions.],
-)
+- Read-only access to a copy of the patient's own hospital records, as permitted by the originating trust.
+- Ultimately include records from all trust types, but starting with acute.
+- Show clear provenance and timestamp metadata.
+- Optional notification to the patient when new data appears in their record.
+- No integration or linkage with existing information displayed in the App is necessary.
+- England only (the NHS App is England and the Isle of Man; Wales, Scotland and Northern Ireland have their own apps and records).
+- Imaging, social care, private care and write paths are out of scope.
 
-Two working assumptions frame the comparison:
-
-- #strong[England only.] The NHS App is England and the Isle of Man. Wales, Scotland and Northern Ireland have their own apps and records.
-- #strong[Out of scope.] Imaging, social care, private care and write paths are out of scope.
+The primary objective is to find practical and uncomplicated approaches which could be implemented relatively quickly using existing systems and providers.
+It should not increase the complexity of an already overly complicated landscape; nor should it hinder or conflict with any existing major initiatives.
 
 = The App today <sec-app-today>
 The App is mostly a reader. It holds a small set of patient-supplied data
-and no clinical record of its own.
+but no clinical record of its own.
 #cite(<nhsapp-tech-spec>, <nhsapp-messaging-privacy>)
 
 == Patient-supplied data
 The patient supplies a small set of data: identity and demographics, the
 pharmacy nomination, access and proxy choices, questionnaire answers, the
 organ-donation decision, messages, and any patient-entered data in a
-personal health record (PHR). The clinical record is about the patient, not
-from them; a clinician or laboratory creates its entries.
+personal health record (PHR).
 #cite(<nhsapp-tech-spec>, <nhsapp-messaging-privacy>)
 
 A patient needs no identity document to register with a practice; an NHS
@@ -100,31 +83,27 @@ demographics and the registered practice as the national index. PDS holds
 and no clinical data. #cite(<nhsuk-register-gp>, <pds-service>)
 
 The App keeps little. It holds the messages sent to it for as long as the
-NHS login exists. NHS login holds the identity account and the
-proofing evidence; the research note does not describe the account's
-retention. #cite(<nhsapp-messaging-privacy>, <nhsapp-tech-spec>)
+NHS login exists. NHS login holds the identity account. #cite(<nhsapp-messaging-privacy>, <nhsapp-tech-spec>)
 
-== The App's read surface
+== Data sources used by the App
 The App reads the GP record through Interface Mechanism 1 (IM1) and GP
-Connect, PDS for demographics, and the national services: the Patient Care
-Aggregator (PCA), the e-Referral Service (e-RS), and the Electronic
-Prescription Service (EPS) status. The Spine hosts PDS and EPS.
+Connect. It reads demographics through PDS. And it reads from the Patient Care
+Aggregator (PCA) and the e-Referral Service (e-RS), and obtains prescription status from the Electronic
+Prescription Service (EPS). The Spine hosts PDS and EPS.
 #cite(<nhsapp-tech-spec>, <im1-standards>, <pds-service>, <pca-how>,
 <nhsapp-appointments>, <eps-service>)
 
 It does not read the trust electronic patient record (EPR), the Summary
 Care Record (SCR), the National Care Records Service (NCRS), the pharmacy
 system or 111. The SCR and NCRS are clinician-facing and have no patient
-route. #cite(<scr-service>, <ncrs-service>) The trust's record is the
-broadest holder the App cannot read.
+route. #cite(<scr-service>, <ncrs-service>)
 
-== The trust's record and the other gaps
+== The gaps, including records from trusts
 The trust's clinical record is the broadest missing category: 209 trusts
 across 31 EPR products, against two GP systems holding most of the GP
-record. #cite(<epr-list-6b>) The App shows the hospital data around the
-record: appointments, referrals, waiting-list position, letters, and
-questionnaires. The record the trust creates while it treats the patient
-is absent. #cite(<nhsapp-documents>, <pca-how>)
+record. #cite(<epr-list-6b>)
+
+The App does not show clinical records from hospitals, but it does show some information from hospitals: appointments, referrals, waiting-list position, letters, and questionnaires. The record created by a trust during patient treatment is absent. #cite(<nhsapp-documents>, <pca-how>)
 
 The other gaps are the historic GP record (the App shows only entries added
 after the practice switched access on), mental health and community
@@ -132,7 +111,7 @@ records, imaging, social care, private care, patient-generated data, and
 dental, optometry, and pharmacy records. Each has a different holder and a
 different legal regime. #cite(<gp-records-app>)
 
-== Routes from a trust
+== Routes for data from a trust
 A route from a trust to the App exists for documents, appointments,
 referrals, and discharges. None reads the trust's EPR. The routes divide
 into five kinds:
@@ -152,9 +131,8 @@ into five kinds:
 
 The closest route to the trust's record is the NRL. It is a national index
 of document pointers, searched by NHS number, and the content stays with
-the holder. It carries no structured record, and the research note
-describes its asker as a clinician. A patient-facing query needs a policy
-and information-governance change as well as an App screen.
+the holder. It carries no structured record. It is intended to be used by clinicians.
+A patient-facing query needs a policy and information-governance change.
 #cite(<nrl-service>, <nhsapp-documents>)
 
 = Possible approaches <sec-options>
@@ -400,7 +378,7 @@ Protection Impact Assessment (DPIA) must map each flow.
 
 The NHS instruments in this table are England-only; UK GDPR is UK-wide.
 Wales, Scotland and Northern Ireland have their own contracts, standards
-and apps; the note assumes England only (@sec-problem).
+and apps; the note assumes England only (@sec-scope).
 
 = Open questions and issues <sec-questions>
 Three questions remain.
