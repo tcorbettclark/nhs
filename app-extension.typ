@@ -548,6 +548,64 @@ To implement this approach, seven things must change:
 - The copy needs a migration path to the SPR, whose design and statutory
   basis are not settled. #cite(<spr-factsheet>, <commons-cbp11078>)
 
+= Discussion <sec-discussion>
+The scope in @sec-scope asks for the patient's own hospital records, human
+readable, released as the originating trust permits, with provenance and a
+timestamp, optionally announced, and without adding to a complicated
+landscape. The table compares the four approaches against it: the first two
+lines ask what the patient sees, the next three on what terms it reaches
+them, and the last two how far it reaches and what it adds. The paragraphs say
+what each answer rests on.
+
+#wtable(
+  ([Criterion], [A. NRL], [B. MESH], [C. PCA], [D. Copy]),
+  (
+    ([The care records are in the App], [The documents a trust publishes], [The documents a practice files], [The record, from the platform or the EPR], [The record, from the copy]),
+    ([Provenance and timestamp], [In the NRL pointer], [The practice's filing, not the trust's], [Shown with each item], [Per item, with the last refresh]),
+    ([Controlled access and release], [The trust publishes what it chooses], [The practice decides what the patient sees], [The trust's patient-facing rule], [The trust's rule, applied by the copy]),
+    ([A copy, or the source], [The source; no copy], [A copy in the GP record], [A copy in the shared care record, or the source], [A national copy]),
+    ([Notification of new material], [None], [None new], [The PCA already pushes notifications], [Not specified]),
+    ([Every trust type, acute first], [Trusts that publish], [Documents that reach a practice], [Trusts behind a platform, or direct], [Trusts that feed the copy]),
+    ([Nothing new to run], [No new service], [Nothing new], [No new service], [A national store]),
+  ),
+  (22%, 20%, 20%, 19%, 19%),
+  caption: [How far each approach meets the scope.],
+)
+
+Approach A meets the terms and the reach, and misses on content and on
+notification. The patient sees the documents a trust chooses to release, not
+the record, and nothing tells them when another appears. The trust decides
+what to publish, the patient reads it at the source and no copy is made, and
+any trust can publish. Provenance sits in the pointer, so what the patient
+learns about who wrote the document depends on what the App shows of it.
+
+Approach B gives the patient a copy and a document a person can read, and
+leaves the decision with the practice, which the scope allows. It meets little
+else. The patient sees what a practice receives and files, not the trust's
+record. Provenance is the practice's filing rather than the trust's
+authorship. Nothing notifies the patient. Coverage follows the documents that
+reach a practice, and the copy carries the practice's duties, not the trust's.
+
+Approach C meets the most lines. The patient reads the record rather than a
+selection of documents. The trust sets the rule on what may be shown, and the
+provenance and the date appear with each item. The PCA already pushes
+notifications, and nothing new has to be built. Coverage is the weak line: the
+record arrives through a regional shared care record or the trust's own EPR,
+so a trust that joins no shared care record has to answer for itself.
+
+Approach D meets the content and the terms as well as C does: the record, the
+copy, provenance with each item, and the trust's rule applied by the operator.
+It fails the last line. A national store, a feed from every trust, a retention
+rule, a controller analysis and a run cost are the complexity the scope asks
+an approach not to add, and the work is the SPR's at the SPR's pace.
+
+No approach meets every line. C comes closest: it meets each line but the
+reach, which follows the platforms. D meets the content and the terms but adds
+the store the scope asks it not to add, and the note does not say how it would
+notify. A meets the terms and the reach and shows published documents rather
+than the record. B meets the copy and the readable document, and leaves the
+rest to the practice.
+
 = Q&A <sec-qa>
 These are the routes and standards a reader is likely to propose. Two were
 considered and dropped: a portal link-out and an API at each trust. Each
