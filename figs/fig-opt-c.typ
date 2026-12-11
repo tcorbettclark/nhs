@@ -1,15 +1,17 @@
-// Figure: approach C, a broker in front of trust systems.
-// The App calls the broker; the broker calls the trust and returns the answer.
-// The broker holds no clinical record, so there is no copy in this route.
+// Figure: approach C, a broker assembled from services that already run.
+// The App keeps the contract it has with the PCA; the PCA asks the shared care
+// record that covers the trust, which answers from the trust's EPR.
 #import "lib.typ": ladder
 
 #let fig = ladder(
-  actors: ("P2", "Trust Connect", "S2"),
+  actors: ("P2", "I2", "Shared care record", "S2"),
   steps: (
-    (1, "P2", "Trust Connect", "request record"),
-    (2, "Trust Connect", "S2", "FHIR query"),
-    (3, "S2", "Trust Connect", "record"),
-    (4, "Trust Connect", "P2", "record"),
+    (1, "P2", "I2", "request record"),
+    (2, "I2", "Shared care record", "record query"),
+    (3, "Shared care record", "S2", "EPR query"),
+    (4, "S2", "Shared care record", "the record"),
+    (5, "Shared care record", "I2", "the record"),
+    (6, "I2", "P2", "the record with provenance"),
   ),
 )
 

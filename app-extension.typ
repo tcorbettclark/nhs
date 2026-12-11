@@ -143,7 +143,7 @@ To explore the edges and consequences, four different approaches are described b
   (
     ([A. NRL document access], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [Documents only], [The trust must publish and redact; no structured data]),
     ([B. MESH to the practice], [The GP record], [A document sent to the practice over MESH], [At the practice (GP record)], [Documents the practice files], [The practice must collect and file; new document types need a standard]),
-    ([C. National trust record broker], [One national API], [A FHIR facade or an adapter to the trust's interfaces], [None by default; optional short cache], [Structured data across trusts], [A national programme; funding; central policy]),
+    ([C. Broker from existing services], [The PCA, as it does for appointments], [A record query answered through the shared care record or the EPR], [None], [Trusts inside a shared care record; the rest direct], [Coverage follows the platforms; a patient-facing rule at each trust]),
     ([D. National copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Structured data and documents], [Retention, controller status, staleness, cost, duplication]),
   ),
   (17%, 20%, 25%, 12%, 12%, 14%),
@@ -366,97 +366,98 @@ To implement this approach, five things must change:
 - The App needs no change: it already reads the GP record through IM1 and
   renders a PDF or an image. #cite(<im1-standards>, <nhsapp-tech-spec>)
 
-== Approach C: National trust record broker <sec-approach-c>
-A broker already runs in front of the GP systems. GP Connect is a set of
-APIs and a mediation service in front of the practice's system, so that a
-consumer integrates once rather than once per supplier. It holds no copy:
-the response is assembled from the practice's system at the time of the
-call. #cite(<nhsdigital-gpconnect>, <gpconnect-how>, <gpconnect-pfs>)
+== Approach C: A broker from existing services <sec-approach-c>
+The App already calls a national aggregator for hospital appointments,
+referrals, and documents. The Patient Care Aggregator (PCA) holds record
+locators, which say which booking system knows an NHS number so that it can
+ask only the relevant ones, and it passes appointments, referrals, documents,
+and questionnaires through without keeping them. NHS England Digital restricts the API to the App: "the
+patient-facing Patient Care Aggregator API can only be used by our own NHS
+App". #cite(<pca-how>, <wayfinder-spec>)
 
-GP Connect serves clinicians through Access Record and patients through the
-Patient Facing APIs, which the App uses where the practice runs Medicus.
-Send Document pushes a PDF the other way, into the practice.
-#cite(<gpconnect-pfs>, <gpconnect-send-document>, <nhsapp-tech-spec>) NHS
-England states that "Providing access to patient records via GP Connect is
-mandated for all GP practices in England", and it sets compliance and
-governance requirements on each consumer before that consumer may call the
-service. #cite(<nhsdigital-gpconnect>)
+The systems behind it already join trusts. A regional shared care record
+platform joins providers within a region for clinicians
+#cite(<nhsengland-sharedcare>), and six platforms --- Graphnet, Interweave,
+Orion, InterSystems, Plexus, and Bettercare --- publish on behalf of trusts
+to the NRL. #cite(<nrl-roadmap>) Each trust also runs its own EPR: about 200
+trusts, drawing on 31 products. #cite(<epr-list-6b>)
 
-No such service sits in front of the trust EPRs. The trust estate is 209
-trusts across 31 EPR products, against two GP systems holding most of the
-GP record. #cite(<epr-list-6b>) NCRS shows that a national service can read
-across other services, but it stores the chargeable status and shows
-everything else from another service; it is a portal. #cite(<ncrs-service>)
+GP Connect is the same pattern in front of the GP systems: a set of APIs and
+a mediation service, one contract for a consumer, no copy, and compliance
+and governance requirements on each consumer. #cite(<gpconnect-how>,
+<gpconnect-pfs>, <nhsdigital-gpconnect>) It is not the App's route to most
+GP records. IM1 is, supplier by supplier, with each practice authorising the
+pairing, and the Patient Facing APIs serve practices on Medicus only.
+#cite(<nhsdigital-im1>, <im1-standards>, <nhsapp-tech-spec>, <gpconnect-pfs>,
+<nhse-medicus>)
 
-Under this approach the App calls one national mediation service in front of
-the trust EPRs, as GP Connect sits in front of GP systems. This note calls
-it Trust Connect as a working name. The broker matches the record to the
-patient, applies the trust's policy, calls the trust's FHIR facade or an
-adapter, normalises the answer and returns it. The trust stays the holder
-and the controller of the source. The broker holds no clinical record; an
-optional short cache is bounded and is not a copy. The broker is in
-@fig-opt-c.
-#figure(fig-opt-c, caption: [A broker in front of trust systems.]) <fig-opt-c>
+None of them reads the trust record for a patient. The PCA carries
+appointments, referrals, documents, and questionnaires, and no record. The
+shared care records are regional and have no patient route. NCRS reads
+across services for clinicians, but it stores the chargeable status and is a
+portal. #cite(<ncrs-service>, <nhsengland-sharedcare>) No instrument requires
+an EPR supplier to provide an interface mechanism (@sec-contracts).
 
-The broker needs five components:
+Under this approach the App asks the PCA for a record as it asks for
+appointments. The PCA holds a locator for the trust or for the shared care
+record platform that covers it, as it holds a locator for each booking
+system. The PCA asks the platform, and the platform answers for the trust
+from its own record or from the EPR. Where a region has no platform, the
+trust answers the query itself. The route is in @fig-opt-c.
+#figure(fig-opt-c, caption: [The App's existing contract, pointed at the trust record.]) <fig-opt-c>
 
-- #strong[A directory and matching service.] The directory says which trust
-  holds the record for this NHS number, and the broker matches the patient
-  to the trust's local identifier.
-- #strong[An identity linkage.] NHS login proves the person; PDS supplies
-  the NHS number; the trust confirms that the number belongs to its
-  record. The GP route uses an IM1 linkage check; the trust route needs an
-  equivalent.
-- #strong[A policy engine.] The trust's rules on what may be shown, to
-  whom, and when: prospective or retrospective, redaction, safeguarding,
-  children, capacity, proxy, and third-party information.
-- #strong[An adapter.] A FHIR facade for trusts that have one; an adapter
-  for those that do not. The adapter is where the long-tail cost sits.
-- #strong[An audit and consent record.] Who asked, for which patient, for
-  which organisation, under which permission, and what was returned.
+No service is added: the broker is the PCA and the platforms behind it. The
+answer is assembled for the request and discarded, which is the rule the PCA
+already follows: the Wayfinder specification records each flow as stored,
+cached, or transient, and the PCA's patient-facing flows as transient.
+#cite(<wayfinder-spec>)
 
-The contract between the App and the broker would carry FHIR R4 with UK Core
-profiles, which DAPB4020 mandates for exchange. #cite(<standards-ukcore>,
-<dapb4020>) The broker then needs a target for each EPR product it reaches:
-31 products across 209 trusts, against two GP systems behind GP Connect.
-#cite(<epr-list-6b>)
+The PCA already merges what it gathers: for an appointment it asks the
+e-Referral Service and the trust's booking system, and returns one answer.
+#cite(<pca-how>, <wayfinder-spec>) This approach assumes the same merge for a
+record. The specification records merging for appointments and slots, not
+for a clinical record.
 
-The identity check has a GP precedent. IM1 pairs a consumer with each
-supplier, and each practice authorises the pairing locally, so that the
-patient's NHS number is confirmed against the record before anything is
-returned. #cite(<im1-standards>, <nhsapp-tech-spec>) A trust route needs the
-equivalent at each trust.
+The contract between the App and the PCA stays as it is. The answer a trust
+returns would carry FHIR R4 with UK Core profiles, which DAPB4020 mandates
+for exchange. #cite(<standards-ukcore>, <dapb4020>) The trust confirms that
+the NHS number belongs to its record before it returns anything, as the GP
+route's IM1 linkage check does. #cite(<nhsapp-tech-spec>, <im1-standards>)
 
-The directory is new work as well. PDS holds the registered practice for
-each patient and names no trust, so no national service can say from the
-NHS number which trust holds a record. #cite(<pds-service>)
+Coverage follows the platforms. A trust inside a shared care record is
+reachable when that platform answers; a trust outside one answers from its
+EPR, or waits for the platform that will cover it. A shared care record
+serves clinicians today, so the trust's rules decide what the App may show.
+The answer is live, so the route fails when the trust or its platform is
+down.
 
-A trust with neither a facade nor an adapter cannot be reached, and the
-broker needs a funding line, a legal basis and an operating model before
-any trust is connected. The answer is live, so the route fails when the
-trust's system is down.
+The shared care records are the SPR's building blocks: the SPR is to be
+built on existing EPRs and shared care records, delivered through contracts
+with multiple suppliers. #cite(<spr-factsheet>) This approach adds no service
+that the SPR would replace, and the platform that answers today is one the
+SPR will join.
 
-The broker is the approach because it gives the App one contract and the
-trusts one conformance target, and it adds no store. The design rule is
-match, ask, return, and discard; an open-ended cache would become a copy.
-The broker pattern is the one GP Connect uses in front of GP systems.
-#cite(<nhsdigital-gpconnect>, <im1-standards>)
+The approach gives the App one contract, the one it already holds for
+appointments, and it gives the trusts one target: the platform they run for
+their region. It adds no national service, no store, and no new consumer
+agreement.
 
 To implement this approach, five things must change:
 
-- NHS England must build and run the broker, hold the contract with the App,
-  and fund the adapters.
-- Each trust must expose a FHIR R4 endpoint with UK Core, or its EPR supplier
-  must offer an adapter for the product. #cite(<standards-ukcore>,
-  <dapb4020>, <epr-list-6b>)
-- A directory must record which trust holds a record for an NHS number, and
-  the broker must match that number to the trust's local identifier.
-  #cite(<pds-service>, <epr-list-6b>)
-- Each trust must confirm that the NHS number belongs to its own record
-  before it returns anything. #cite(<im1-standards>, <nhsapp-tech-spec>)
-- Each trust must run a policy engine and issue a permission receipt, and the
-  broker must keep an audit record of who asked, for which patient, and what
-  was returned. #cite(<nhsdigital-gpconnect>)
+- The PCA must hold a locator for the trust or for the shared care record
+  platform that covers it, as it holds one for each booking system.
+  #cite(<pca-how>, <wayfinder-spec>)
+- Each shared care record platform must answer a record query from the PCA
+  for the trusts it serves, in FHIR R4 with UK Core.
+  #cite(<nhsengland-sharedcare>, <standards-ukcore>, <dapb4020>)
+- A trust outside a platform must answer from its EPR, or wait for the
+  platform that will cover it.
+  #cite(<epr-list-6b>, <nhsengland-sharedcare>)
+- Each trust must set a patient-facing rule for what it returns, and confirm
+  that the NHS number belongs to its record before it returns it.
+  #cite(<nhsapp-tech-spec>, <im1-standards>)
+- The App must show the answer with the source organisation and the date on
+  each item.
 
 == Approach D: National copy <sec-approach-d>
 A national copy of part of the GP record already runs. The SCR is uploaded
@@ -514,9 +515,9 @@ years after death, and an adult record the schedule does not cover elsewhere
 is kept for at least eight years. #cite(<records-retention>) The copy needs
 a rule for each item, and a legal hold has to override it.
 
-The feed is per trust or per EPR product: 209 trusts across 31 EPR products,
-against one automatic upload from two GP systems. #cite(<epr-list-6b>,
-<scr-service>) The copy answers when the trust is down, and it can be stale,
+The feed is per trust or per EPR product: about 200 trusts drawing on 31 EPR
+products, against one automatic upload from the two GP systems.
+#cite(<epr-list-6b>, <scr-service>) The copy answers when the trust is down, and it can be stale,
 so the App shows the last refresh with each item.
 
 To implement this approach, five things must change:
@@ -542,15 +543,15 @@ and the store they add. The table gives the differences.
   ([Challenge], [A. NRL], [B. MESH], [C. Broker], [D. National copy]),
   (
     ([Record type], [Documents only], [Documents only], [Documents and structured data], [Documents and structured data]),
-    ([Coverage], [Trusts that publish], [Trusts that send and practices that file], [Trusts behind the broker], [Trusts that feed the copy]),
-    ([Trust-side work], [Publish and redact, and expose an endpoint], [Send the document to the practice], [A FHIR facade or adapter, and a local identifier match], [A feed or adapter to the copy]),
-    ([Integration count], [Reuses the NRL; one endpoint per trust], [Reuses MESH; one route per trust and practice], [One broker contract; an adapter per EPR product], [One copy contract; a feed per trust]),
-    ([The store], [None], [A filed copy in the GP record], [None by default; an optional short cache], [A national copy with retention, controller and staleness]),
+    ([Coverage], [Trusts that publish], [Trusts that send and practices that file], [Trusts inside a shared care record], [Trusts that feed the copy]),
+    ([Trust-side work], [Publish and redact, and expose an endpoint], [Send the document to the practice], [Answer a record query, match the patient, and set what may be shown], [A feed or adapter to the copy]),
+    ([Integration count], [Reuses the NRL; one endpoint per trust], [Reuses MESH; one route per trust and practice], [The App's existing PCA contract; one target per shared care record, then per EPR], [One copy contract; a feed per trust]),
+    ([The store], [None], [A filed copy in the GP record], [None: the PCA is transient by design], [A national copy with retention, controller and staleness]),
     ([Identity linkage], [The NRL query by NHS number], [The practice's GP record identity], [PDS match and a trust-side check], [PDS match and a trust-side check]),
-    ([Permissions], [The trust chooses what to publish], [The trust chooses what to send; the practice files it], [A policy engine and a permission receipt], [A policy engine and a permission receipt]),
+    ([Permissions], [The trust chooses what to publish], [The trust chooses what to send; the practice files it], [The trust's patient-facing rule], [A policy engine and a permission receipt]),
     ([Clinical safety], [The document is already produced], [The document is already produced], [Structured data can alarm or mislead], [Structured data can alarm or mislead]),
     ([Freshness], [At the source], [After the practice files], [At the source; the answer is live], [The copy can be stale; show the last refresh]),
-    ([Funding], [The smallest cost], [Practice capacity], [A national programme and adapters], [New infrastructure and a run cost]),
+    ([Funding], [The smallest cost], [Practice capacity], [Platform work at the shared care records], [New infrastructure and a run cost]),
   ),
   (12%, 20%, 22%, 22%, 24%),
   caption: [Challenges for the four approaches.],
@@ -560,21 +561,23 @@ Three challenges separate the approaches.
 
 #strong[The record type.] Approaches A and B give the patient documents:
 the discharge summary and the clinic letter the trust already produces.
-Approaches C and D give documents and structured data, which needs a FHIR
-facade or adapter and a core set. The record type decides whether the work
-is a document publication or a clinical data feed.
+Approaches C and D give documents and structured data, which needs a record
+query at the source and, for D, a core set. The record type decides whether
+the work is a document publication or a clinical data feed.
 
 #strong[The store.] Approach A adds no store. Approach B relies on the GP
 record: the practice files the document, and the App reads it. Approach C
-adds a broker, but no new record store; an optional short cache is bounded.
+adds no national store: the PCA passes the answer through, as it does for
+appointments and referrals.
 Approach D adds a national copy, with a retention rule, a controller
 analysis, a correction route, and a freshness measure. The copy can answer
 when a trust is down, and it can be stale. The source stays authoritative,
 and a correction goes to the source.
 
 #strong[The commercial model.] Approaches A and B are the smallest cost:
-the trust publishes or sends documents it already produces. Approach C is a
-national programme with a broker and adapters. Approach D adds new
+the trust publishes or sends documents it already produces. Approach C
+extends services that already run: the App's contract with the PCA, and the
+shared care records that answer for their region. Approach D adds new
 infrastructure and a run cost. Without a funded baseline, the trusts with the
 oldest EPRs are likely to be the last to join.
 
@@ -586,12 +589,13 @@ The benefits and costs differ by approach.
   (
     ([Documents], [Yes], [Yes], [Yes], [Yes]),
     ([Structured record], [No], [No], [Yes], [Yes]),
-    ([Aggregation and search across trusts], [No], [No], [Yes], [Yes]),
+    ([Aggregation for one patient], [No], [No], [Yes, through the PCA merge], [Yes]),
+    ([Search across trusts], [No], [No], [No], [Yes]),
     ([Freshness], [At the source], [After the practice files], [At the source], [The copy shows the last refresh]),
     ([Correction], [At the source], [At the source, through the practice], [At the source], [To the source; the copy refreshes]),
-    ([Time to value], [The shortest], [Short where the practice already files], [A national programme], [New infrastructure]),
-    ([Cost], [The lowest], [Practice capacity], [A broker and adapters], [A store and a run cost]),
-    ([Store risk], [None], [A filed copy in the GP record], [An optional short cache], [A second store]),
+    ([Time to value], [The shortest], [Short where the practice already files], [A platform change, not a build], [New infrastructure]),
+    ([Cost], [The lowest], [Practice capacity], [Platform work; no new service], [A store and a run cost]),
+    ([Store risk], [None], [A filed copy in the GP record], [None: the PCA is transient by design], [A second store]),
   ),
   (20%, 20%, 22%, 19%, 19%),
   caption: [Benefits and costs by approach.],
@@ -605,9 +609,10 @@ Approach B gives the same documents through the GP record. It reuses the
 discharge route and depends on the practice filing the document. It adds a
 filed copy in the GP record.
 
-Approach C gives documents and structured data through one broker contract.
-It repeats the broker pattern that GP Connect uses in front of GP systems.
-It adds no store.
+Approach C gives documents and structured data through the contract the App
+already holds, and through the shared care records that already answer for
+their region. It repeats the broker pattern that GP Connect uses in front of
+GP systems, and it adds no service.
 
 Approach D gives the whole view from one national copy. It is the obvious
 complete solution and it adds new infrastructure and a second store.
@@ -686,9 +691,10 @@ Three questions remain.
   and the liability if Approach D is chosen.
 + #strong[How does this fit existing plans such as the SPR?] The SPR will
   join patient data from existing systems, with patients viewing a core set
-  in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) A broker or
-  a copy must follow the SPR's design or wait for it. The note does not know
-  whether either can align in time.
+  in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) Approach C
+  uses the shared care records the SPR will join; a copy must follow the
+  SPR's design or wait for it. The note does not know whether either can
+  align in time.
 
 = Questions and answers <sec-qa>
 These are the routes and standards a reader is likely to propose. Two were
@@ -704,13 +710,13 @@ answer says what it does and why it is not the route.
     ([Why not read the SCR?], [The SCR is a GP summary for direct care, held as a national copy. It has no patient route and holds no trust record. #cite(<scr-service>)]),
     ([Why not use the NRL alone?], [The NRL indexes document pointers by NHS number. It carries no structured record, and the research note describes its asker as a clinician. A patient-facing query needs a policy change as well as an App screen. #cite(<nrl-service>, <nhsapp-documents>)]),
     ([Why not use a portal link-out?], [A link-out is a weblink. It leaves the patient with a list of portals, each with its own design and access rules, and the App cannot aggregate, search or measure across them. The data never passes through the App. It is not a route to the trust record. #cite(<nhsapp-tech-spec>, <nhsapp-documents>)]),
-    ([Why not use a shared care record?], [A shared care record joins providers within a region for clinicians. It is regional, its coverage is incomplete, and it has no national patient route. #cite(<nhsengland-sharedcare>)]),
+    ([Why not use a shared care record?], [A shared care record joins providers within a region for clinicians. It is regional, its coverage is incomplete, and it has no national patient route. Approach C uses one as a source behind the PCA, not as the App's route, so the coverage limit stays: a trust outside a platform needs another answer. #cite(<nhsengland-sharedcare>)]),
     ([Should the App hold the record?], [The App holds messages and session state. A clinical record in the App would make it a controller and a record holder, with retention, correction, and liability duties it does not have today. The copy is a separate store with its own controller analysis.]),
     ([Is the Federated Data Platform the answer?], [The FDP is an operational analytics platform. It does not hold the patient record and does not give the App a patient view. #cite(<fdp-award>, <fdp-explainer>, <kingsfund-spr>)]),
     ([Why not wait for the SPR?], [The SPR will join patient data from existing systems into one record, with patients viewing a core set in the App from 2028. #cite(<spr-factsheet>, <spr-nhsengland>) A trust that exposes its record today creates the source the SPR needs, and a copy with the SPR's provenance fields can migrate.]),
     ([Does Article 15 already give the patient this?], [Article 15 gives a right to a copy on request, with a reasonable and proportionate search. It does not require continuous digital access or an API, and it does not put the record in the App. #cite(<uk-gdpr-art15>, <ico-guide-subject-access>)]),
-    ([Why not use GP Connect?], [GP Connect is the national mediation service in front of GP systems. It does not read a trust EPR, and the trust route has no equivalent. #cite(<nhsdigital-gpconnect>, <im1-standards>)]),
-    ([Why not put an API at each trust?], [The App would need an integration with each trust. 209 trusts across 31 EPR products make that too many. A broker gives the App one contract and the trusts one conformance target. #cite(<epr-list-6b>)]),
+    ([Why not use GP Connect?], [GP Connect is the national mediation service in front of GP systems. It does not read a trust EPR, so it is not a route to the trust record. #cite(<nhsdigital-gpconnect>, <im1-standards>)]),
+    ([Why not put an API at each trust?], [The App would need an integration with each trust. About 200 trusts across 31 EPR products make that too many. Approach C reuses the contract the App already holds and the shared care records already in place (@sec-approach-c). #cite(<epr-list-6b>)]),
     ([Do we need a new standard?], [FHIR R4 with UK Core profiles is already mandated for the exchange, and the core set can be profiled on it. A new standard would add a conformance burden without adding a route. #cite(<standards-ukcore>, <dapb4020>, <standards-fhir>)]),
     ([Can patients upload their own documents?], [A patient-held record such as PKB already accepts patient-entered data and GP data through IM1. It is a separate holder, its coverage is voluntary, and it does not read the trust EPR. #cite(<pkb-1in6>, <pkb-gp>)]),
   ),
@@ -733,7 +739,7 @@ success evidence. Each needs discovery before a design choice.
 #wtable(
   ([Gap], [Why it matters], [How to close it]),
   (
-    ([Ingestion capability], [The adapter design and the cost per trust depend on what each product exposes], [Ask the suppliers and the trusts; run a technical discovery]),
+    ([Ingestion capability], [The coverage and the cost per trust depend on what each shared care record and EPR exposes], [Ask the platforms, the suppliers, and the trusts; run a technical discovery]),
     ([EPR contract terms and interface pricing], [The commercial model and the mandate depend on them], [Read the contracts; ask the framework team]),
     ([NHS login account retention], [The App's identity copy and the deletion route depend on it], [Ask NHS login; read the privacy notice]),
     ([A trust-side identity linkage], [Fraud and coercion risk depend on it], [Design the linkage; test with patients and trusts]),
