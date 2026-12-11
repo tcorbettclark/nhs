@@ -2,7 +2,7 @@
 title: "7 The devolved nations"
 part: 7
 of: 12
-date: "2026-12-10"
+date: "2026-12-11"
 parent: "out/nhs.md"
 source: "https://github.com/tcorbettclark/nhs"
 ---

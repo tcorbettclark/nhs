@@ -1,7 +1,7 @@
 ---
 title: "Research on Patient Records in the NHS"
 author: "Dr Timothy Corbett-Clark"
-date: "2026-12-10"
+date: "2026-12-11"
 edition: "LLM agent edition (Markdown)"
 source: "https://github.com/tcorbettclark/nhs"
 ---
@@ -45,9 +45,7 @@ record; this file exists so that a machine can read it.
 - [11 Glossary](https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/sections/11-glossary.md)
 - [12 Appendix](https://raw.githubusercontent.com/tcorbettclark/nhs/main/out/sections/12-appendix.md)
 
-## About
-
-This document addresses the following questions:
+This document synthesises information from public sources to try to address the following questions:
 
 1.  What are the major systems holding patient records today, and how many are there?
 2.  How does data move between them, and where are the copies kept?

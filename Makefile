@@ -28,7 +28,7 @@ $(MD): $(DEPS) tools/markdown.py | $(OUT)
 	rm -f $(OUT)/.note.html
 
 # Working note on extending the App. Separate source, same build and date.
-$(APP): app-extension.typ theme.typ refs.yml $(wildcard data/*.csv) | $(OUT)
+$(APP): app-extension.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ) | $(OUT)
 	typst compile app-extension.typ $@ --input date=$(DATE)
 
 app-extension: $(APP)
