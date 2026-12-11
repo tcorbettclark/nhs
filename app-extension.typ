@@ -226,6 +226,23 @@ letters and discharge summaries a patient asks for; a discharge summary
 reaches a practice over MESH today (@sec-approach-b).
 #cite(<nrl-service>, <toc-discharge-standard>)
 
+To implement this approach, five things must change:
+
+- The NRL must accept a patient as a consumer: an authentication mode for a
+  patient, an onboarding for the App, and a policy that lets a patient query
+  the index. #cite(<nrl-roadmap>)
+- The App must query the NRL by NHS number, take the pointer, and fetch the
+  document from the trust's URL through the SSP. It keeps no copy, and a
+  cache needs a rule. #cite(<nrl-retrieval>)
+- Each trust must expose a `Binary` endpoint on FHIR R4 with UK Core, beside
+  the `DocumentReference` it registers in the NRL. #cite(<standards-ukcore>,
+  <dapb4020>)
+- Each trust must publish the documents a patient asks for and redact the
+  rest. The live NRL documents are care plans, so a clinic letter is a new
+  publication for most trusts. #cite(<nrl-service>, <nrl-roadmap>)
+- Each trust's endpoint must be onboarded and configured in the NRL and
+  the SSP before the App can reach it. #cite(<nrl-retrieval>, <nrl-roadmap>)
+
 == Approach B: MESH to the practice and the GP record <sec-approach-b>
 The Message Exchange for Social Care and Health (MESH) is a national
 store-and-forward transport with a mailbox (unrelated to email!) for each connected organisation.
@@ -330,6 +347,24 @@ restricted workflow needs approval first. #cite(<mesh-service>)
 This approach meets the objective for displayable documents where the
 practice already receives and files them. It is not a direct route to the
 trust's record, and it does not cover documents the practice does not file.
+
+To implement this approach, five things must change:
+
+- Each trust must send the clinic letters, appointment outcomes, and result
+  letters it does not send today. Only the discharge summary and the
+  outpatient clinic letter have an ITK3 message of their own.
+  #cite(<toc-discharge-standard>, <toc-outpatient-letter-fhir>)
+- A document type with no ITK3 message needs a standard payload and a
+  workflow ID that the practice's system recognises, or a local agreement
+  with each practice and a member of staff who files the file by hand.
+  #cite(<nhsapp-document-uploads>)
+- Practice staff must read, action, and file each document. SystmOne takes
+  files under 2MB and EMIS Web under 4MB, and the file must be one the App
+  renders. #cite(<nhsapp-document-uploads>, <toc-discharge-spec>)
+- The practice must set the date from which the patient sees the record, and
+  decide whether any document is hidden. #cite(<nhsapp-document-uploads>)
+- The App needs no change: it already reads the GP record through IM1 and
+  renders a PDF or an image. #cite(<im1-standards>, <nhsapp-tech-spec>)
 
 == Approach C: National trust record broker <sec-approach-c>
 This note calls the broker Trust Connect as a working name. A national
