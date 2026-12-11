@@ -882,12 +882,50 @@ nhsapp-ra-newsletter-apr26:
   url: "https://digital.nhs.uk/services/referrals-and-appointments/newsletters/april-2026"
   date: 2026-09-24
 
+nhsapp-document-uploads:
+  type: Web
+  author: "NHS England Digital"
+  title: "Documents in the NHS App"
+  url: "https://digital.nhs.uk/services/nhs-app/resources/nhs-app-document-uploads"
+
 toc-discharge-standard:
   type: Web
   author: "NHS England"
   title: "Transfer of Care: Acute Inpatient Discharge Standard"
   date: 2022-02-03
   url: "https://standards.nhs.uk/published-standards/transfer-of-care-acute-inpatient-discharge-standard"
+
+toc-discharge-spec:
+  type: Web
+  author: "NHS England"
+  title: "Transfer of Care - Acute Inpatient Discharge Standard: Requirements Specification"
+  date: 2022-02-03
+  url: "https://digital.nhs.uk/binaries/content/assets/website-assets/data-and-information/information-standards/standards-and-collections/dapb4042-transfer-of-care---acute-inpatient-discharge-standard/4042752021requirementsspecification.pdf"
+
+toc-discharge-implementation-guidance:
+  type: Web
+  author: "NHS England"
+  title: "Transfer of Care - Acute Inpatient Discharge Standard: Implementation Guidance"
+  date: 2022-02-03
+  url: "https://digital.nhs.uk/binaries/content/assets/website-assets/data-and-information/information-standards/standards-and-collections/dapb4042-transfer-of-care---acute-inpatient-discharge-standard/4042752021implementationguidance.pdf"
+
+toc-discharge-fhir:
+  type: Web
+  author: "NHS England Digital"
+  title: "Transfer of Care Inpatient Discharge - FHIR"
+  url: "https://digital.nhs.uk/developer/api-catalogue/transfer-of-care-inpatient-discharge-fhir"
+
+toc-outpatient-letter-fhir:
+  type: Web
+  author: "NHS England Digital"
+  title: "Transfer of Care Outpatient Clinic Letter - FHIR"
+  url: "https://digital.nhs.uk/developer/api-catalogue/transfer-of-care-outpatient-clinic-letter-fhir"
+
+outpatient-letter:
+  type: Web
+  author: "NHS England"
+  title: "Outpatient letter"
+  url: "https://standards.nhs.uk/published-standards/outpatient-letter"
 
 nrl-service:
   type: Web

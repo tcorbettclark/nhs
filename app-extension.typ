@@ -1,6 +1,6 @@
 // Working note: extending the NHS App to the trust record.
-// Builds on main.typ and cites its sources; does not change main.typ,
-// refs.yml, theme.typ or data/. Build with:
+// Builds on main.typ and shares refs.yml with it; does not change main.typ,
+// theme.typ or data/. Build with:
 //   typst compile app-extension.typ app-extension.pdf --input date=YYYY-MM-DD
 
 #import "theme.typ": *
@@ -228,15 +228,52 @@ reaches a practice over MESH today (@sec-approach-b).
 
 == Approach B: MESH to the practice and the GP record <sec-approach-b>
 The Message Exchange for Social Care and Health (MESH) is a national
-store-and-forward transport. The existing route is the Transfer of Care
-acute inpatient discharge standard: the trust sends the discharge summary to
-the practice over MESH, and the practice files it in the GP record.
-#cite(<toc-discharge-standard>, <mesh-service>)
+store-and-forward transport with a mailbox (unrelated to email!) for each connected organisation.
+The sender uploads a message, and MESH holds it until the recipient retrieves
+it. The recipient acknowledges the download, and NHS England Digital
+recommends that it polls every five minutes. If nothing retrieves the message
+within five days, MESH sends the sender a non-delivery report, and the sender
+can track the delivery status before that. #cite(<mesh-service>) In a month
+MESH moves 30 to 60 million messages across about 22,000 active mailboxes.
+#cite(<mesh-service>)
 
-Today the App reads the GP record. It shows the discharge summary only after
-the practice has filed it. The App does not query MESH and cannot fetch from
-it; MESH has no patient-facing endpoint. #cite(<nhsapp-tech-spec>,
-<nhsapp-documents>)
+A message carries a workflow ID, which tells the recipient what kind of
+message it is, and MESH applies routing rules which have been configured the service team: a carbon-copy rule sends the message to another mailbox as well
+as the intended recipient, and a redirect rule sends it somewhere else
+instead. #cite(<mesh-service>) MESH serves organisations and has no
+patient-facing endpoint. #cite(<mesh-service>)
+
+The route that exists is the Transfer of Care acute inpatient discharge
+standard. #cite(<toc-discharge-standard>) The trust sends the discharge
+summary to the patient's registered practice, and the practice files it in
+the record. #cite(<toc-discharge-spec>) The message follows the
+Interoperability Toolkit 3 (ITK3) message distribution specification: a FHIR
+STU3 document sent over MESH with the workflow ID `TOC_FHIR_IP_DISCH`,
+answered with `TOC_FHIR_IP_DISCH_ACK`. #cite(<toc-discharge-fhir>) The
+integration is in production, and MESH, on which it runs, is a silver
+service supported from 8am to 6pm on weekdays. #cite(<toc-discharge-fhir>)
+
+At the practice end, the specification requires the
+receiving system build a human-readable object from the narrative in the
+document's `Composition` resource and adds it "to first level workflow". A
+member of staff reads it, carries out any action it asks for, and files it
+in the patient record. #cite(<toc-discharge-spec>) The reply carries an ITK3
+response code, so the trust learns whether the practice's system accepted
+the message at business level. #cite(<toc-discharge-spec>) The patient is not
+in that loop. The standard expects the printed discharge letter to remain
+the patient's copy: an end user prints it and hands it to the patient or
+their carer. #cite(<toc-discharge-spec>) NHS England expected both major
+suppliers of GP foundation systems to have enabled a FHIR receive capability
+in about 99% of practices in England by the end of 2021/22.
+#cite(<toc-discharge-implementation-guidance>)
+
+Today the App reads the GP record, and it shows the document only after the
+practice has filed it. The App lists it under Your documents, the GP list,
+and not under Hospital and specialist documents. #cite(<nhsapp-documents>)
+IM1, the interface mechanism behind the App's GP record, can return
+documents and attachments from a patient record. #cite(<im1-standards>,
+<nhsapp-tech-spec>) The App does not query MESH and cannot fetch from it.
+#cite(<nhsapp-tech-spec>)
 
 Under this approach, the trust uses the same route for other patient record
 documents: a clinic letter, an appointment outcome, a result letter, or a
@@ -244,26 +281,55 @@ scanned document. The trust sends the document to the practice over MESH, and
 the practice files it in the GP record. The App then shows it through the GP
 record. #cite(<toc-discharge-standard>, <mesh-service>)
 
-The document can be a PDF, text, or an image a person can read. Radiology
-images are out of scope. The App renders what the practice holds; no
-structured data is required. The route is in @fig-opt-b.
+The clinic letter has a message of its own. The Transfer of Care outpatient
+clinic letter is an ITK3 document over MESH, in production, with the workflow
+IDs `TOC_FHIR_OP_ATTEN` and `TOC_FHIR_OP_ATTEN_ACK`.
+#cite(<toc-outpatient-letter-fhir>) The outpatient letter standard behind it
+is active, and the Transfer of Care initiative is mandated by the NHS
+Standard Contract across inpatient, emergency care, mental health, and
+outpatient settings. #cite(<outpatient-letter>)
+
+The 2022 specification left emergency care discharge, mental health
+discharge, and maternity outside its message, and put outpatient letters in
+later standards work. #cite(<toc-discharge-spec>) A document type with no
+message of its own has no standardised payload and no workflow ID that the
+practice's system recognises, so the trust and the practice need a local
+agreement and a member of practice staff places the file in the record by
+hand. #cite(<nhsapp-document-uploads>)
+
+The practice also decides what the patient sees. It uploads documents to
+the record, chooses the date from which patients can view them, and can hide
+a document or block access for a patient at risk of harm.
+#cite(<nhsapp-document-uploads>, <gp-records-app>) The file must be one the
+App renders: a PDF, a Word document, a text file, or an image. SystmOne takes
+files under 2MB and EMIS Web under 4MB, and a file outside the list returns
+an error in the App. #cite(<nhsapp-document-uploads>)
+
+The patient reads what the practice filed: the rendered document, a PDF, or
+an image of a letter. Radiology images are out of scope. No structured data
+is required. The route is in @fig-opt-b.
 #figure(fig-opt-b, caption: [The MESH route to the practice and the App.]) <fig-opt-b>
 
 This is an indirect route. The end result is patient record data in the App,
 but it arrives through the GP system. The trust remains the holder of the
-source; the practice holds a filed copy; the App reads the GP record.
+source and the controller; the practice holds a filed copy; the App reads
+the GP record.
 
 The route reuses a mechanism already in place for discharge. It does not need
-a new patient-facing trust API or a national store. The cost is at the
-practice: it must collect the document and file it. The trust and the
-practice need a standard or a local agreement for the document types beyond
-the discharge summary. The patient sees the document only after the practice
-files it.
+a new patient-facing trust API or a national store, and it asks nothing new
+of the App. The cost is at the practice: staff time to read, action, and file
+each document. The practice's controls then decide what the patient sees.
 
-This approach meets the objective for displayable documents, but it depends
-on the practice. It is a fallback where the practice already receives and
-files the document. It is not a direct route to the trust's record, and it
-does not cover documents the practice does not file.
+The filed copy is part of the GP record. The record moves with the patient
+when they change practice, so the copy travels with it, except where both
+practices use SystmOne. #cite(<gp2gp>, <nhsengland-gp2gp-contract>) MESH can
+also deliver a second copy of each message to another mailbox under a
+carbon-copy rule, so a national store can be fed from the same send. A
+restricted workflow needs approval first. #cite(<mesh-service>)
+
+This approach meets the objective for displayable documents where the
+practice already receives and files them. It is not a direct route to the
+trust's record, and it does not cover documents the practice does not file.
 
 == Approach C: National trust record broker <sec-approach-c>
 This note calls the broker Trust Connect as a working name. A national
