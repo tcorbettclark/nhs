@@ -233,22 +233,24 @@ letters and discharge summaries a patient asks for; a discharge summary
 reaches a practice over MESH today (@sec-approach-b).
 #cite(<nrl-service>, <toc-discharge-standard>)
 
-To implement this approach, five things must change:
+To implement this approach, six things must change:
 
 - The NRL must accept a patient as a consumer: an authentication mode for a
   patient, an onboarding for the App, and a policy that lets a patient query
   the index. #cite(<nrl-roadmap>)
-- The App must query the NRL by NHS number, take the pointer, and fetch the
-  document from the trust's URL through the SSP. It keeps no copy, and a
-  cache needs a rule. #cite(<nrl-retrieval>)
 - Each trust must expose a `Binary` endpoint on FHIR R4 with UK Core, beside
   the `DocumentReference` it registers in the NRL. #cite(<standards-ukcore>,
   <dapb4020>)
-- Each trust must publish the documents a patient asks for and redact the
-  rest. The live NRL documents are care plans, so a clinic letter is a new
-  publication for most trusts. #cite(<nrl-service>, <nrl-roadmap>)
 - Each trust's endpoint must be onboarded and configured in the NRL and
   the SSP before the App can reach it. #cite(<nrl-retrieval>, <nrl-roadmap>)
+- Each trust must confirm that the NHS number belongs to its record before it
+  returns the document. #cite(<nhsapp-tech-spec>)
+- Each trust must decide what the patient may see, and redact the rest. The
+  live NRL documents are care plans, so a clinic letter is a new publication
+  for most trusts. #cite(<nrl-service>, <nrl-roadmap>)
+- The App must read the NRL by NHS number, take the pointer, and fetch the
+  document through the SSP. It keeps no copy, and a cache needs a rule.
+  #cite(<nrl-retrieval>)
 
 == Approach B: A copy filed in the GP record, sent over MESH <sec-approach-b>
 The Message Exchange for Social Care and Health (MESH) is a national
@@ -370,8 +372,9 @@ To implement this approach, five things must change:
 - Practice staff must read, action, and file each document. SystmOne takes
   files under 2MB and EMIS Web under 4MB, and the file must be one the App
   renders. #cite(<nhsapp-document-uploads>, <toc-discharge-spec>)
-- The practice must set the date from which the patient sees the record, and
-  decide whether any document is hidden. #cite(<nhsapp-document-uploads>)
+- The practice must decide what the patient may see: the date from which the
+  record is shown, and whether a document is hidden.
+  #cite(<nhsapp-document-uploads>)
 - The App needs no change: it already reads the GP record through IM1 and
   renders a PDF or an image. #cite(<im1-standards>, <nhsapp-tech-spec>)
 
@@ -457,7 +460,7 @@ record that returns data today is one the SPR will join.
 The approach would need no new national service, no store, and no interface
 at any trust that takes part in a regional shared care record.
 
-To implement this approach, five things must change:
+To implement this approach, six things must change:
 
 - The PCA must hold a locator for the trust, or for the regional shared care
   record that holds its data, as it holds one for each booking system.
@@ -468,9 +471,11 @@ To implement this approach, five things must change:
 - A trust in no shared care record must return the record from its EPR, or
   wait for a shared care record to include it.
   #cite(<epr-list-6b>, <nhsengland-sharedcare>)
-- Each trust must set a patient-facing rule for what it returns, and confirm
-  that the NHS number belongs to its record before it returns the record or
-  feeds the copy. #cite(<nhsapp-tech-spec>)
+- Each trust must confirm that the NHS number belongs to its record before it
+  returns the record or feeds the copy. #cite(<nhsapp-tech-spec>)
+- Each trust must decide what the patient may see, and the shared care record
+  must apply that rule. A shared care record serves clinicians today, so no
+  patient-facing rule exists. #cite(<nhsengland-sharedcare>)
 - The App must show the record with the source organisation and the date on
   each item.
 
@@ -529,18 +534,23 @@ EPR products, against one automatic upload from the two GP systems.
 is down, and it could be stale, so the App would show the last refresh with
 each record.
 
-To implement this approach, five things must change:
+To implement this approach, seven things must change:
 
 - Each trust, or its EPR supplier, must feed the copy, and every record must
   carry provenance: source organisation, source record identifier, version,
   date, and last refresh. #cite(<epr-list-6b>)
+- Each trust must confirm that the NHS number belongs to its record as it
+  feeds the copy. #cite(<nhsapp-tech-spec>)
+- Each trust must decide what the patient may see, and the copy must apply
+  that rule.
 - The copy operator must be named, with a controller or processor status, a
   lawful basis, and a DPIA that maps each flow. #cite(<nhsdigital-controllers>)
-- Each record needs a retention rule; the source record has one in the Records
-  Management Code of Practice. #cite(<records-retention>)
-- A correction and a deletion must reach the source and the copy, and the
-  copy operator owes the patient's rights as a separate holding.
-  #cite(<ico-individual-rights>)
+- The copy needs a retention rule for each record, and a correction and
+  deletion route that reaches the source; the source record has a rule already
+  in the Records Management Code of Practice.
+  #cite(<records-retention>, <ico-individual-rights>)
+- The App must show the record with the source organisation and the date on
+  each item.
 - The copy needs a migration path to the SPR, whose design and statutory
   basis are not settled. #cite(<spr-factsheet>, <commons-cbp11078>)
 
