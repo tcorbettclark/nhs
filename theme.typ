@@ -31,6 +31,7 @@
   repo: none,
   description: none,
   keywords: (),
+  contents-on-cover: false,
   body,
 ) = {
   set document(
@@ -104,8 +105,8 @@
     return
   }
 
-  // Title page: title, author, date and About, then the contents on their
-  // own page.
+  // Title page: title, author, date and About. The contents follow on a page
+  // of their own, unless `contents-on-cover` places them on the title page.
   v(5em)
   align(center)[
     #text(font: sans, size: 18pt, weight: "bold")[#title]
@@ -128,6 +129,21 @@
   ]
   v(4em)
 
+  // The contents run to a page and a little, so a section gets air above it
+  // and its subsections stay tight underneath.
+  show outline.entry.where(level: 1): it => block(above: 18pt, it)
+
+  // A cover that carries the contents, for a short note where a contents page
+  // of its own is a wasted leaf.
+  if contents-on-cover {
+    if about != none {
+      about
+    }
+    pagebreak()
+    body
+    return
+  }
+
   // About carries its own heading and is set on the title page, which then
   // breaks to the contents. A reuse declaration sits under it, passed
   // separately so that About stays a contents list.
@@ -135,10 +151,6 @@
     about
   }
   pagebreak()
-
-  // The contents run to a page and a little, so a section gets air above it
-  // and its subsections stay tight underneath.
-  show outline.entry.where(level: 1): it => block(above: 18pt, it)
   outline(
     title: text(font: sans, size: 13pt, weight: "bold")[Contents],
     depth: 3,

@@ -31,19 +31,15 @@
   title: "Approaches to extend the NHS App",
   author: "Dr Timothy Corbett-Clark",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
+  contents-on-cover: true,
   about: [
-    #block(above: 0pt, below: 0.9em, width: 100%)[
+    #block(above: 0pt, below: 0.8em, width: 100%)[
       #align(center)[
-        #set text(font: sans, size: 14pt, weight: "bold")
-        About
+        #set text(font: sans, size: 13pt, weight: "bold")
+        Contents
       ]
     ]
-    The document explores approaches to extend the NHS App. It covers:
-
-    + Scope of an extension, with assumptions.
-    + Overview of the App today.
-    + Four possible approaches.
-    + Questions and answers.
+    #outline(depth: 3, title: none)
   ],
 )
 
@@ -552,7 +548,7 @@ To implement this approach, seven things must change:
 - The copy needs a migration path to the SPR, whose design and statutory
   basis are not settled. #cite(<spr-factsheet>, <commons-cbp11078>)
 
-= Questions and answers <sec-qa>
+= Q&A <sec-qa>
 These are the routes and standards a reader is likely to propose. Two were
 considered and dropped: a portal link-out and an API at each trust. Each
 answer says what it does and why it is not the route.
