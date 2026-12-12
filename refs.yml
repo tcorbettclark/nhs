@@ -51,6 +51,12 @@ prsb-standards:
   title: "Standards"
   url: "https://theprsb.org/standards/"
 
+prsb-outpatient-letter:
+  type: Web
+  author: "Professional Record Standards Body"
+  title: "Outpatients Letter Standard"
+  url: "https://theprsb.org/standards/outpatientletterstandard/"
+
 hsca-s250:
   type: Web
   author: "legislation.gov.uk"
@@ -399,6 +405,20 @@ records-retention:
   title: "Records Management Code of Practice: Appendix II — Retention schedule: Care records"
   date: 2026-05-20
   url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/records-management-code-of-practice/appendix-ii/retention-schedule-care-records"
+
+records-scope:
+  type: Web
+  author: "NHS England Digital"
+  title: "Records Management Code of Practice: Section 1: Scope of the code"
+  date: 2026-05-20
+  url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/records-management-code-of-practice/scope-of-the-code"
+
+records-obligations:
+  type: Web
+  author: "NHS England Digital"
+  title: "Records Management Code of Practice: Section 2: Records management obligations"
+  date: 2026-05-20
+  url: "https://digital.nhs.uk/data-and-information/information-governance/guidance/records-management-code-of-practice/records-management-obligations"
 
 burns-hive:
   type: Article
@@ -1111,6 +1131,13 @@ dpa-sch2-p19:
   title: "Data Protection Act 2018, Schedule 2, paragraph 19"
   date: 2018
   url: "https://www.legislation.gov.uk/ukpga/2018/12/schedule/2/paragraph/19"
+
+dpa-s205:
+  type: Web
+  author: "legislation.gov.uk"
+  title: "Data Protection Act 2018, section 205"
+  date: 2018
+  url: "https://www.legislation.gov.uk/ukpga/2018/12/section/205"
 
 ico-individual-rights:
   type: Web

@@ -45,9 +45,17 @@
 
 = The scope <sec-scope>
 The NHS App provides patients with access to their GP records and some related hospital data, but it does not include records created by trusts during any hospital treatments.
-What would it take to add those hospital records?
+What would it take to add these hospital records, accepting that many/most were written for use by clinicians and not for patients?
 
-The working assumptions/requirements are:
+== The patient record
+The patient record, also called the medical record, is the formal, curated collection of documents and entries that clinicians rely on to make care decisions, and the organisation maintains it as evidence of the care it gave. #cite(<records-scope>, <records-obligations>) The Data Protection Act 2018 defines a health record as data concerning health made by or on behalf of a health professional in connection with the diagnosis, care, or treatment of the person. #cite(<dpa-s205>) The Records Management Code of Practice states that records of NHS organisations are public records; that staff are responsible for the records they create or use; and that providers must keep accurate, complete, and detailed records. #cite(<records-obligations>) Legislation also requires records to be held as proof of an activity if a claim is made. #cite(<records-obligations>) Each organisation keeps its own record and decides why and how it is used. Controller status is decided case by case, and in the usual arrangement the GP practice is the controller of the GP record and each trust is the controller of its own. #cite(<records-scope>, <nhsdigital-controllers>)
+
+Each trust holds and maintains a care record: the clinical entries for each contact, test and imaging reports, mental health and maternity records, care plans, and the documents the trust produces. #cite(<records-scope>, <records-retention>) The documents include the discharge summary for an inpatient stay, the outpatient clinic letter, referral and appointment letters, outcome letters, and pre-appointment questionnaires. #cite(<toc-discharge-standard>, <outpatient-letter>, <nhsapp-documents>) The care plans include mental health crisis plans, ReSPECT forms, treatment escalation plans, and advance care plans. #cite(<nrl-service>, <nrl-roadmap>) The App would add the record a trust holds, of which the documents it lists today are a part, in the human-readable form the scope asks for: a letter, a report, a care plan, or an entry rendered as text. #cite(<nhsapp-documents>) The scope includes the imaging report, not the image.
+
+Much of the record is not written for a patient to read. An outpatient letter may be addressed to the patient, and the Professional Record Standards Body calls that best practice. #cite(<prsb-outpatient-letter>) The record uses Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) for clinical coding, and the discharge summary is addressed to the practice. #cite(<snomed-ct>, <toc-discharge-spec>) The patient receives a printed copy of the summary from the clinician. #cite(<toc-discharge-spec>) Some entries name third parties, and some may cause serious harm if disclosed. #cite(<ico-health-info>) The practice or trust decides which parts a patient may see in the App. #cite(<gp-records-app>, <nhsapp-documents>) The App already warns that a document may contain sensitive information, and some documents show as unavailable. #cite(<nhsapp-documents>)
+
+== Assumptions and requirements
+The approach works within these assumptions:
 
 - Read-only access to a copy of the patient's own hospital records, as permitted by the originating trust.
 - The records do not need to be structured; just human readable.
@@ -58,6 +66,7 @@ The working assumptions/requirements are:
 - England only (the NHS App is England and the Isle of Man; Wales, Scotland and Northern Ireland have their own apps and records).
 - Imaging, social care, and private care are out of scope.
 
+== Criteria for an approach
 The ideal approach will be practical and uncomplicated, and able to be implemented relatively quickly using existing systems and providers.
 It should not increase the complexity of an already overly complicated landscape; nor should it hinder or conflict with any existing major initiatives.
 
@@ -644,11 +653,12 @@ copy adds one store behind it.
 // file disagree. A term counts as used if it or one of its aliases in
 // data/glossary.csv appears in the file.
 #let app-terms = (
-  "111", "DAPB4020", "EMIS", "EMIS Web", "EPR", "EPS", "e-RS", "FDP",
+  "111", "DAPB4020", "Data Protection Act 2018", "EMIS", "EMIS Web", "EPR",
+  "EPS", "e-RS", "FDP",
   "FHIR", "GP Connect", "IM1", "ITK3", "Medicus", "MESH", "NCRS",
   "NHS App", "NHS login", "NRL", "PCA", "PDS", "PHR",
-  "Records Management Code of Practice", "SCR", "Shared care record", "Spine",
-  "SPR", "SystmOne",
+  "Records Management Code of Practice", "SCR", "Shared care record",
+  "SNOMED CT", "Spine", "SPR", "SystmOne",
   "UK Core FHIR R4", "Wayfinder",
 )
 #gloss-table(
