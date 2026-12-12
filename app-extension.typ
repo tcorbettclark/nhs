@@ -4,11 +4,12 @@
 //   typst compile app-extension.typ app-extension_YYYY-MM-DD.pdf --input date=YYYY-MM-DD
 
 #import "theme.typ": *
-#import "figs/fig-opt-a.typ": fig as fig-opt-a
-#import "figs/fig-opt-b.typ": fig as fig-opt-b
-#import "figs/fig-opt-c.typ": fig as fig-opt-c
-#import "figs/fig-opt-c-direct.typ": fig as fig-opt-c-direct
-#import "figs/fig-opt-d.typ": fig as fig-opt-d
+#import "figs/lib.typ": actor-info
+#import "figs/fig-opt-a.typ": fig as fig-opt-a, rows as rows-opt-a
+#import "figs/fig-opt-b.typ": fig as fig-opt-b, rows as rows-opt-b
+#import "figs/fig-opt-c.typ": fig as fig-opt-c, rows as rows-opt-c
+#import "figs/fig-opt-c-direct.typ": fig as fig-opt-c-direct, rows as rows-opt-c-direct
+#import "figs/fig-opt-d.typ": fig as fig-opt-d, rows as rows-opt-d
 
 #let build-date = sys.inputs.at("date", default: "2026-12-10")
 #let stamp = datetime(
@@ -26,6 +27,19 @@
     table-frame(header, body, widths)
   },
 )
+
+// A step table for an approach figure: the rows the ladder draws, so the
+// picture and the detail cannot disagree. It sits inside the figure, so the
+// two cannot be split across a page.
+#let step-table(rows) = block({
+  set text(size: 8.5pt, hyphenate: false)
+  table-frame(
+    ([Step], [From], [To], [What]),
+    rows.map(r => (str(r.at(0)), actor-info(r.at(1)).label,
+      actor-info(r.at(2)).label, r.at(3))),
+    (8%, 27%, 27%, 38%),
+  )
+})
 
 #show: report.with(
   title: "Extending the NHS App to Hospital Records",
@@ -48,8 +62,8 @@
 )
 
 = Scope <sec-scope>
-The NHS App provides patients with access to their GP records and some related hospital data, but it does not include records created by trusts during any hospital treatments.
-What would it take to add these hospital records, accepting that many/most were written for use by clinicians and not for patients?
+The NHS App provides patients with access to their GP records and to some hospital data: appointments, referrals, waiting-list position, and the letters and questionnaires a trust publishes to its patient portal. It does not include the hospital record: the entries, results, and reports a trust creates during treatment.
+What would it take to add these records, accepting that many/most were written for use by clinicians and not for patients?
 
 == The patient record
 The patient record, also called the medical record, is the formal, curated collection of documents and entries that clinicians rely on to make care decisions, and the organisation maintains it as evidence of the care it gave. #cite(<records-scope>, <records-obligations>) The Data Protection Act 2018 defines a health record as data concerning health made by or on behalf of a health professional in connection with the diagnosis, care, or treatment of the person. #cite(<dpa-s205>) The Records Management Code of Practice states that records of NHS organisations are public records; that staff are responsible for the records they create or use; and that providers must keep accurate, complete, and detailed records. #cite(<records-obligations>) Legislation also requires records to be held as proof of an activity if a claim is made. #cite(<records-obligations>) Each organisation keeps its own record and decides why and how it is used. Controller status is decided case by case, and in the usual arrangement the GP practice is the controller of the GP record and each trust is the controller of its own. #cite(<records-scope>, <nhsdigital-controllers>)
@@ -66,9 +80,9 @@ The approaches explored below are based on the following assumptions:
 - Ultimately include records from all trust types, but starting with acute care trusts.
 - Show clear provenance and timestamp metadata.
 - Optional notification to the patient when new data appears in their record.
-- No integration or linkage with existing information displayed in the App.
+- No merging of GP and hospital records, and no matching of entries across them.
 - England only (the NHS App is England and the Isle of Man; Wales, Scotland and Northern Ireland have their own apps and records).
-- Imaging, social care, and private care are out of scope.
+- Images, social care, and private care are out of scope.
 
 == Criteria for an approach
 The ideal approach will be practical and uncomplicated, and able to be implemented relatively quickly using existing systems and providers.
@@ -110,11 +124,11 @@ system or 111. The SCR and NCRS are clinician-facing and have no patient
 route. #cite(<scr-service>, <ncrs-service>)
 
 == Data missing from the App
-The App does not show clinical records from hospitals, although it does show some information from hospitals: appointments, referrals, waiting-list position, letters, and questionnaires. The record created by a trust during patient treatment is absent. #cite(<nhsapp-documents>, <pca-how>)
+The App does not show the hospital record, although it does show some information from hospitals: appointments, referrals, waiting-list position, letters, and questionnaires. The record those letters and questionnaires come from is absent. #cite(<nhsapp-documents>, <pca-how>)
 
 The other gaps are the historic GP record (the App shows only entries added
 after the practice switched access on), mental health and community
-records, imaging, social care, private care, patient-generated data, and
+records, images, social care, private care, patient-generated data, and
 dental, optometry, and pharmacy records. Each has a different holder and a
 different legal regime. #cite(<gp-records-app>)
 
@@ -129,7 +143,7 @@ into five kinds:
     ([Pointer], [The National Record Locator (NRL)], [A document pointer; the content stays at the trust], [Clinician today; the App's route is not stated]),
     ([Aggregator], [The PCA and e-RS], [Appointments, referrals, and document flags], [Yes]),
     ([Push], [Transfer of Care over the Message Exchange for Social Care and Health (MESH)], [The discharge summary to the practice], [Indirect]),
-    ([Portal], [A trust portal], [The trust's view of part of the record], [Link-out]),
+    ([Portal], [A trust patient portal], [The letters and questionnaires the trust publishes], [Yes: in the App, or by link-out]),
     ([Copy], [The national waiting-list store], [Waiting-list position and estimated wait], [Yes]),
   ),
   (12%, 26%, 38%, 24%),
@@ -149,7 +163,7 @@ To explore the edges and consequences, four different approaches are described b
 #wtable(
   ([Approach], [What the App calls], [What the trust implements], [Extra copies], [Main risk]),
   (
-    ([A. The NRL and a trust endpoint], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [The trust must publish and redact each document]),
+    ([A. The NRL and the trust's document], [The NRL, then the document at the trust], [A `DocumentReference` for each patient-visible document, and the document at a URL], [None], [The trust must publish and redact each document]),
     ([B. A copy in the GP record, over MESH], [The GP record], [A document sent to the practice over MESH], [The GP record], [The practice must collect and file; new document types need a standard]),
     ([C. The PCA and a shared care record], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [A regional shared care record, where present], [Coverage follows the platforms; a patient-facing rule at each trust]),
     ([D. A national copy], [The Single Patient Record (SPR) or a national store], [A feed or a shared record], [A national copy], [Retention, controller status, staleness, cost, duplication]),
@@ -158,25 +172,24 @@ To explore the edges and consequences, four different approaches are described b
   caption: [Possible approaches to extending the App.],
 )
 
-== Approach A: The NRL, then a document endpoint at each trust <sec-approach-a>
+== Approach A: The NRL pointer and the document at the trust <sec-approach-a>
 The National Record Locator (NRL) is an index that holds a
 pointer for each shared document: what the document is, who holds it, and how
 to fetch it. The pointer is searched by NHS number, and the content stays
 with the trust. #cite(<nrl-service>)
 
-The NRL has been live since 2018. #cite(<nrl-service>) The pointer is a FHIR
-STU3 `DocumentReference` under the `NRL-DocumentReference-1` profile, and the
-search API is FHIR as well. Version 2.8 of the API is in production and
-version 3 is in beta. #cite(<nrl-pointer-resource>, <nrl-api-catalogue>) The
-pointer holds an absolute URL for the document on the provider's system, and
-the consumer fetches the content from that URL through the Spine Secure
-Proxy (SSP). #cite(<nrl-retrieval>, <nrl-service>) The live retrieval format
-is an unstructured document, a PDF or text with its MIME type; the
-structured formats, an allergy list, an observation list and a vaccination
-list, are listed as upcoming. #cite(<nrl-retrieval>) None of the live formats
-returns a FHIR `Binary` resource: the consumer fetches the document itself
-from the URL in the pointer. The `Binary` endpoint in @sec-approach-a would
-be new.
+The NRL has been live since 2018. #cite(<nrl-service>) In version 2.8 the
+pointer is a FHIR STU3 `DocumentReference` under the `NRL-DocumentReference-1`
+profile, and the search API is FHIR as well. The API catalogue lists version 3 as beta and
+version 2.8 in production; the roadmap records version 3.0 uplifted to a gold
+service, and the legacy 2.8 APIs due for decommission between July and
+September 2026. #cite(<nrl-pointer-resource>, <nrl-api-catalogue>,
+<nrl-roadmap>) The pointer holds an absolute URL for the document on the
+provider's system, and the consumer fetches the content from that URL through
+the Spine Secure Proxy (SSP). #cite(<nrl-retrieval>, <nrl-service>) The live
+retrieval format is an unstructured document, a PDF or text with its MIME
+type; the structured formats, an allergy list, an observation list and a
+vaccination list, are listed as upcoming. #cite(<nrl-retrieval>)
 
 The records in active use are care and emergency plans: mental health crisis
 plans, ReSPECT forms, Treatment Escalation Plans, advance care plans,
@@ -193,7 +206,8 @@ Hospitals Leicester and Humber Teaching Hospital. #cite(<nrl-roadmap>)
 Today the NRL is clinician-facing. #cite(<nrl-service>) Most consumers read
 it through the National Care Records Service and some through a regional
 shared care record application. #cite(<nrl-service>) No patient queries it,
-and no trust running a patient-facing FHIR document endpoint could be found.
+and no trust was found that publishes a directly queryable FHIR document
+endpoint.
 
 Patients Know Best is a possible approach. It accepts documents from trusts
 and publishes its own FHIR R4 API. #cite(<pkb-document-reference>,
@@ -207,33 +221,35 @@ access authentication modes" and "Onboard the NHS App as a consumer" as future
 work. It plans to embed retrieval in the NRL "so that separate onboarding and
 endpoint configuration is not required". #cite(<nrl-roadmap>)
 
-Under this approach, the trust would publish a patient-visible document to an
-endpoint of its own: a `DocumentReference` for the pointer and a `Binary`
-for the content. The `Binary` is a generic container for the document's
-bytes, and the `DocumentReference` carries the metadata. #cite(<fhir-binary>)
-The trust would register the pointer in the NRL. The App would query the NRL
-with the patient's NHS number, receive the pointer, and fetch the content from
-the trust's endpoint. The trust would remain the holder and the controller.
+Under this approach, the trust would publish a patient-visible document on
+its own system and register a `DocumentReference` in the NRL: the document's
+metadata, and the URL to fetch it. #cite(<nrl-retrieval>) The App would query
+the NRL with the patient's NHS number, receive the pointer, and fetch the
+document from the trust. The trust would remain the holder and the controller.
 The App would keep no copy; a short-lived cache, if used, would need an
 explicit retention rule. The pointer and the fetch are in @fig-opt-a.
-#figure(fig-opt-a, caption: [The NRL pointer and the document fetch.]) <fig-opt-a>
+#figure(
+  stack(spacing: 0.65em,
+    fig-opt-a,
+    step-table(rows-opt-a),
+  ),
+  kind: image,
+  placement: none,
+  caption: [The NRL pointer and the document fetch.]) <fig-opt-a>
 
 A trust that publishes today exposes a URL behind the SSP, and each endpoint
 needs onboarding and configuration. #cite(<nrl-retrieval>, <nrl-roadmap>) The
 App would authenticate the patient through NHS login. The trust would
 authorise the request under its own rule, and its endpoint would return the
 document only where the NHS number belongs to its record.
-#cite(<nhsapp-tech-spec>) A new endpoint would use FHIR R4, which UK Core
-FHIR R4 mandates for exchange. #cite(<standards-ukcore>, <dapb4020>) The NRL
-query would stay on the NRL's FHIR STU3 pointer model.
-#cite(<nrl-pointer-resource>)
+#cite(<nhsapp-tech-spec>)
 
-The `Binary` could carry a PDF, text, or an image a person can read: a
-scanned letter or a photograph of a letter. Radiology images are out of scope.
-The App would render the content; no structured data is required.
+The document could be a PDF, text, or an image a person can read: a scanned
+letter or a photograph of a letter. Radiology images are out of scope. The App
+would render the content; no structured data is required.
 
-Each trust must expose a patient-facing document endpoint, publish the
-document, and redact it. The NRL only points; it does not supply the content.
+Each trust must publish the document where the App can fetch it, and redact
+it. The NRL only points; it does not supply the content.
 A trust that does not publish would not be reached by this route. The live
 examples are plans a clinician writes for other clinicians, not the letters,
 reports, and entries a patient asks for; a discharge summary reaches a
@@ -245,14 +261,13 @@ To implement this approach:
 - The NRL must accept a patient as a consumer: an authentication mode for a
   patient, an onboarding for the App, and a policy that lets a patient query
   the index. #cite(<nrl-roadmap>)
-- Each trust must expose a `Binary` endpoint on FHIR R4 with UK Core, beside
-  the `DocumentReference` it registers in the NRL. #cite(<standards-ukcore>,
-  <dapb4020>)
+- Each trust must serve the document from a URL behind the SSP, and register
+  a `DocumentReference` in the NRL that points to it. #cite(<nrl-retrieval>)
 - Each trust's endpoint must be onboarded and configured in the NRL and
   the SSP before the App can reach it. #cite(<nrl-retrieval>, <nrl-roadmap>)
 - Each trust must decide what the patient may see, and redact the rest. The
   live NRL documents are care plans, so the letters, reports, and entries the
-  scope asks for would be new publications for most trusts.
+  scope asks for would be new NRL publications for most trusts.
   #cite(<nrl-service>, <nrl-roadmap>)
 - The App must read the NRL by NHS number, take the pointer, and fetch the
   document through the SSP. It keeps no copy, and a cache needs a retention rule.
@@ -320,7 +335,10 @@ outpatient settings. #cite(<outpatient-letter>)
 
 The 2022 specification left emergency care discharge, mental health
 discharge, and maternity outside its message, and put outpatient letters in
-later standards work. #cite(<toc-discharge-spec>) A document type with no
+later standards work. #cite(<toc-discharge-spec>) The mental health discharge
+has since gained a message of its own: an ITK3 FHIR document over MESH with
+the workflow IDs `TOC_FHIR_MH_DISCH` and `TOC_FHIR_MH_DISCH_ACK`, in
+production. #cite(<toc-mental-health-discharge-fhir>) A document type with no
 message of its own has no standardised payload and no workflow ID that the
 practice's system recognises, so the trust and the practice need a local
 agreement and a member of practice staff places the file in the record by
@@ -337,7 +355,14 @@ an error in the App. #cite(<nhsapp-document-uploads>)
 The patient would read what the practice filed: the rendered document, a
 PDF, or an image of a letter. Radiology images are out of scope. No structured
 data is required. The route is shown in @fig-opt-b.
-#figure(fig-opt-b, caption: [The MESH route to the practice and the App.]) <fig-opt-b>
+#figure(
+  stack(spacing: 0.65em,
+    fig-opt-b,
+    step-table(rows-opt-b),
+  ),
+  kind: image,
+  placement: none,
+  caption: [The MESH route to the practice and the App.]) <fig-opt-b>
 
 This would be an indirect route. The end result would be patient record data
 in the App, but it would arrive through the GP system. The trust would remain
@@ -364,9 +389,10 @@ file.
 To implement this approach:
 
 - Each trust must send the clinic letters, appointment outcomes, and result
-  letters it does not send today. Only the discharge summary and the
-  outpatient clinic letter have an ITK3 message of their own.
-  #cite(<toc-discharge-standard>, <toc-outpatient-letter-fhir>)
+  letters it does not send today. Only the discharge summary, the mental
+  health discharge summary, and the outpatient clinic letter have an ITK3
+  message of their own. #cite(<toc-discharge-standard>,
+  <toc-mental-health-discharge-fhir>, <toc-outpatient-letter-fhir>)
 - A document type with no ITK3 message needs a standard payload and a
   workflow ID that the practice's system recognises, or a local agreement
   with each practice and a member of staff who files the file by hand.
@@ -419,7 +445,14 @@ it reads appointments. The PCA would hold a locator for the trust, or for the
 regional shared care record that holds the trust's data, similar to how it
 holds a locator for each booking system. If the trust takes part in a
 shared care record then the PCA would read that copy. This route is shown in @fig-opt-c.
-#figure(fig-opt-c, caption: [The route through a regional shared care record.]) <fig-opt-c>
+#figure(
+  stack(spacing: 0.65em,
+    fig-opt-c,
+    step-table(rows-opt-c),
+  ),
+  kind: image,
+  placement: none,
+  caption: [The route through a regional shared care record.]) <fig-opt-c>
 
 No service would be added. The data would be assembled for the request and
 not kept: the Wayfinder specification records each flow as stored, cached, or
@@ -435,7 +468,14 @@ would read it there. A shared care record serves clinicians today, so the
 trust's rules would determine what the App may show. If a trust does not take
 part then the PCA could fetch directly from the EPR. This direct route is
 shown in @fig-opt-c-direct.
-#figure(fig-opt-c-direct, caption: [The direct route to a trust in no shared care record.]) <fig-opt-c-direct>
+#figure(
+  stack(spacing: 0.65em,
+    fig-opt-c-direct,
+    step-table(rows-opt-c-direct),
+  ),
+  kind: image,
+  placement: none,
+  caption: [The direct route to a trust in no shared care record.]) <fig-opt-c-direct>
 
 The SPR initiative will be built on existing EPRs and shared care records,
 delivered through contracts with multiple suppliers. #cite(<spr-factsheet>)
@@ -456,8 +496,8 @@ To implement this approach:
   wait for a shared care record to include it.
   #cite(<epr-list-6b>, <nhsengland-sharedcare>)
 - Each trust must decide what the patient may see, and the shared care record
-  must apply that rule. A shared care record serves clinicians today, so no
-  patient-facing rule exists. #cite(<nhsengland-sharedcare>)
+  must apply that rule. A shared care record serves clinicians today, so a
+  patient-facing rule would be new. #cite(<nhsengland-sharedcare>)
 - The App must show the record items the PCA returns, with the source
   organisation and the date on each item. #cite(<pca-how>, <nhsapp-documents>)
 
@@ -493,7 +533,14 @@ not hold the patient record and it does not give the App a patient view.
 Under this approach a national store would join data from EPRs and shared care
 records, and the App would read the copy. A national copy is one way to build
 the SPR. The write and read paths are in @fig-opt-d.
-#figure(fig-opt-d, caption: [A national copy fed by trusts and read by the App.]) <fig-opt-d>
+#figure(
+  stack(spacing: 0.65em,
+    fig-opt-d,
+    step-table(rows-opt-d),
+  ),
+  kind: image,
+  placement: none,
+  caption: [A national copy fed by trusts and read by the App.]) <fig-opt-d>
 
 The copy would need a retention rule, a controller analysis, a correction
 route, and a freshness measure, and it would concentrate the record in one
@@ -558,7 +605,7 @@ To implement this approach:
     ([Why not an API on NCRS?], [NCRS stores chargeable status. Everything else it shows comes from another service. It is clinician-facing, has no patient route and holds no copy of the trust EPR. #cite(<ncrs-service>)]),
     ([Why not read the SCR?], [The SCR is a GP summary for direct care, held as a national copy. It has no patient route and holds no trust record. #cite(<scr-service>)]),
     ([Why not use the NRL alone?], [The NRL indexes document pointers by NHS number. It carries no structured record, and the research note describes its asker as a clinician. A patient-facing query needs a policy change as well as an App screen. #cite(<nrl-service>, <nhsapp-documents>)]),
-    ([Why not use a portal link-out?], [A link-out is a weblink. It leaves the patient with a list of portals, each with its own design and access rules, and the App cannot aggregate, search or measure across them. The data never passes through the App. It is not a route to the trust record. #cite(<nhsapp-tech-spec>, <nhsapp-documents>)]),
+    ([Why not use a trust portal?], [A portal route is a weblink, or a page the App frames and signs the patient in to. It leaves the patient with a list of portals, each with its own design and access rules, and the App cannot aggregate, search or measure across them. The record stays in the portal. #cite(<nhsapp-tech-spec>, <nhsapp-documents>)]),
     ([Why not use a shared care record?], [A shared care record joins providers within a region for clinicians. It is regional, its coverage is incomplete, and it has no national patient route. Approach C reads it through the PCA, not as the App's route, so the limit stays: a trust that joins no shared care record needs another route. #cite(<nhsengland-sharedcare>, <spr-factsheet>)]),
     ([Should the App hold the record?], [The App holds messages and session state. A clinical record in the App would make it a controller and a record holder, with retention, correction, and liability duties it does not have today. The copy is a separate store with its own controller analysis.]),
     ([Is the Federated Data Platform the answer?], [The FDP is an operational analytics platform. It does not hold the patient record and does not give the App a patient view. #cite(<fdp-award>, <fdp-explainer>, <kingsfund-spr>)]),
@@ -582,7 +629,7 @@ To implement this approach:
   "111", "DAPB4020", "Data Protection Act 2018", "EMIS", "EMIS Web", "EPR",
   "EPS", "e-RS", "FDP",
   "FHIR", "GP Connect", "IM1", "ITK3", "Medicus", "MESH", "NCRS",
-  "NHS App", "NHS login", "NRL", "PCA", "PDS", "PHR",
+  "NHS App", "NHS login", "NRL", "PCA", "PDS", "PHR", "Patient portal",
   "Records Management Code of Practice", "SCR", "Shared care record",
   "SNOMED CT", "Spine", "SPR", "SystmOne",
   "UK Core FHIR R4", "Wayfinder",

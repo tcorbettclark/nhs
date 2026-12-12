@@ -3,14 +3,16 @@
 // request, so the data comes from the source.
 #import "lib.typ": ladder
 
+#let rows = (
+  (1, "P2", "I2", "request record"),
+  (2, "I2", "S2", "record query"),
+  (3, "S2", "I2", "the record"),
+  (4, "I2", "P2", "the record with provenance"),
+)
+
 #let fig = ladder(
   actors: ("P2", "I2", "S2"),
-  steps: (
-    (1, "P2", "I2", "request record"),
-    (2, "I2", "S2", "record query"),
-    (3, "S2", "I2", "the record"),
-    (4, "I2", "P2", "the record with provenance"),
-  ),
+  steps: rows,
 )
 
 // Standalone preview: a module's content is not laid out when imported.

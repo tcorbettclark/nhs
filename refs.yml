@@ -817,12 +817,6 @@ hl7-fhir-overview:
   title: "FHIR specification overview (R5)"
   url: "https://hl7.org/fhir/overview.html"
 
-fhir-binary:
-  type: Web
-  author: "HL7"
-  title: "Binary - FHIR v4.0.1"
-  url: "https://hl7.org/fhir/R4/binary.html"
-
 nhs-service-standard:
   type: Web
   author: "NHS digital service manual"
@@ -958,6 +952,12 @@ toc-discharge-fhir:
   author: "NHS England Digital"
   title: "Transfer of Care Inpatient Discharge - FHIR"
   url: "https://digital.nhs.uk/developer/api-catalogue/transfer-of-care-inpatient-discharge-fhir"
+
+toc-mental-health-discharge-fhir:
+  type: Web
+  author: "NHS England Digital"
+  title: "Transfer of Care Mental Health Discharge - FHIR"
+  url: "https://digital.nhs.uk/developer/api-catalogue/transfer-of-care-mental-health-discharge-fhir"
 
 toc-outpatient-letter-fhir:
   type: Web
