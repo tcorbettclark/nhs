@@ -44,7 +44,7 @@
   ],
 )
 
-= The scope <sec-scope>
+= Scope <sec-scope>
 The NHS App provides patients with access to their GP records and some related hospital data, but it does not include records created by trusts during any hospital treatments.
 What would it take to add these hospital records, accepting that many/most were written for use by clinicians and not for patients?
 
@@ -55,8 +55,8 @@ Each trust holds and maintains a care record: the clinical entries for each cont
 
 Much of the record is not written for a patient to read. An outpatient letter may be addressed to the patient, and the Professional Record Standards Body calls that best practice. #cite(<prsb-outpatient-letter>) The record uses Systematized Nomenclature of Medicine Clinical Terms (SNOMED CT) for clinical coding, and the discharge summary is addressed to the practice. #cite(<snomed-ct>, <toc-discharge-spec>) The patient receives a printed copy of the summary from the clinician. #cite(<toc-discharge-spec>) Some entries name third parties, and some may cause serious harm if disclosed. #cite(<ico-health-info>) The practice or trust decides which parts a patient may see in the App. #cite(<gp-records-app>, <nhsapp-documents>) The App already warns that a document may contain sensitive information, and some documents show as unavailable. #cite(<nhsapp-documents>)
 
-== Assumptions and requirements
-The approach works within these assumptions:
+== Assumptions
+The approaches explored are based upon the following assumptions:
 
 - Read-only access to a copy of the patient's own hospital records, as permitted by the originating trust.
 - The records do not need to be structured; just human readable.
