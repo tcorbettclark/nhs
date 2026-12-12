@@ -1,74 +1,92 @@
 #!/usr/bin/env python3
-"""Check that the review streams still cover the note.
+"""Check that a review plan still covers its note.
 
-A stream addresses a section by its `sec-` label, never by its heading, so a
-rename never touches a stream. This script fails when:
+The plan names each stream's sections by `sec-` label, never by heading, so a
+rename of a heading never touches a stream and this check still passes. It
+fails when:
 
-  * a top-level section has no label, or
-  * a top-level section's label is named by no stream, or
-  * a stream names a `sec-` label that `nhs-patient-records.typ` does not define.
+  * a top-level section has no `sec-` label,
+  * a top-level section is claimed by no stream,
+  * a stream names a label its note does not define,
+  * a stream names an agent file that does not exist,
+  * a stream is neither a set of sections nor a whole-document stream,
+  * a plan file or glob does not exist.
 
-Run it before a review and after any restructuring of the note.
+Run it before a review and after any restructuring of a note:
+
+  python3 tools/review_coverage.py --note nhs-patient-records
 """
 
-import re
+import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+import review_plan
+
+ROOT = review_plan.ROOT
 AGENTS = ROOT / ".pi" / "agents"
 
 
 def main() -> int:
-    text = (ROOT / "nhs-patient-records.typ").read_text(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--note", default=review_plan.DEFAULT,
+                        help=f"plan under .pi/plans/ (default {review_plan.DEFAULT})")
+    args = parser.parse_args()
 
-    sections = []  # (title, label or None, line number)
-    for number, line in enumerate(text.splitlines(), start=1):
-        # A top-level heading may sit inside a page block: the map page is
-        # landscape, and its heading belongs with the plate.
-        if re.match(r"^\s*= ", line):
-            title = line.split("=", 1)[1].strip()
-            label = re.search(r"<(sec-[a-z0-9-]+)>", title)
-            sections.append((title.split("<")[0].strip(), label and label.group(1), number))
-
-    labels = set(re.findall(r"<(sec-[a-z0-9-]+)>", text))
-    figures = {path.stem for path in (ROOT / "figs").glob("fig-*.typ")}
-
-    # The synthesis and the optional diff check audit reports, not sections.
-    not_streams = {"review-adjudicator", "review-diff"}
-    agents = {}
-    for path in sorted(AGENTS.glob("review-*.md")):
-        if path.stem in not_streams:
-            continue
-        body = path.read_text(encoding="utf-8")
-        scope = body.split("---", 2)[-1]
-        agents[path.stem] = scope
-
-    if not agents:
-        print("review-check: no review agents found under .pi/agents/")
+    plan = review_plan.load(args.note)
+    source = ROOT / plan["source"]
+    if not source.exists():
+        print(f"review-check: no source at {source}")
         return 1
+
+    found = review_plan.headings(source.read_text(encoding="utf-8"))
+    labels = {item["label"] for item in found if item["label"]}
+    top = [item for item in found if item["level"] == "top"]
 
     problems = []
 
-    for title, label, number in sections:
-        if label is None:
-            problems.append(
-                f"nhs-patient-records.typ:{number}: `= {title}` has no sec- label, and streams address sections by label"
-            )
+    claimed = []
+    owned = {}
+    for name in review_plan.names(plan):
+        for path in plan["streams"][name].get("owns", []):
+            if not (ROOT / path).exists():
+                problems.append(f".pi/plans/{args.note}.yml: `{name}` owns `{path}`, which does not exist")
+            if path in owned:
+                problems.append(
+                    f".pi/plans/{args.note}.yml: `{path}` is owned by `{owned[path]}` and `{name}`"
+                )
+            owned[path] = name
+        if review_plan.whole(plan, name):
+            if review_plan.sections(plan, name):
+                problems.append(f"{plan['path'].name}: `{name}` is both whole and sectioned")
             continue
-        claimed = [name for name, body in agents.items() if label in body]
-        if not claimed:
+        sections = review_plan.sections(plan, name)
+        if not sections:
+            problems.append(f"{plan['path'].name}: `{name}` has neither sections nor `whole: true`")
+        for label in sections:
+            if label not in labels:
+                problems.append(f".pi/plans/{args.note}.yml: `{name}` names `{label}`, not in {plan['source']}")
+            claimed.append(label)
+        agent = AGENTS / f"{review_plan.agent(plan, name)}.md"
+        if not agent.exists():
+            problems.append(f".pi/plans/{args.note}.yml: `{name}` uses {agent.name}, which does not exist")
+
+    for item in top:
+        if item["label"] is None:
             problems.append(
-                f"nhs-patient-records.typ:{number}: `= {title}` ({label}) is in no stream's scope"
+                f"{plan['source']}:{item['line']}: `= {item['title']}` has no sec- label, and plans address sections by label"
+            )
+        elif item["label"] not in claimed:
+            problems.append(
+                f"{plan['source']}:{item['line']}: `= {item['title']}` ({item['label']}) is in no stream's scope"
             )
 
-    for name, body in agents.items():
-        for label in set(re.findall(r"\b(sec-[a-z0-9-]+)\b", body)):
-            if label not in labels:
-                problems.append(f".pi/agents/{name}.md: names label `{label}`, not in nhs-patient-records.typ")
-        for fig in set(re.findall(r"\b(fig-[a-z0-9-]+)\b", body)):
-            if fig not in figures:
-                problems.append(f".pi/agents/{name}.md: names figure `{fig}`, not in figs/")
+    for name in plan["files"]:
+        if not (ROOT / name).exists():
+            problems.append(f".pi/plans/{args.note}.yml: file `{name}` does not exist")
+    for pattern in plan["globs"]:
+        if not list(ROOT.glob(pattern)):
+            problems.append(f".pi/plans/{args.note}.yml: glob `{pattern}` matches nothing")
 
     if problems:
         print(f"review-check failed, {len(problems)} problem(s):")
@@ -76,7 +94,12 @@ def main() -> int:
             print(f"  {problem}")
         return 1
 
-    print(f"review-check ok: {len(sections)} sections, {len(labels)} labels, {len(agents)} streams")
+    sectioned = sum(1 for name in review_plan.names(plan) if not review_plan.whole(plan, name))
+    whole = len(review_plan.names(plan)) - sectioned
+    print(
+        f"review-check ok: {plan['note']}, {len(top)} sections, {len(labels)} labels, "
+        f"{sectioned} section streams, {whole} whole-document streams, {len(owned)} owned files"
+    )
     return 0
 
 

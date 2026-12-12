@@ -159,7 +159,7 @@ the holder. It carries no structured record. It is intended to be used by clinic
 A patient-facing query needs a policy and information-governance change.
 #cite(<nrl-service>, <nhsapp-documents>)
 
-= Possible approaches
+= Possible approaches <sec-approaches>
 
 To explore the edges and consequences, four different approaches are described below.
 

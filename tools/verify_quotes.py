@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that each quoted source actually contains the words attributed to it.
 
-Reads the `quote` and `url` fields from `review/findings.yml` and checks the
+Reads the `quote` and `url` fields from `review/<note>/findings.yml` and checks the
 quotation, character for character, against the fetched page. This is the check
 a model cannot do reliably and a string match cannot get wrong: it catches a
 quotation from a different page of the same document, and the right words under
@@ -10,6 +10,7 @@ the wrong publisher.
   python3 tools/verify_quotes.py               # every finding with a quote
   python3 tools/verify_quotes.py --only 15-22
   python3 tools/verify_quotes.py --priority high
+  python3 tools/verify_quotes.py --note nhs-app-extension
 
 Downloads are cached under /tmp/review-quotes/ during the run. A page that
 cannot be fetched is reported as UNFETCHED, not as a failure: the finding is
@@ -24,19 +25,21 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-FINDINGS = ROOT / "review" / "findings.yml"
+import review_plan
+
+ROOT = review_plan.ROOT
 CACHE = Path("/tmp/review-quotes")
 
 
-def load():
+def load(note):
     try:
         import yaml
     except ImportError:
         sys.exit("verify_quotes: PyYAML is required")
-    if not FINDINGS.exists():
-        sys.exit(f"verify_quotes: no findings file at {FINDINGS}")
-    return [f for f in yaml.safe_load(FINDINGS.read_text()) if isinstance(f, dict)]
+    path = ROOT / "review" / note / "findings.yml"
+    if not path.exists():
+        sys.exit(f"verify_quotes: no findings file at {path}")
+    return [f for f in yaml.safe_load(path.read_text()) if isinstance(f, dict)]
 
 
 def parse_ids(spec):
@@ -83,11 +86,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", default="", help="ids, or ranges like 15-22,40")
     parser.add_argument("--priority", default="", help="high, normal; empty means every finding")
+    parser.add_argument("--note", default=review_plan.DEFAULT,
+                        help=f"plan under .pi/plans/ (default {review_plan.DEFAULT})")
     args = parser.parse_args()
 
     wanted = parse_ids(args.only) if args.only else None
     findings = [
-        f for f in load()
+        f for f in load(args.note)
         if f.get("quote") and f.get("url")
         and (wanted is None or int(f["id"]) in wanted)
         and (not args.priority or f.get("priority") == args.priority)

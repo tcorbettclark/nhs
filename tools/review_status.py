@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""Report the state of the review streams and print the calls still needed.
+"""Report the state of a note's review streams and print the calls still needed.
 
-A stream's report is *current* when it was written at the revision the note is
-now at, and after the newest source file it reads. The revision is read from
-`review/streams/<stream>.rev`, which the launcher writes before it starts a
-stream; without one the timestamp decides, as it always did. It is *stale* when the note changed underneath it, *missing* when it
-was never run, and *failed* when the report holds the launcher's failure text.
+The streams, their sections and the files that stale a report come from the
+plan at `.pi/plans/<note>.yml`. Reports live under `review/<note>/streams/`.
+A report is *current* when it was written at the revision the note is now at,
+and after the newest file the plan says it reads. The revision is read from
+`review/<note>/streams/<stream>.rev`, which the launcher writes before it
+starts a stream; without one the timestamp decides. It is *stale* when the note
+changed underneath it, *missing* when it was never run, and *failed* when the
+report holds the launcher's failure text.
 
 Usage:
-  python3 tools/review_status.py                 # all streams
-  python3 tools/review_status.py --skip figures  # leave two streams out
-  python3 tools/review_status.py --only prose    # one stream only
-  python3 tools/review_status.py --no-calls      # the table alone
-  python3 tools/review_status.py --adjudicate    # the synthesis call alone
+  python3 tools/review_status.py                       # the default note
+  python3 tools/review_status.py --note nhs-app-extension
+  python3 tools/review_status.py --skip figures        # leave two streams out
+  python3 tools/review_status.py --only prose          # one stream only
+  python3 tools/review_status.py --no-calls            # the table alone
+  python3 tools/review_status.py --adjudicate          # the synthesis call alone
   python3 tools/review_status.py --adjudicate --no-calls   # is a synthesis due?
-  python3 tools/review_status.py --with-stale    # hand old reports to the adjudicator anyway
-  python3 tools/review_status.py --stale figures # treat a report as stale by hand
+  python3 tools/review_status.py --with-stale          # hand old reports over anyway
+  python3 tools/review_status.py --stale figures       # force a verdict by hand
 
 `--stale` is for a report produced under an instruction that has since been
 edited: the file is newer than its agent file, so no timestamp shows it.
@@ -31,27 +35,22 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-STREAMS = ROOT / "review" / "streams"
+import review_plan
+
+ROOT = review_plan.ROOT
 AGENTS = ROOT / ".pi" / "agents"
-SOURCE = ["nhs-patient-records.typ", "refs.yml", "theme.typ", "VOICE.md", "AGENTS.md"]
-SOURCE_GLOBS = ["data/*.csv", "figs/*.typ"]
 FAILURE = "Subagent run failed"
 
 
-def source_files():
-    paths = [ROOT / name for name in SOURCE]
-    paths += [path for pattern in SOURCE_GLOBS for path in ROOT.glob(pattern)]
+def report_dir(plan):
+    return ROOT / "review" / plan["note"] / "streams"
+
+
+def source_files(plan):
+    paths = [ROOT / name for name in plan["files"]]
+    paths.append(plan["path"])
+    paths += [path for pattern in plan["globs"] for path in ROOT.glob(pattern)]
     return [path for path in paths if path.exists()]
-
-
-def streams():
-    # The synthesis and the optional diff check are not section streams: they
-    # read reports or a diff, not the note.
-    not_streams = {"review-adjudicator", "review-diff"}
-    return sorted(
-        path.stem for path in AGENTS.glob("review-*.md") if path.stem not in not_streams
-    )
 
 
 def head_rev():
@@ -60,31 +59,31 @@ def head_rev():
     return result.stdout.strip() or None
 
 
-def report_rev(name):
-    rev_file = STREAMS / f"{name.replace('review-', '')}.rev"
+def report_rev(plan, name):
+    rev_file = report_dir(plan) / f"{name}.rev"
     if not rev_file.exists():
         return None
     return rev_file.read_text().strip() or None
 
 
-def newest_for(name):
+def newest_for(plan, name):
     """The note's newest change, plus this stream's own agent file.
 
     A change to another stream's agent does not stale this report; a change to
     this one does, because it changes what the report was asked to do.
     """
-    paths = source_files() + [AGENTS / f"{name}.md"]
+    paths = source_files(plan) + [AGENTS / f"{review_plan.agent(plan, name)}.md"]
     return max(path.stat().st_mtime for path in paths if path.exists())
 
 
-def state(name, newest_source):
-    report = STREAMS / f"{name.replace('review-', '')}.md"
+def state(plan, name, newest_source):
+    report = report_dir(plan) / f"{name}.md"
     if not report.exists():
         return "missing", report, None
     text = report.read_text(encoding="utf-8", errors="replace")
     if FAILURE in text[:400]:
         return "failed", report, report.stat().st_mtime
-    rev, head = report_rev(name), head_rev()
+    rev, head = report_rev(plan, name), head_rev()
     if rev and head and rev != head:
         return "stale", report, report.stat().st_mtime
     if report.stat().st_mtime < newest_source:
@@ -92,49 +91,63 @@ def state(name, newest_source):
     return "current", report, report.stat().st_mtime
 
 
-def call(name, root, today):
-    out = STREAMS / f"{name.replace('review-', '')}.md"
+def titles(plan, name):
+    """The stream's sections, by heading, for the launch task."""
+    if review_plan.whole(plan, name):
+        return "the whole note"
+    source = ROOT / plan["source"]
+    found = review_plan.headings(source.read_text(encoding="utf-8"))
+    by_label = {item["label"]: item["title"] for item in found if item["label"]}
+    wanted = review_plan.sections(plan, name)
+    return "; ".join(by_label.get(label, label) for label in wanted)
+
+
+def call(plan, name, today):
+    out = report_dir(plan) / f"{name}.md"
+    agent = review_plan.agent(plan, name)
+    source = plan["source"]
     return (
         "subagent({\n"
-        f'  agent: "{name}",\n'
-        f'  cwd: "{root}",\n'
-        f'  label: "Review {name.replace("review-", "")} stream",\n'
+        f'  agent: "{agent}",\n'
+        f'  cwd: "{ROOT}",\n'
+        f'  label: "Review {name} stream",\n'
         f'  output: "{out}",\n'
-        f'  task: "Run your stream. Today is {today}. Report to the path given."\n'
+        f'  task: "Run your stream. Today is {today}. The note is {source}. '
+        f"Sections: {titles(plan, name)}. Report to the path given.\"\n"
         "})"
     )
 
 
-def next_report_paths(today):
+def next_report_paths(plan, today):
     """A dated report path that does not overwrite an earlier synthesis.
 
     Two syntheses in one day are normal (after a first pass and after a rerun),
     so a taken name gains a counter rather than losing the earlier report.
     """
+    folder = ROOT / "review" / plan["note"]
     counter = 1
     while True:
         suffix = "" if counter == 1 else f"-{counter}"
-        report = ROOT / "review" / f"{today}-report{suffix}.md"
-        remaining = ROOT / "review" / f"{today}-remaining{suffix}.md"
+        report = folder / f"{today}-report{suffix}.md"
+        remaining = folder / f"{today}-remaining{suffix}.md"
         if not report.exists() and not remaining.exists():
             return report, remaining
         counter += 1
 
 
-def last_adjudication():
-    """The newest synthesised report, or None."""
-    reports = sorted(
-        path
-        for path in (ROOT / "review").glob("*-report*.md")
-        if path.is_file()
-    )
+def last_adjudication(plan):
+    """The newest synthesised report for this note, or None."""
+    folder = ROOT / "review" / plan["note"]
+    reports = sorted(path for path in folder.glob("*-report*.md") if path.is_file())
     return reports[-1] if reports else None
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--only", default="", help="comma-separated stream names, without review-")
-    parser.add_argument("--skip", default="", help="comma-separated stream names, without review-")
+    parser.add_argument("--note", default=review_plan.DEFAULT,
+                        help=f"plan under .pi/plans/ (default {review_plan.DEFAULT})")
+    parser.add_argument("--only", default="", help="comma-separated stream names")
+    parser.add_argument("--skip", default="", help="comma-separated stream names")
     parser.add_argument("--no-calls", action="store_true", help="print the table only")
     parser.add_argument(
         "--adjudicate",
@@ -153,50 +166,53 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    names = streams()
+    plan = review_plan.load(args.note)
+    names = review_plan.names(plan)
     if not names:
-        print("review-status: no review agents under .pi/agents/")
+        print(f"review-status: {plan['path']} lists no streams")
         return 1
 
     selected = names
     if args.only:
         wanted = {part.strip() for part in args.only.split(",") if part.strip()}
-        selected = [name for name in names if name.replace("review-", "") in wanted]
-        unknown = wanted - {name.replace("review-", "") for name in names}
+        unknown = wanted - set(names)
         if unknown:
             print(f"review-status: unknown stream(s): {', '.join(sorted(unknown))}")
             return 1
+        selected = [name for name in names if name in wanted]
     if args.skip:
         dropped = {part.strip() for part in args.skip.split(",") if part.strip()}
-        unknown = dropped - {name.replace("review-", "") for name in names}
+        unknown = dropped - set(names)
         if unknown:
             print(f"review-status: unknown stream(s): {', '.join(sorted(unknown))}")
             return 1
-        selected = [name for name in selected if name.replace("review-", "") not in dropped]
+        selected = [name for name in selected if name not in dropped]
 
-    sources = source_files()
+    sources = source_files(plan)
     newest_source = max(path.stat().st_mtime for path in sources)
     newest_name = max(sources, key=lambda path: path.stat().st_mtime).relative_to(ROOT)
     today = datetime.now().strftime("%Y-%m-%d")
 
-    states = {name: state(name, newest_for(name)) for name in names}
+    states = {name: state(plan, name, newest_for(plan, name)) for name in names}
 
     forced = {part.strip() for part in args.stale.split(",") if part.strip()}
-    unknown = forced - {name.replace("review-", "") for name in names}
+    unknown = forced - set(names)
     if unknown:
         print(f"review-status: unknown stream(s): {', '.join(sorted(unknown))}")
         return 1
     for name in names:
-        if name.replace("review-", "") in forced and states[name][0] == "current":
+        if name in forced and states[name][0] == "current":
             states[name] = ("stale", states[name][1], states[name][2])
 
-    print(f"note changed last in {newest_name} ({datetime.fromtimestamp(newest_source):%Y-%m-%d %H:%M})\n")
+    print(f"note: {plan['title']} ({plan['source']})")
+    print(f"plan: {plan['path'].relative_to(ROOT)}")
+    print(f"source changed last in {newest_name} ({datetime.fromtimestamp(newest_source):%Y-%m-%d %H:%M})\n")
     print(f"{'stream':22} {'report':9}  {'at':9}  written")
     rows = []
     for name in selected:
         condition, _, written = states[name]
         when = f"{datetime.fromtimestamp(written):%Y-%m-%d %H:%M}" if written else "-"
-        rev = report_rev(name) or "-"
+        rev = report_rev(plan, name) or "-"
         rows.append((name, condition))
         print(f"{name:22} {condition:9}  {rev:9}  {when}")
 
@@ -219,20 +235,21 @@ def main() -> int:
         print(f"{len(to_run)} stream(s) to run: {', '.join(to_run)}\n")
         if not args.no_calls:
             for name in to_run:
-                print(call(name, ROOT, today))
+                print(call(plan, name, today))
                 print()
     else:
         print("every selected stream is current; no stream to run.\n")
 
     def labelled(name):
-        report = STREAMS / f"{name.replace('review-', '')}.md"
+        report = report_dir(plan) / f"{name}.md"
         condition, _, written = states[name]
         if condition == "stale":
             return f"{report} (stale, written {datetime.fromtimestamp(written):%Y-%m-%d})"
         return str(report)
 
-    report, remaining = next_report_paths(today)
-    previous = last_adjudication()
+    report, remaining = next_report_paths(plan, today)
+    findings = ROOT / "review" / plan["note"] / "findings.yml"
+    previous = last_adjudication(plan)
 
     if args.adjudicate and previous:
         when = datetime.fromtimestamp(previous.stat().st_mtime)
@@ -266,9 +283,10 @@ def main() -> int:
             '  label: "Adjudicate review",\n'
             f'  output: "{report}",\n'
             f'  task: "Consolidate {reports}. '
+            f"The plan is {plan['path']}. "
             f'Not run in this review, record as not reviewed: '
             f"{', '.join(skipped) or 'none'}. "
-            f'Write the remaining-items file to {remaining}."\n'
+            f"Write the patch list to {findings} and the remaining-items file to {remaining}.\"\n"
             "})"
         )
         if stale and not args.with_stale:

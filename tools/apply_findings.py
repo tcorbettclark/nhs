@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Apply a review's findings to the note, one asserted anchor at a time.
 
-Reads `review/findings.yml`, which the adjudicator writes beside its report:
+Reads `review/<note>/findings.yml`, which the adjudicator writes beside its report:
 
   - id: 15
     kind: mechanical          # mechanical | judgement | source
@@ -23,6 +23,7 @@ stale rather than applicable.
   python3 tools/apply_findings.py --only 15-22,40
   python3 tools/apply_findings.py --kind judgement   # with care
   python3 tools/apply_findings.py --no-checks
+  python3 tools/apply_findings.py --note nhs-app-extension
 """
 
 import argparse
@@ -31,19 +32,24 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-FINDINGS = ROOT / "review" / "findings.yml"
-CHECKS = [["make", "check"], ["make", "review-check"], ["typst", "compile", "nhs-patient-records.typ", "/tmp/review-apply.pdf"]]
+import review_plan
+
+ROOT = review_plan.ROOT
 
 
-def load():
+def findings_path(note):
+    return ROOT / "review" / note / "findings.yml"
+
+
+def load(note):
     try:
         import yaml
     except ImportError:
         sys.exit("apply_findings: PyYAML is required")
-    if not FINDINGS.exists():
-        sys.exit(f"apply_findings: no findings file at {FINDINGS}")
-    data = yaml.safe_load(FINDINGS.read_text())
+    path = findings_path(note)
+    if not path.exists():
+        sys.exit(f"apply_findings: no findings file at {path}")
+    data = yaml.safe_load(path.read_text())
     if not isinstance(data, list):
         sys.exit("apply_findings: findings.yml must be a list")
     return data
@@ -60,8 +66,13 @@ def parse_ids(spec):
     return ids
 
 
-def run_checks():
-    for command in CHECKS:
+def run_checks(note, plan):
+    checks = [
+        ["make", "check"],
+        ["make", "review-check", f"NOTE={note}"],
+        ["typst", "compile", plan["source"], "/tmp/review-apply.pdf"],
+    ]
+    for command in checks:
         result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         if result.returncode != 0:
             return f"{' '.join(command)}\n{result.stdout[-1500:]}{result.stderr[-1500:]}"
@@ -74,9 +85,12 @@ def main() -> int:
     parser.add_argument("--only", default="", help="ids, or ranges like 15-22,40")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-checks", action="store_true")
+    parser.add_argument("--note", default=review_plan.DEFAULT,
+                        help=f"plan under .pi/plans/ (default {review_plan.DEFAULT})")
     args = parser.parse_args()
 
-    findings = load()
+    plan = review_plan.load(args.note)
+    findings = load(args.note)
     wanted = parse_ids(args.only) if args.only else None
     selected = [
         f for f in findings
@@ -108,7 +122,7 @@ def main() -> int:
         path.write_text(text.replace(anchor, replacement, 1))
         applied.append((f["id"], f["file"]))
         if not args.no_checks:
-            problem = run_checks()
+            problem = run_checks(args.note, plan)
             if problem:
                 path.write_text(text)
                 applied.pop()

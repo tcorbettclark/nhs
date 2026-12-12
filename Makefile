@@ -3,6 +3,7 @@
 # edition keeps one stable name, because a link to it should not go stale.
 DATE := $(shell date "+%Y-%m-%d")
 OUT  := out
+NOTE ?= nhs-patient-records
 
 PDF := $(OUT)/nhs-patient-records_$(DATE).pdf
 MD  := $(OUT)/nhs.md
@@ -44,26 +45,26 @@ check:
 # Every top-level section must be in a stream's scope, and every label a
 # stream names must exist. Run before a review, and after restructuring.
 review-check:
-	python3 tools/review_coverage.py
+	python3 tools/review_coverage.py --note $(NOTE)
 
 # Which stream reports are current, and the calls still needed for the rest.
 # --only / --skip choose a subset, --adjudicate prints the synthesis call.
 review-status:
-	python3 tools/review_status.py
+	python3 tools/review_status.py --note $(NOTE)
 
 # Apply the adjudicator's patch list, one asserted anchor at a time.
 # Dry run first: the anchor is verbatim, and a stale one is refused.
 review-apply:
-	python3 tools/apply_findings.py --dry-run
-	python3 tools/apply_findings.py
+	python3 tools/apply_findings.py --note $(NOTE) --dry-run
+	python3 tools/apply_findings.py --note $(NOTE)
 
 # Check every quotation in the patch list against the page it came from.
 review-quotes:
-	python3 tools/verify_quotes.py
+	python3 tools/verify_quotes.py --note $(NOTE)
 
 # The review is scratch: the note is the master. Delete it when applied.
 review-clean:
-	rm -rf review/report-*.md review/*-report*.md review/*-remaining*.md review/findings.yml review/streams
+	rm -rf review/$(NOTE)
 
 # Draft figures, one PDF each, for review before any is added to the note.
 FIGS := $(filter-out figs/lib.typ figs/palette.typ figs/layout.typ, $(wildcard figs/*.typ))

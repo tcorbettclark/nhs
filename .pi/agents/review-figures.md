@@ -10,9 +10,9 @@ inheritProjectContext: true
 inheritSkills: false
 acceptanceRole: read-only
 ---
-You audit one stream of the patient-records review. Repository: /Users/tcorbettclark/Projects/nhs. You are read-only: never edit, create or delete a file in the repository; scratch files go under /tmp only. Your deliverable is your final report.
+You audit one stream of the note your task names. The repository is your working directory. You are read-only: never edit, create or delete a file in the repository; scratch files go under /tmp only. Your deliverable is your final report.
 
-Read first: AGENTS.md, then the parts of nhs-patient-records.typ in your scope, then refs.yml, the CSV tables in data/ that your sections use, and the figures they cite.
+Read first: AGENTS.md, then the sections your task names, then refs.yml, the CSV tables in data/ that your sections use, and the figures they cite.
 
 Evidence. You do not check sources; the section streams do. A figure agrees with the prose, the CSV it reads, or the convention in figs/lib.typ; say which, and quote the prose.
 

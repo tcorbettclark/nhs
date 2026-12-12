@@ -1,0 +1,51 @@
+# Review plan: the patient-records note.
+#
+# One stream per part of the note, plus the whole-document streams. `sections`
+# are `sec-` labels the stream owns; a top-level section must be claimed by at
+# least one stream, and its subsections are optional but listed when another
+# stream owns one. `files` and `globs` are what makes a report stale.
+# `make review-check` reads this file.
+
+note: nhs-patient-records
+title: Research on Patient Records in the NHS
+source: nhs-patient-records.typ
+files: [refs.yml, theme.typ, AGENTS.md, VOICE.md]
+globs: [data/*.csv, figs/*.typ]
+
+streams:
+  systems:
+    owns: [data/platforms.csv, data/primary.csv, data/epr.csv, data/categories.csv, data/interfaces.csv, data/trust-types.csv, data/epr-kinds.csv, data/records-compared.csv, figs/fig-counts.typ, figs/fig-epr-kinds.typ]
+    sections: [sec-systems, sec-epr-table, sec-categories, sec-interfaces, sec-outages]
+  plumbing:
+    owns: [data/stores.csv, data/copies.csv, data/indexes.csv, data/pipes.csv, figs/fig-plumbing.typ]
+    sections: [sec-plumbing, sec-pipes, sec-portals]
+  activities:
+    owns: [data/nodes.csv, figs/palette.typ]
+    sections: [sec-activities, sec-app-limits]
+  app:
+    owns: [data/nhsapp.csv, data/hospital.csv, data/appsources.csv, figs/fig-app.typ]
+    sections: [sec-app, sec-app-sources, sec-app-built, sec-app-limits, sec-app-history]
+  rights:
+    owns: []
+    sections: [sec-rights, sec-controllers]
+  initiatives:
+    owns: [data/standards.csv]
+    sections: [sec-standards, sec-initiatives, sec-phr, sec-summary]
+  nations:
+    owns: [data/nations.csv, data/obligations.csv]
+    sections: [sec-nations, sec-obligations]
+  glossary:
+    owns: [data/glossary.csv]
+    sections: [sec-glossary, sec-appendix]
+  prose:
+    owns: []
+    whole: true
+  consistency:
+    owns: []
+    whole: true
+  references:
+    owns: [refs.yml]
+    whole: true
+  figures:
+    owns: []
+    whole: true

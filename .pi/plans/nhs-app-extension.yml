@@ -1,0 +1,40 @@
+# Review plan: the App working note.
+#
+# One stream per part of the note, plus the whole-document streams the two
+# notes share. `sections` are `sec-` labels the stream owns; `owns` are the
+# files whose content the stream checks. `make review-check` reads this file.
+
+note: nhs-app-extension
+title: Extending the NHS App to Hospital Records
+source: nhs-app-extension.typ
+files: [refs.yml, theme.typ, AGENTS.md, VOICE.md]
+globs: [data/*.csv, figs/*.typ]
+
+streams:
+  scope:
+    owns: []
+    sections: [sec-scope]
+  app-today:
+    owns: []
+    sections: [sec-app-today]
+  approaches:
+    owns: [data/nodes.csv, figs/fig-opt-a.typ, figs/fig-opt-b.typ, figs/fig-opt-c.typ, figs/fig-opt-c-direct.typ, figs/fig-opt-d.typ]
+    sections: [sec-approaches]
+  summary:
+    owns: []
+    sections: [sec-summary, sec-qa]
+  glossary:
+    owns: [data/glossary.csv]
+    sections: [sec-glossary]
+  prose:
+    owns: []
+    whole: true
+  consistency:
+    owns: []
+    whole: true
+  references:
+    owns: [refs.yml]
+    whole: true
+  figures:
+    owns: []
+    whole: true
