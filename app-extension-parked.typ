@@ -23,7 +23,7 @@
 )
 
 #show: report.with(
-  title: "Parked sections from Approaches to extend the NHS App",
+  title: "Parked sections from Extending the NHS App to Hospital Records",
   author: "Dr Timothy Corbett-Clark",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
   about: [

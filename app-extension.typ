@@ -28,9 +28,10 @@
 )
 
 #show: report.with(
-  title: "Approaches to extend the NHS App",
+  title: "Extending the NHS App to Hospital Records",
   author: "Dr Timothy Corbett-Clark",
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
+  repo: "https://github.com/tcorbettclark/nhs",
   contents-on-cover: true,
   about: [
     #block(above: 0pt, below: 0.9em, width: 100%)[
@@ -42,6 +43,8 @@
     ]
     #outline(depth: 3, title: none)
   ],
+  description: "Working note on extending the NHS App to hospital records: four approaches, the routes each depends on, and how far each meets the scope.",
+  keywords: ("NHS", "patient records", "hospital records", "NHS App", "interoperability"),
 )
 
 = Scope <sec-scope>
