@@ -65,7 +65,7 @@ hsca-s250:
   url: "https://www.legislation.gov.uk/ukpga/2012/7/section/250"
 
 # Bibliography for the NHS patient-record research note.
-# Cited from main.typ as #cite(<key>); numbering is generated at build time.
+# Cited from nhs-patient-records.typ as #cite(<key>); numbering is generated at build time.
 # Order here is irrelevant: the style numbers by first citation.
 
 gp-records-app:

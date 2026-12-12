@@ -6,7 +6,7 @@ rename never touches a stream. This script fails when:
 
   * a top-level section has no label, or
   * a top-level section's label is named by no stream, or
-  * a stream names a `sec-` label that `main.typ` does not define.
+  * a stream names a `sec-` label that `nhs-patient-records.typ` does not define.
 
 Run it before a review and after any restructuring of the note.
 """
@@ -20,7 +20,7 @@ AGENTS = ROOT / ".pi" / "agents"
 
 
 def main() -> int:
-    text = (ROOT / "main.typ").read_text(encoding="utf-8")
+    text = (ROOT / "nhs-patient-records.typ").read_text(encoding="utf-8")
 
     sections = []  # (title, label or None, line number)
     for number, line in enumerate(text.splitlines(), start=1):
@@ -53,19 +53,19 @@ def main() -> int:
     for title, label, number in sections:
         if label is None:
             problems.append(
-                f"main.typ:{number}: `= {title}` has no sec- label, and streams address sections by label"
+                f"nhs-patient-records.typ:{number}: `= {title}` has no sec- label, and streams address sections by label"
             )
             continue
         claimed = [name for name, body in agents.items() if label in body]
         if not claimed:
             problems.append(
-                f"main.typ:{number}: `= {title}` ({label}) is in no stream's scope"
+                f"nhs-patient-records.typ:{number}: `= {title}` ({label}) is in no stream's scope"
             )
 
     for name, body in agents.items():
         for label in set(re.findall(r"\b(sec-[a-z0-9-]+)\b", body)):
             if label not in labels:
-                problems.append(f".pi/agents/{name}.md: names label `{label}`, not in main.typ")
+                problems.append(f".pi/agents/{name}.md: names label `{label}`, not in nhs-patient-records.typ")
         for fig in set(re.findall(r"\b(fig-[a-z0-9-]+)\b", body)):
             if fig not in figures:
                 problems.append(f".pi/agents/{name}.md: names figure `{fig}`, not in figs/")

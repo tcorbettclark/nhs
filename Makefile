@@ -4,11 +4,11 @@
 DATE := $(shell date "+%Y-%m-%d")
 OUT  := out
 
-PDF := $(OUT)/nhs_$(DATE).pdf
+PDF := $(OUT)/nhs-patient-records_$(DATE).pdf
 MD  := $(OUT)/nhs.md
-APP := $(OUT)/app-extension_$(DATE).pdf
+APP := $(OUT)/nhs-app-extension_$(DATE).pdf
 
-DEPS := main.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ)
+DEPS := nhs-patient-records.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ)
 
 all: $(PDF) $(MD) $(APP)
 
@@ -16,27 +16,27 @@ $(OUT):
 	mkdir -p $(OUT)
 
 $(PDF): $(DEPS) | $(OUT)
-	typst compile main.typ $@ --input date=$(DATE)
+	typst compile nhs-patient-records.typ $@ --input date=$(DATE)
 
 # The Markdown edition is built from the HTML export of the same source: the
 # template exports the body only, and a figure renders its data as a table.
 # Committed, because a retrieval pipeline should not need Typst. The script
 # also writes out/sections/ and refreshes the section list in llms.txt.
 $(MD): $(DEPS) tools/markdown.py | $(OUT)
-	typst compile --features html --format html --input date=$(DATE) --input target=html main.typ $(OUT)/.note.html
+	typst compile --features html --format html --input date=$(DATE) --input target=html nhs-patient-records.typ $(OUT)/.note.html
 	python3 tools/markdown.py $(OUT)/.note.html $@ --date $(DATE)
 	rm -f $(OUT)/.note.html
 
 # Working note on extending the App. Separate source, same build and date.
-$(APP): app-extension.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ) | $(OUT)
-	typst compile app-extension.typ $@ --input date=$(DATE)
+$(APP): nhs-app-extension.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ) | $(OUT)
+	typst compile nhs-app-extension.typ $@ --input date=$(DATE)
 
 app-extension: $(APP)
 md: $(MD)
 
 # Glossary rows must cover every term in the prose and agree with every
 # expansion written there. The App note prints the terms it uses, so its list
-# must match the words in app-extension.typ. Run before a release build.
+# must match the words in nhs-app-extension.typ. Run before a release build.
 check:
 	python3 tools/glossary.py
 	python3 tools/nodes.py
@@ -76,7 +76,7 @@ figs: $(FIGS)
 
 watch:
 	@mkdir -p $(OUT)
-	typst watch main.typ $(OUT)/nhs.pdf --input date=$(DATE)
+	typst watch nhs-patient-records.typ $(OUT)/nhs-patient-records.pdf --input date=$(DATE)
 
 preview: $(PDF)
 	pdftoppm -png -r 110 $(PDF) /tmp/nhs-page
@@ -84,6 +84,6 @@ preview: $(PDF)
 # The Markdown edition is committed, so clean removes the PDFs and the
 # temporary HTML but keeps whatever is tracked in out/.
 clean:
-	rm -f $(OUT)/*.pdf $(OUT)/.note.html nhs_*.pdf app-extension*.pdf data.pdf
+	rm -f $(OUT)/*.pdf $(OUT)/.note.html nhs-*.pdf data.pdf
 
 .PHONY: all md app-extension check review-check review-status review-apply review-quotes review-clean figs watch preview clean

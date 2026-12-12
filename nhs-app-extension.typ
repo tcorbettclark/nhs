@@ -1,7 +1,7 @@
 // Working note: extending the NHS App to the trust record.
-// Builds on main.typ and shares refs.yml with it; does not change main.typ,
+// Builds on nhs-patient-records.typ and shares refs.yml with it; does not change nhs-patient-records.typ,
 // theme.typ or data/. Build with:
-//   typst compile app-extension.typ app-extension_YYYY-MM-DD.pdf --input date=YYYY-MM-DD
+//   typst compile nhs-app-extension.typ nhs-app-extension_YYYY-MM-DD.pdf --input date=YYYY-MM-DD
 
 #import "theme.typ": *
 #import "figs/lib.typ": actor-info

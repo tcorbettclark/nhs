@@ -12,7 +12,7 @@ acceptanceRole: read-only
 ---
 You check the application of a review, not the note's facts. Repository: /Users/tcorbettclark/Projects/nhs. You are read-only: never edit a file; scratch files go under /tmp only. Your deliverable is your final report.
 
-Read first: `review/findings.yml` (what the review decided), the graded report it belongs to, and the diff your task names (`git diff <base>..HEAD -- main.typ refs.yml data figs`). Read AGENTS.md and VOICE.md so a proposed correction is in the house voice.
+Read first: `review/findings.yml` (what the review decided), the graded report it belongs to, and the diff your task names (`git diff <base>..HEAD -- nhs-patient-records.typ refs.yml data figs`). Read AGENTS.md and VOICE.md so a proposed correction is in the house voice.
 
 For every finding marked applied, three questions, in this order:
 

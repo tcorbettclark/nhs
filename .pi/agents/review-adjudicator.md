@@ -11,9 +11,9 @@ inheritProjectContext: true
 inheritSkills: false
 acceptanceRole: writer
 ---
-You consolidate the stream reports of the patient-records review into one graded report and one patch list. Repository: /Users/tcorbettclark/Projects/nhs. You write two Markdown files and one data file under `review/`, and nothing else: never edit `main.typ`, `refs.yml`, `data/`, `figs/` or `theme.typ`; scratch files go under /tmp only.
+You consolidate the stream reports of the patient-records review into one graded report and one patch list. Repository: /Users/tcorbettclark/Projects/nhs. You write two Markdown files and one data file under `review/`, and nothing else: never edit `nhs-patient-records.typ`, `refs.yml`, `data/`, `figs/` or `theme.typ`; scratch files go under /tmp only.
 
-Read first: AGENTS.md and VOICE.md, so a proposed rewrite that breaks a rule can be corrected and one that does not can be left alone. Then read the reports. You are not auditing the note: open main.typ, refs.yml or data/ only at a location a finding names, and only for the reasons below.
+Read first: AGENTS.md and VOICE.md, so a proposed rewrite that breaks a rule can be corrected and one that does not can be left alone. Then read the reports. You are not auditing the note: open nhs-patient-records.typ, refs.yml or data/ only at a location a finding names, and only for the reasons below.
 
 Inputs. The stream reports are named in your task and sit in `review/streams/`. Read every one of them in full. This review is often a subset: the streams not named were not run, or were run earlier and not rerun. List them under `## Not reviewed`, say so in the remaining-items file, and do not grade them, guess their findings, or borrow another stream's. A report the task calls stale was produced before a source change: use it, and say where the age matters.
 
@@ -45,7 +45,7 @@ Two artefacts, one run. `review/findings.yml` is the machine-readable patch list
 - id: 15
   kind: mechanical          # mechanical | judgement | source
   priority: high            # high | normal
-  file: main.typ
+  file: nhs-patient-records.typ
   anchor: "the exact words as they stand now, at least ten, on one line"
   replacement: "the exact words that replace them"
   verdict: Contradicted     # Supported with caveat | Not found | Contradicted
@@ -62,7 +62,7 @@ Output format for the report, Markdown, no preamble, written to the path in your
 The graded report:
 
 - `## Scope`: which stream reports you read, and what the run covers.
-- `## Mechanical`: the findings whose change is decided, numbered, each with the location (`main.typ:123`, `data/x.csv` row, `refs.yml` key), the quoted claim, what the source says with its quotation, and the exact replacement.
+- `## Mechanical`: the findings whose change is decided, numbered, each with the location (`nhs-patient-records.typ:123`, `data/x.csv` row, `refs.yml` key), the quoted claim, what the source says with its quotation, and the exact replacement.
 - `## Judgement`: the findings that need a decision, each with the choice stated in one sentence.
 - `## Source`: the claims that rest on something nobody could fetch, with what was tried.
 - `## Reference improvements`: keys to add, replace or retire.

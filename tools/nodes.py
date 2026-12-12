@@ -3,7 +3,7 @@
 
 `data/nodes.csv` is the single source for a node's id, name and class. The
 map in `figs/fig-plumbing.typ` draws exactly those nodes, and every step of
-`= Routine activities` in `main.typ` names them by id.
+`= Routine activities` in `nhs-patient-records.typ` names them by id.
 
 Four things must hold, and this script fails with the reason when one does not:
 
@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NODES = ROOT / "data" / "nodes.csv"
-MAIN = ROOT / "main.typ"
+MAIN = ROOT / "nhs-patient-records.typ"
 FIGURE = ROOT / "figs" / "fig-plumbing.typ"
 
 SECTION = "= Routine activities"
@@ -88,7 +88,7 @@ def main_verbose(verbose: bool) -> int:
     try:
         acts = activities(text)
     except ValueError:
-        print(f"nodes: no `{SECTION}` section in main.typ", file=sys.stderr)
+        print(f"nodes: no `{SECTION}` section in nhs-patient-records.typ", file=sys.stderr)
         return 1
 
     if not acts:

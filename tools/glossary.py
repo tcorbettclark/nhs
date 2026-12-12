@@ -8,7 +8,7 @@ Four tests:
                 glossary, its short form, or a declared alias;
   3. years      a year near a term in the prose does not contradict the
                 glossary pedigree. Off by default; run with --years.
-  4. app        the terms app-extension.typ prints are the terms it uses.
+  4. app        the terms nhs-app-extension.typ prints are the terms it uses.
 
 Exit status 1 on any failure.
 """
@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GLOSSARY = ROOT / "data" / "glossary.csv"
-APP = ROOT / "app-extension.typ"
+APP = ROOT / "nhs-app-extension.typ"
 # The App note sets its glossary from an explicit list, because Typst cannot
 # read the prose it is setting. This test keeps the list and the prose equal.
 APP_TERMS_RE = re.compile(r"#let app-terms = \((.*?)\n\)", re.S)
@@ -59,7 +59,7 @@ def strip_markup(text):
 
 
 def sources():
-    yield ROOT / "main.typ", strip_markup((ROOT / "main.typ").read_text())
+    yield ROOT / "nhs-patient-records.typ", strip_markup((ROOT / "nhs-patient-records.typ").read_text())
     for path in sorted((ROOT / "data").glob("*.csv")):
         if path.name == "glossary.csv":
             continue
@@ -115,7 +115,7 @@ def agreement(gl):
 
 def years(gl):
     notes = []
-    body = " ".join(strip_markup((ROOT / "main.typ").read_text()).split())
+    body = " ".join(strip_markup((ROOT / "nhs-patient-records.typ").read_text()).split())
     for r in gl:
         pedigree_years = set(re.findall(r"\b(?:19|20)\d{2}\b", r["pedigree"]))
         if not pedigree_years:
@@ -158,14 +158,14 @@ def app_used():
 def app(gl):
     listed = app_list()
     if listed is None:
-        return ["app-extension.typ has no #let app-terms list"]
+        return ["nhs-app-extension.typ has no #let app-terms list"]
     known = {r["term"] for r in gl}
     problems = [f"app-terms: {t} has no row in data/glossary.csv"
                 for t in listed if t not in known]
     used = app_used()
-    problems += [f"app-terms: {t} is used in app-extension.typ but not listed"
+    problems += [f"app-terms: {t} is used in nhs-app-extension.typ but not listed"
                  for t in used if t not in listed]
-    problems += [f"app-terms: {t} is listed but used nowhere in app-extension.typ"
+    problems += [f"app-terms: {t} is listed but used nowhere in nhs-app-extension.typ"
                  for t in listed if t not in used]
     return problems
 

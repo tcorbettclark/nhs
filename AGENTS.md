@@ -1,7 +1,7 @@
 # Notes for editing this repository
 
 A research note on patient records in the NHS, written in Typst. The subject is
-factual and cited. Read this before changing `main.typ`, `refs.yml`,
+factual and cited. Read this before changing `nhs-patient-records.typ`, `refs.yml`,
 `data/*.csv` or `theme.typ`.
 
 The prose rules — sentences, paragraphs, sections, headings, words,
@@ -80,8 +80,8 @@ These look like errors; they are not.
 
 ## Repository mechanics
 
-- Build: `make` writes three files to `out/`: `nhs_YYYY-MM-DD.pdf`,
-  `nhs.md` and `app-extension_YYYY-MM-DD.pdf`, the PDFs stamped by the `date`
+- Build: `make` writes three files to `out/`: `nhs-patient-records_YYYY-MM-DD.pdf`,
+  `nhs.md` and `nhs-app-extension_YYYY-MM-DD.pdf`, the PDFs stamped by the `date`
   input. PDFs are gitignored; the Markdown edition is committed. `make md` and
   `make app-extension` build one of them.
 - Machine-readable edition: the Markdown file is the note's HTML export
@@ -119,12 +119,12 @@ These look like errors; they are not.
   an expansion in the text disagrees. The glossary prints the type as a
   two-letter code (Or, Pr, Se, Sy, In, St, Te, La) with a legend above the
   table, and each type section opens with one sentence saying what that type of
-  thing is; the CSV holds the full word. `app-extension.typ` prints the terms
+  thing is; the CSV holds the full word. `nhs-app-extension.typ` prints the terms
   its own text uses, held in its `#let app-terms` tuple and filtered from the
   same rows, with no type column and no grouping by type; `make check` fails
   when that tuple and the file disagree, because Typst cannot read the prose it
   is setting.
-- Figures: `figs/fig-*.typ`, each exporting `fig`, imported by `main.typ` and
+- Figures: `figs/fig-*.typ`, each exporting `fig`, imported by `nhs-patient-records.typ` and
   wrapped in `#figure` with a noun-phrase caption. The lane diagram uses
   `figs/lib.typ`, where a dot marks the end that asks first, an arrowhead in the
   middle marks the direction the data travels, and a dotted line means a link is
@@ -142,7 +142,7 @@ These look like errors; they are not.
 
 ## Before finishing
 
-Run `make check` and `typst compile main.typ`; both must exit clean. Figures are
+Run `make check` and `typst compile nhs-patient-records.typ`; both must exit clean. Figures are
 the one exception to checking with `pdftotext`: render the pages and look at
 them, because a diagram's faults do not appear in the text. Then re-read
 `VOICE.md` once against the new prose.

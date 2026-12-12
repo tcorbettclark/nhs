@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Markdown edition from the HTML export.
 
-`main.typ` renders to HTML with `--input target=html`; the template then sets
+`nhs-patient-records.typ` renders to HTML with `--input target=html`; the template then sets
 the body only, and each figure that is a drawing in the PDF renders its data as
 a table instead. This script turns that HTML into one Markdown file: captions
 become bold paragraphs so a table keeps its caption in Markdown, citation links

@@ -67,8 +67,8 @@ Two phases. The first costs most and can be spread over several sessions; the se
 
 ### A. Streams
 
-0. **Preconditions.** Working tree understood (`git status`), `make check`, `make review-check` and `typst compile main.typ` pass, and the PDF builds. `review-check` fails when a top-level section is in no stream's scope or a stream names a label the note no longer has. `mkdir -p review/streams` so the audit trail has a home. If the note does not build, fix that first; the streams read the source, but the figures stream needs to compile them.
-1. **Baseline.** The parent runs `make check`, `typst compile main.typ /tmp/base.pdf` and notes the page count. Both must exit clean before a review is worth the tokens.
+0. **Preconditions.** Working tree understood (`git status`), `make check`, `make review-check` and `typst compile nhs-patient-records.typ` pass, and the PDF builds. `review-check` fails when a top-level section is in no stream's scope or a stream names a label the note no longer has. `mkdir -p review/streams` so the audit trail has a home. If the note does not build, fix that first; the streams read the source, but the figures stream needs to compile them.
+1. **Baseline.** The parent runs `make check`, `typst compile nhs-patient-records.typ /tmp/base.pdf` and notes the page count. Both must exit clean before a review is worth the tokens.
 2. **Choose the set.** `make review-status` lists each stream as current, stale, failed or missing, and prints the launch calls for the ones that need running. Run them all on a first review, and a subset afterwards (section 5). Run the listed calls in one turn, `async` (the default), one call each. They are independent, so they run together.
 3. **Wait.** The harness wakes the session as each finish. Do not poll, do not sleep, do not call a wait tool for native children. Each stream was told to use best endeavours: two attempts per source, then record what was tried, mark the claim unverified and move on.
 4. **Record what came back.** `make review-status` again. A stream that failed says so and is not silently rerun; a stream that is current is kept. Stop here unless the synthesis is wanted now.
@@ -218,17 +218,17 @@ Quotations are checked character by character, including the source's own punctu
 - **A launch reads the agent definitions the session began with.** After adding or editing a file in `.pi/agents/`, `/reload` first; otherwise the launch resolves the old definition, or fails to find a new one.
 - **A relative `output:` never lands in the repository.** It is resolved against the session's `subagent-artifacts` directory, so `output: "review/streams/app.md"` writes to `~/.pi/agent/sessions/.../subagent-artifacts/outputs/<run>/review/streams/app.md` and the review trail stays empty. Give an absolute path.
 - **Only one file can be bound as `output:`.** The launcher writes that file and says so in the child's task. A second deliverable, such as the remaining-items list, needs its path in the task text, and the child needs the `write` tool to produce it.
-- **Section names drift.** A stream's scope is written in headings, so a rename in `main.typ` silently empties a stream. Before a run, check every heading named in an agent file still exists, and that every top-level section is claimed by exactly one stream. The setup check found `Outages and ransomware attacks` claimed by none and two scopes naming headings that had been renamed.
+- **Section names drift.** A stream's scope is written in headings, so a rename in `nhs-patient-records.typ` silently empties a stream. Before a run, check every heading named in an agent file still exists, and that every top-level section is claimed by exactly one stream. The setup check found `Outages and ransomware attacks` claimed by none and two scopes naming headings that had been renamed.
 - **The repository `AGENTS.md` is inherited**, so the streams already know the house rules. Do not paste them into the task as well.
 - **A stream that chases one host can run three times as long as the rest.** Nations spent 29 minutes on blocked downloads while the others finished in 10. Every stream now carries a best-endeavours instruction: two attempts per source, then record what was tried, mark the claim unverified and move on. A report that says what it could not check is worth more than a complete one that arrives last.
 - **Editing an agent file mid-run changes nothing for the run in flight**, and the report written afterwards still looks current. Freeze the definitions for the duration; if one must change, rerun that stream rather than marking it stale afterwards.
-- **Line numbers rot within a commit.** Reports that cite `main.typ:123` are unusable after the first batch of fixes. The patch list's verbatim anchor is what survives: it either matches once, or the finding is stale.
+- **Line numbers rot within a commit.** Reports that cite `nhs-patient-records.typ:123` are unusable after the first batch of fixes. The patch list's verbatim anchor is what survives: it either matches once, or the finding is stale.
 - **The citation style prints no date for a `type: Web` entry.** Dates on those keys are maintenance metadata, not text. Retable an entry as `Article` or `Report` when its date should show.
 
 ## 9. Definition of done
 
 - [ ] `make check` exits clean.
-- [ ] `typst compile main.typ` exits clean and the PDF builds.
+- [ ] `typst compile nhs-patient-records.typ` exits clean and the PDF builds.
 - [ ] Every stream in the run has a non-empty report in `review/streams/`, and every stream left out is named in the report's `## Not reviewed`.
 - [ ] Every Critical finding has been checked against its source by the parent.
 - [ ] Figures were rendered and looked at.

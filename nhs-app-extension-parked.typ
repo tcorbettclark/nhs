@@ -1,7 +1,7 @@
-// Parked sections from app-extension.typ.
+// Parked sections from nhs-app-extension.typ.
 // Set aside when the note was split: not built by the Makefile and not part of
 // the note. Kept so that the material can be brought back or reused. Build:
-//   typst compile app-extension-parked.typ app-extension-parked.pdf --input date=YYYY-MM-DD
+//   typst compile nhs-app-extension-parked.typ nhs-app-extension-parked.pdf --input date=YYYY-MM-DD
 
 #import "theme.typ": *
 

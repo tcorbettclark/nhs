@@ -6,7 +6,7 @@ Reads `review/findings.yml`, which the adjudicator writes beside its report:
   - id: 15
     kind: mechanical          # mechanical | judgement | source
     priority: high            # high | normal, for ordering only
-    file: main.typ
+    file: nhs-patient-records.typ
     anchor: "It was dismantled in 2011 having cost £9.8"
     replacement: "It was dismantled in 2011, with a forecast cost of £9.8"
     verdict: Contradicted
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FINDINGS = ROOT / "review" / "findings.yml"
-CHECKS = [["make", "check"], ["make", "review-check"], ["typst", "compile", "main.typ", "/tmp/review-apply.pdf"]]
+CHECKS = [["make", "check"], ["make", "review-check"], ["typst", "compile", "nhs-patient-records.typ", "/tmp/review-apply.pdf"]]
 
 
 def load():

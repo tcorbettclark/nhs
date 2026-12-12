@@ -2,7 +2,7 @@
 #import "figs/lib.typ": ladder
 
 // Formatting for the NHS patient-record research note.
-// Content lives in main.typ; bibliography in refs.yml; large tables in data/.
+// Content lives in nhs-patient-records.typ; bibliography in refs.yml; large tables in data/.
 
 // Serif body, sans headings. The contrast separates the navigation layer
 // from the reading layer and makes sections easier to scan.

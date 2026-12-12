@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STREAMS = ROOT / "review" / "streams"
 AGENTS = ROOT / ".pi" / "agents"
-SOURCE = ["main.typ", "refs.yml", "theme.typ", "VOICE.md", "AGENTS.md"]
+SOURCE = ["nhs-patient-records.typ", "refs.yml", "theme.typ", "VOICE.md", "AGENTS.md"]
 SOURCE_GLOBS = ["data/*.csv", "figs/*.typ"]
 FAILURE = "Subagent run failed"
 
