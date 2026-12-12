@@ -1,0 +1,7 @@
+Aspect,Core SCR,SCR with additional information,Shared care record
+Assembled from,GP record only,"GP record, plus entries other organisations send to the practice",The organisations in the area that take part
+Where the copy sits,"Spine, national","Spine, national",A regional platform
+Breadth,"Demographics, repeat medication, allergies and adverse reactions","Adds history, immunisations, care plans, anticipatory care, test results, specialist care","Address, medications, allergies, test results, care plans, appointments, discharge letters"
+Who reads it,Clinicians away from the usual practice,Clinicians away from the usual practice,"Clinicians in the area, for direct care"
+Patient access,None,None,None
+Coverage,National,National,Region by region

@@ -360,6 +360,24 @@ nhsengland-sharedcare:
   title: "Shared care records — development and delivery"
   url: "https://www.england.nhs.uk/digitaltechnology/connecteddigitalsystems/shared-care-records-development-and-delivery/"
 
+nhse-shared-care-records:
+  type: Web
+  author: "NHS England"
+  title: "Shared care records"
+  url: "https://www.england.nhs.uk/digitaltechnology/connecteddigitalsystems/shared-care-records/"
+
+nhse-scr-long-read:
+  type: Web
+  author: "NHS England"
+  title: "Summary care records"
+  url: "https://www.england.nhs.uk/long-read/summary-care-records/"
+  date: 2023-04-19
+
+nhse-icb:
+  type: Web
+  author: "NHS England"
+  title: "What is integrated care?"
+  url: "https://www.england.nhs.uk/integratedcare/what-is-integrated-care/"
 
 gp2gp:
   type: Web

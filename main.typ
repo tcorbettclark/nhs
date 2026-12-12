@@ -81,13 +81,36 @@ Record (SCR). Each is described in @sec-plumbing, with the direction its data tr
 holds a copy.
 
 == Shared care records
-"Responsibility for delivering shared care records sits with local
-Integrated Care Boards", and unlike the SCR, which is "created from GP
-medical records only", a shared care record "brings together data from
-the various sources involved in an individual's care".
-#cite(<nhsengland-sharedcare>) But the Department of Health and Social Care's fact sheet says that "they
-only work at a regional level and do not connect nationally, and they do
-not give patients direct access to their own information".
+A shared care record joins the records that the organisations in one area hold
+about a person and shows them together. NHS England calls it "a safe and
+secure way of bringing all your separate records from different health and
+care organisations together digitally in one place".
+#cite(<nhse-shared-care-records>) Only authorised users reach it, "for direct
+care purposes only". #cite(<nhse-shared-care-records>)
+
+Responsibility for delivery sits with local Integrated Care Boards (ICB),
+and each one is built "in response to the health and care needs of the local
+area, existing systems and future planning". #cite(<nhsengland-sharedcare>) The
+reach therefore varies: "some of their shared care records are available to
+neighbouring ICBs, while others are only supported within their own ICB".
+#cite(<nhsengland-sharedcare>) The platforms include Graphnet, Interweave,
+Orion, InterSystems, Plexus, and Bettercare. #cite(<nrl-roadmap>)
+
+NHS England lists what a shared care record may hold: address and contact
+numbers, prescribed medications, allergies, test results, care plans,
+outpatient appointments, inpatient stays, discharge letters, personal
+preferences, and clinical contacts. #cite(<nhse-shared-care-records>) A summary
+care record holds less. It is "created from GP medical records only"
+#cite(<nhsengland-sharedcare>, <nhse-scr-long-read>)
+
+#datatable("data/records-compared.csv", (20%, 26%, 26%, 28%),
+  caption: [Source, breadth, and access of the summary care record and the
+  shared care record.
+  #cite(<scr-service>, <nhse-scr-long-read>, <nhse-shared-care-records>, <spr-factsheet>)])
+
+The Department of Health and Social Care's fact sheet says that shared
+care records "only work at a regional level and do not connect nationally, and
+they do not give patients direct access to their own information".
 #cite(<spr-factsheet>)
 
 == Instances
@@ -351,6 +374,16 @@ Three national services hold copies of parts of it.
 - #emph[Direction]: push in, pull out.
 - #emph[Copy]: yes: a summary of GP data held nationally by NHS England,
   which decides its controller status case by case (@sec-controllers). #cite(<scr-service>, <scr-viewing>, <nhsengland-online-access>)
+
+NHS England names two tiers of summary care record. The core SCR holds name,
+address, date of birth, NHS number, current repeat medication, and allergies
+and adverse reactions, with discontinued repeat medication from the last six
+months and acute medication from the last twelve. The additional information
+adds significant medical history, immunisations, care plans, anticipatory and
+end-of-life care, reasonable adjustments, test results, and specialist care
+such as maternity or mental health; some of it originates outside the practice
+and reaches the SCR the same way as any other entry, by the practice recording
+it. #cite(<nhse-scr-long-read>)
 
 The dispense record appears with the transfer mechanisms in @sec-pipes.
 

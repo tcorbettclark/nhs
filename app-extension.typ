@@ -647,7 +647,8 @@ copy adds one store behind it.
   "111", "DAPB4020", "EMIS", "EMIS Web", "EPR", "EPS", "e-RS", "FDP",
   "FHIR", "GP Connect", "IM1", "ITK3", "Medicus", "MESH", "NCRS",
   "NHS App", "NHS login", "NRL", "PCA", "PDS", "PHR",
-  "Records Management Code of Practice", "SCR", "Spine", "SPR", "SystmOne",
+  "Records Management Code of Practice", "SCR", "Shared care record", "Spine",
+  "SPR", "SystmOne",
   "UK Core FHIR R4", "Wayfinder",
 )
 #gloss-table(
