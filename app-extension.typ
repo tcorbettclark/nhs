@@ -217,8 +217,9 @@ explicit retention rule. The pointer and the fetch are in @fig-opt-a.
 
 A trust that publishes today exposes a URL behind the SSP, and each endpoint
 needs onboarding and configuration. #cite(<nrl-retrieval>, <nrl-roadmap>) The
-App would authenticate the patient through NHS login, and the trust would
-authorise the request and confirm that the NHS number belongs to its record.
+App would authenticate the patient through NHS login. The trust would
+authorise the request under its own rule, and its endpoint would return the
+document only where the NHS number belongs to its record.
 #cite(<nhsapp-tech-spec>) A new endpoint would use FHIR R4, which UK Core
 FHIR R4 mandates for exchange. #cite(<standards-ukcore>, <dapb4020>) The NRL
 query would stay on the NRL's FHIR STU3 pointer model.
@@ -231,9 +232,9 @@ The App would render the content; no structured data is required.
 Each trust must expose a patient-facing document endpoint, publish the
 document, and redact it. The NRL only points; it does not supply the content.
 A trust that does not publish would not be reached by this route. The live
-examples are plans a clinician writes for other clinicians, not the clinic
-letters and discharge summaries a patient asks for; a discharge summary
-reaches a practice over MESH today (@sec-approach-b).
+examples are plans a clinician writes for other clinicians, not the letters,
+reports, and entries a patient asks for; a discharge summary reaches a
+practice over MESH today (@sec-approach-b).
 #cite(<nrl-service>, <toc-discharge-standard>)
 
 To implement this approach:
@@ -247,8 +248,9 @@ To implement this approach:
 - Each trust's endpoint must be onboarded and configured in the NRL and
   the SSP before the App can reach it. #cite(<nrl-retrieval>, <nrl-roadmap>)
 - Each trust must decide what the patient may see, and redact the rest. The
-  live NRL documents are care plans, so a clinic letter is a new publication
-  for most trusts. #cite(<nrl-service>, <nrl-roadmap>)
+  live NRL documents are care plans, so the letters, reports, and entries the
+  scope asks for would be new publications for most trusts.
+  #cite(<nrl-service>, <nrl-roadmap>)
 - The App must read the NRL by NHS number, take the pointer, and fetch the
   document through the SSP. It keeps no copy, and a cache needs a retention rule.
   #cite(<nrl-retrieval>)
