@@ -82,11 +82,14 @@ The approaches explored below are based on the following assumptions:
 - Optional notification to the patient when new data appears in their record.
 - No merging of GP and hospital records, and no matching of entries across them.
 - England only.
+- The NRL, the PCA, and MESH continue to run under whichever body inherits NHS England's functions.
 - Images, social care, and private care are out of scope.
 
 == Criteria for an approach
 The ideal approach will be practical and uncomplicated, and able to be implemented relatively quickly using existing systems and providers.
 It should not increase the complexity of an already overly complicated landscape; nor should it hinder or conflict with any existing major initiatives.
+
+The summary compares the approaches on what each puts in the App, what it keeps, and who decides what the patient sees.
 
 = The App today <sec-app-today>
 The App is mostly a reader. It holds a small set of patient-supplied data
@@ -380,7 +383,7 @@ The filed copy is part of the GP record. The record moves with the patient
 when they change practice, so the copy travels with it, except where both
 practices use SystmOne. #cite(<gp2gp>, <nhsengland-gp2gp-contract>) MESH can
 also deliver a second copy of each message to another mailbox under a
-carbon-copy rule, so a national store can be fed from the same send.
+carbon-copy rule, so a national document store can be fed from the same send.
 
 This approach would meet the objective for displayable documents where the
 practice already receives and files them. It would not be a direct route to
