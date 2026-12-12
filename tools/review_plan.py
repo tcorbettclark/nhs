@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLANS = ROOT / ".pi" / "review"
+PLANS = ROOT / ".pi" / "plans"
 DEFAULT = "nhs-patient-records"
 
 
