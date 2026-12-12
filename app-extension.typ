@@ -308,7 +308,7 @@ the patient's copy: an end user prints it and hands it to the patient or
 their carer. #cite(<toc-discharge-spec>) NHS England expected both major
 suppliers of GP foundation systems to have enabled a FHIR receive capability
 in about 99% of practices in England by the end of 2021/22.
-#cite(<toc-discharge-implementation-guidance>)
+#cite(<toc-discharge-implementation-guidance>) No later figure was found.
 
 Today the App reads the GP record, and it shows the document only after the
 practice has filed it. The App lists it under Your documents, the GP list,
@@ -344,7 +344,9 @@ hand. #cite(<nhsapp-document-uploads>)
 
 The practice also decides what the patient sees. It uploads documents to
 the record, chooses the date from which patients can view them, and can hide
-a document or block access for a patient at risk of harm.
+a document or block access for a patient at risk of harm. Since November 2023
+it must give access to new entries as they are added; the discretion is over
+the historic record and over a document that would put the patient at risk.
 #cite(<nhsapp-document-uploads>, <gp-records-app>) The file must be one the
 App renders: a PDF, a Word document, a text file, or an image. SystmOne takes
 files under 2MB and EMIS Web under 4MB, and a file outside the list returns
