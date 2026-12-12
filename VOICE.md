@@ -48,8 +48,9 @@ actor and a number.
     ("Here is...", "In today's landscape...", "This document answers the
     following questions, in order"), no rhetorical question as a transition,
     no "Honestly," and no "To be clear,". No closing "In summary,"
-    "Ultimately," or "Moving forward,". The one exception is the About list on
-    the title page, which is a contents list and needs its lead-in.
+    "Ultimately," or "Moving forward,". Those bans are for an opener that
+    stands where a claim belongs. A list lead-in is not one: rule 30 requires
+    it, and it may say what the list holds and where it sits.
 13. Put the reason beside the mechanism it explains, in the same sentence or
     the next one.
 14. Name the exclusion, the limit or the cost in the same sentence as the
@@ -109,7 +110,8 @@ actor and a number.
 
 ## The list and the table
 
-30. Introduce a list with a sentence that ends in a colon; bullet parallel
-    items, and number a sequence.
+30. Introduce a list with a sentence that ends in a colon; the sentence names
+    the items and may place them, as navigation and not as summary; bullet
+    parallel items, and number a sequence.
 31. A table caption is a noun phrase with no colon: "Location and retention of
     GP records."

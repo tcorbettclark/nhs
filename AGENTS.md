@@ -38,8 +38,7 @@ These look like errors; they are not.
   label is 14pt bold sans, centred, and is a block rather than a heading, so it
   never reaches the contents. The parameter name and the label text are the
   same word; rename both or neither. About may refer to the document itself: it
-  is a contents list, which is why it carries the lead-in that Rule 12 of
-  `VOICE.md` allows and nothing else does.
+  is a list, and it carries the lead-in that rule 30 of `VOICE.md` requires.
 - Table captions are passed to `#datatable` as a noun phrase; `VOICE.md` gives
   the form.
 - System descriptions use a five-field pattern (*Stores*, *Accepts*, *Serves*,
