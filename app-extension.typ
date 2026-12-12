@@ -33,10 +33,11 @@
   date: stamp.display("[day padding:none] [month repr:long] [year]"),
   contents-on-cover: true,
   about: [
-    #block(above: 0pt, below: 0.8em, width: 100%)[
+    #block(above: 0pt, below: 0.9em, width: 100%)[
       #align(center)[
-        #set text(font: sans, size: 13pt, weight: "bold")
-        Contents
+        #set text(font: sans, size: 14pt, weight: "bold")
+        About
+        #v(1em)
       ]
     ]
     #outline(depth: 3, title: none)
@@ -138,7 +139,7 @@ the holder. It carries no structured record. It is intended to be used by clinic
 A patient-facing query needs a policy and information-governance change.
 #cite(<nrl-service>, <nhsapp-documents>)
 
-= Possible approaches <sec-options>
+= Possible approaches
 
 To explore the edges and consequences, four different approaches are described below.
 
@@ -148,7 +149,7 @@ To explore the edges and consequences, four different approaches are described b
     ([A. The NRL and a trust endpoint], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [The trust must publish and redact each document]),
     ([B. A copy in the GP record, over MESH], [The GP record], [A document sent to the practice over MESH], [The GP record], [The practice must collect and file; new document types need a standard]),
     ([C. The PCA and a shared care record], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [A regional shared care record, where present], [Coverage follows the platforms; a patient-facing rule at each trust]),
-    ([D. A national copy], [The SPR or a national store], [A feed or a shared record], [A national copy], [Retention, controller status, staleness, cost, duplication]),
+    ([D. A national copy], [The Single Patient Record (SPR) or a national store], [A feed or a shared record], [A national copy], [Retention, controller status, staleness, cost, duplication]),
   ),
   (18%, 21%, 26%, 17%, 18%),
   caption: [Possible approaches to extending the App.],
@@ -198,22 +199,26 @@ pay for it. #cite(<techregister-pkb>, <pkb-1in6>, <epr-list-6b>) The platform
 holds the copy, so the patient's rights, retention, and correction attach to
 that copy as well as to the trust's record. #cite(<nhsdigital-controllers>)
 
-The NRL roadmap refers to "Support healthcare worker and patient access authentication modes" and "Onboard the NHS App as a consumer" as future work, and it plans to embed retrieval in the NRL "so that separate onboarding and endpoint configuration is not required". #cite(<nrl-roadmap>)
+NHS England Digital's NRL roadmap lists "Support healthcare worker and patient
+access authentication modes" and "Onboard the NHS App as a consumer" as future
+work. It plans to embed retrieval in the NRL "so that separate onboarding and
+endpoint configuration is not required". #cite(<nrl-roadmap>)
 
 Under this approach, the trust would publish a patient-visible document to an
 endpoint of its own: a `DocumentReference` for the pointer and a `Binary`
 for the content. The `Binary` is a generic container for the document's
-bytes, and the `DocumentReference` carries the metadata. #cite(<fhir-binary>) The trust would register the pointer in the NRL. The App
-would query the NRL with the patient's NHS number, receive the pointer, and
-fetch the content from the trust's endpoint. The trust would remain the
-holder and the controller. The App would keep no copy; a short-lived cache,
-if used, would need an explicit retention rule. The pointer and the fetch are in
-@fig-opt-a.
+bytes, and the `DocumentReference` carries the metadata. #cite(<fhir-binary>)
+The trust would register the pointer in the NRL. The App would query the NRL
+with the patient's NHS number, receive the pointer, and fetch the content from
+the trust's endpoint. The trust would remain the holder and the controller.
+The App would keep no copy; a short-lived cache, if used, would need an
+explicit retention rule. The pointer and the fetch are in @fig-opt-a.
 #figure(fig-opt-a, caption: [The NRL pointer and the document fetch.]) <fig-opt-a>
 
-A trust that publishes today exposes a URL behind the SSP, and each endpoint needs onboarding and configuration. #cite(<nrl-retrieval>, <nrl-roadmap>) The App would
-authenticate the patient through NHS login, and the trust would authorise the
-request and confirm that the NHS number belongs to its record.
+A trust that publishes today exposes a URL behind the SSP, and each endpoint
+needs onboarding and configuration. #cite(<nrl-retrieval>, <nrl-roadmap>) The
+App would authenticate the patient through NHS login, and the trust would
+authorise the request and confirm that the NHS number belongs to its record.
 #cite(<nhsapp-tech-spec>) A new endpoint would use FHIR R4, which UK Core
 FHIR R4 mandates for exchange. #cite(<standards-ukcore>, <dapb4020>) The NRL
 query would stay on the NRL's FHIR STU3 pointer model.
@@ -265,7 +270,8 @@ as the intended recipient, and a redirect rule sends it somewhere else
 instead. #cite(<mesh-service>) MESH serves organisations and has no
 patient-facing endpoint. #cite(<mesh-service>)
 
-The existing route is for the Transfer of Care acute inpatient discharge. #cite(<toc-discharge-standard>) The trust sends the discharge
+The existing route is for the Transfer of Care acute inpatient discharge.
+#cite(<toc-discharge-standard>) The trust sends the discharge
 summary to the patient's registered practice, and the practice files it in
 the record. #cite(<toc-discharge-spec>) The message follows the
 Interoperability Toolkit 3 (ITK3) message distribution specification: a FHIR
@@ -370,9 +376,14 @@ To implement this approach:
   renders a PDF or an image. #cite(<im1-standards>, <nhsapp-tech-spec>)
 
 == Approach C: The PCA, then a shared care record or the EPR <sec-approach-c>
-The App already reads hospital appointments, referrals, and documents from a
-national aggregator. The Patient Care Aggregator (PCA) holds record locators,
-which identify the booking system that holds a patient's data. It passes through appointments, referrals, documents, and questionnaires without keeping them. NHS England Digital restricts the API to the App: "the patient-facing Patient Care Aggregator API can only be used by our own NHS App". #cite(<pca-how>, <wayfinder-spec>)
+The App already reads hospital appointments, referrals, and document flags
+from a national aggregator. The Patient Care Aggregator (PCA) holds record
+locators, which identify the booking system that holds a patient's data. It
+returns a summary of referrals and bookings and a flag where a document or
+questionnaire needs action; the detail stays in the booking system. NHS
+England Digital restricts the API to the App: "the patient-facing Patient Care
+Aggregator API can only be used by our own NHS App".
+#cite(<pca-how>, <wayfinder-spec>)
 
 A regional shared care record joins providers within a region for clinicians,
 and holds a copy of data from several of them #cite(<nhsengland-sharedcare>). Six
@@ -405,19 +416,25 @@ holds a locator for each booking system. If the trust takes part in a
 shared care record then the PCA would read that copy. This route is shown in @fig-opt-c.
 #figure(fig-opt-c, caption: [The route through a regional shared care record.]) <fig-opt-c>
 
-No service would be added. The data would be assembled for the request and not kept: the Wayfinder specification records each flow as stored, cached, or transient, and the PCA's patient-facing flows as transient. #cite(<wayfinder-spec>)
+No service would be added. The data would be assembled for the request and
+not kept: the Wayfinder specification records each flow as stored, cached, or
+transient, and the PCA's patient-facing flows as transient.
+#cite(<wayfinder-spec>)
 
 The record from a trust would carry FHIR R4 with UK Core profiles, which
 DAPB4020 mandates for exchange. #cite(<standards-ukcore>, <dapb4020>)
 
 Coverage would depend on the region. A trust that takes part in a regional
 shared care record would have a copy of its data in that record, and the PCA
-would read it there.
-If a trust does not take part then the PCA could fetch directly from the EPR. A shared care record serves clinicians today, so the trust's rules would determine what the App may show. This direct route is shown in @fig-opt-c-direct.
+would read it there. A shared care record serves clinicians today, so the
+trust's rules would determine what the App may show. If a trust does not take
+part then the PCA could fetch directly from the EPR. This direct route is
+shown in @fig-opt-c-direct.
 #figure(fig-opt-c-direct, caption: [The direct route to a trust in no shared care record.]) <fig-opt-c-direct>
 
-The SPR initiative will be built on existing EPRs and shared care records, delivered
-through contracts with multiple suppliers. #cite(<spr-factsheet>) Hence this approach lines up with the SPR approach.
+The SPR initiative will be built on existing EPRs and shared care records,
+delivered through contracts with multiple suppliers. #cite(<spr-factsheet>)
+This approach is consistent with SPR plans.
 
 The approach would need no new national service, no store, and no interface
 at any trust that takes part in a regional shared care record.
@@ -436,7 +453,8 @@ To implement this approach:
 - Each trust must decide what the patient may see, and the shared care record
   must apply that rule. A shared care record serves clinicians today, so no
   patient-facing rule exists. #cite(<nhsengland-sharedcare>)
-- The App must show the additional data/document types, with the source organisation and the date on each item.
+- The App must show the record items the PCA returns, with the source
+  organisation and the date on each item. #cite(<pca-how>, <nhsapp-documents>)
 
 == Approach D: A national copy <sec-approach-d>
 A national copy of part of the GP record already runs. The SCR is uploaded
@@ -506,12 +524,13 @@ To implement this approach:
   deletion route that reaches the source; the source record has a rule already
   in the Records Management Code of Practice.
   #cite(<records-retention>, <ico-individual-rights>)
-- The App must interface securely with the new national copy, and show the documents/record with the source organisation and the date on each item.
+- The App must read the national copy over a patient-authenticated API, and
+  show each item with its source organisation and the date.
 
-= Summary <sec-discussion>
+= Summary <sec-summary>
 
-The table below summarises the approaches against the scope described in @sec-scope: the first two lines ask what the patient sees, the next three on what terms it reaches
-them, and the last two how far it reaches and what it adds.
+The first two rows ask what the patient sees; the next three, on what terms
+it reaches them; the last two, how far it reaches and what it adds.
 
 #wtable(
   ([Criterion], [A. NRL], [B. MESH], [C. PCA], [D. Copy]),
@@ -520,7 +539,7 @@ them, and the last two how far it reaches and what it adds.
     ([Provenance and timestamp], [In the NRL pointer], [The practice's filing, not the trust's], [Shown with each item], [Per item, with the last refresh]),
     ([Controlled access and release], [The trust publishes what it chooses], [The practice decides what the patient sees], [The trust's patient-facing rule], [The trust's rule, applied by the copy]),
     ([A copy, or the source], [The source; no copy], [A copy in the GP record], [A copy in the shared care record, or the source], [A national copy]),
-    ([Notification of new material], [Not explored], [Not explored], [The PCA already pushes notifications], [Not explored]),
+    ([Notification of new material], [Not explored], [Not explored], [Partly], [Not explored]),
     ([Every trust type, acute first], [Trusts that publish], [Documents that reach a practice], [Trusts behind a platform, or direct], [Trusts that feed the copy]),
     ([New services], [None], [None], [None], [A national store]),
   ),
@@ -529,7 +548,6 @@ them, and the last two how far it reaches and what it adds.
 )
 
 = Q&A <sec-qa>
-Some questions which came up during the creation of this report are answered below.
 
 #wtable(
   ([Question], [Answer]),
@@ -551,7 +569,6 @@ Some questions which came up during the creation of this report are answered bel
   (24%, 76%),
   caption: [Answers to likely questions.],
 )
-
 
 = Glossary <sec-glossary>
 
