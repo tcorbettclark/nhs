@@ -6,7 +6,7 @@ OUT  := out
 
 PDF := $(OUT)/nhs_$(DATE).pdf
 MD  := $(OUT)/nhs.md
-APP := $(OUT)/app-extension.pdf
+APP := $(OUT)/app-extension_$(DATE).pdf
 
 DEPS := main.typ theme.typ refs.yml $(wildcard data/*.csv) $(wildcard figs/*.typ)
 
@@ -84,6 +84,6 @@ preview: $(PDF)
 # The Markdown edition is committed, so clean removes the PDFs and the
 # temporary HTML but keeps whatever is tracked in out/.
 clean:
-	rm -f $(OUT)/*.pdf $(OUT)/.note.html nhs_*.pdf app-extension.pdf data.pdf
+	rm -f $(OUT)/*.pdf $(OUT)/.note.html nhs_*.pdf app-extension*.pdf data.pdf
 
 .PHONY: all md app-extension check review-check review-status review-apply review-quotes review-clean figs watch preview clean

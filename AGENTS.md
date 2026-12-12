@@ -81,8 +81,8 @@ These look like errors; they are not.
 ## Repository mechanics
 
 - Build: `make` writes three files to `out/`: `nhs_YYYY-MM-DD.pdf`,
-  `nhs.md` and `app-extension.pdf`, the PDFs stamped by the `date` input. PDFs
-  are gitignored; the Markdown edition is committed. `make md` and
+  `nhs.md` and `app-extension_YYYY-MM-DD.pdf`, the PDFs stamped by the `date`
+  input. PDFs are gitignored; the Markdown edition is committed. `make md` and
   `make app-extension` build one of them.
 - Machine-readable edition: the Markdown file is the note's HTML export
   (`--input target=html`) converted by `tools/markdown.py`. It is committed

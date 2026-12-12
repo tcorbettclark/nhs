@@ -1,7 +1,7 @@
 // Working note: extending the NHS App to the trust record.
 // Builds on main.typ and shares refs.yml with it; does not change main.typ,
 // theme.typ or data/. Build with:
-//   typst compile app-extension.typ app-extension.pdf --input date=YYYY-MM-DD
+//   typst compile app-extension.typ app-extension_YYYY-MM-DD.pdf --input date=YYYY-MM-DD
 
 #import "theme.typ": *
 #import "figs/fig-opt-a.typ": fig as fig-opt-a
@@ -43,7 +43,7 @@
     ]
     #outline(depth: 3, title: none)
   ],
-  description: "Working note on extending the NHS App to hospital records: four approaches, the routes each depends on, and how far each meets the scope.",
+  description: "Working note on extending the NHS App to hospital records: the approaches, the routes each depends on, and how far each meets the scope.",
   keywords: ("NHS", "patient records", "hospital records", "NHS App", "interoperability"),
 )
 
