@@ -365,9 +365,10 @@ data is required. The route is shown in @fig-opt-b.
   caption: [The MESH route to the practice and the App.]) <fig-opt-b>
 
 This would be an indirect route. The end result would be patient record data
-in the App, but it would arrive through the GP system. The trust would remain
-the holder of the source and the controller; the practice would hold a filed
-copy; the App would read the GP record.
+in the App, but it would arrive through the GP system. The trust remains the
+controller of its record; the practice becomes the controller of the copy
+filed in the GP record, and the trust's release rule no longer applies to that
+copy. The App would read the GP record.
 
 The route would reuse a mechanism already in place for discharge. It would
 not need a new patient-facing trust API or a national store, and it would ask
@@ -487,7 +488,8 @@ at any trust that takes part in a regional shared care record.
 To implement this approach:
 
 - The PCA must hold a locator for the trust, or for the regional shared care
-  record that holds its data, in the same way as it holds one for each booking system.
+  record that holds its data, in the same way as it holds one for each booking
+  system, and it must return the record rather than a booking summary.
   #cite(<pca-how>, <wayfinder-spec>)
 - Each regional shared care record must return a patient's record to the PCA,
   in FHIR R4 with UK Core. #cite(<nhsengland-sharedcare>, <standards-ukcore>,
