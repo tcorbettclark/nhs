@@ -143,7 +143,7 @@ into five kinds:
 #wtable(
   ([Kind], [Example], [Carries], [Patient-facing today]),
   (
-    ([Pointer], [The National Record Locator (NRL)], [A document pointer; the content stays at the trust], [Clinician today; the App's route is not stated]),
+    ([Pointer], [The National Record Locator (NRL)], [A document pointer; the content stays at the trust], [Clinician today; the roadmap plans the App as a consumer]),
     ([Aggregator], [The PCA and e-RS], [Appointments, referrals, and document flags], [Yes]),
     ([Push], [Transfer of Care over the Message Exchange for Social Care and Health (MESH)], [The discharge summary to the practice], [Indirect]),
     ([Portal], [A trust patient portal], [The letters and questionnaires the trust publishes], [Yes: in the App, or by link-out]),
@@ -286,7 +286,7 @@ MESH moves 30 to 60 million messages across about 22,000 active mailboxes.
 #cite(<mesh-service>)
 
 A message carries a workflow ID, which tells the recipient what kind of
-message it is, and MESH applies routing rules which have been configured the service team: a carbon-copy rule sends the message to another mailbox as well
+message it is, and MESH applies routing rules which have been configured by the service team: a carbon-copy rule sends the message to another mailbox as well
 as the intended recipient, and a redirect rule sends it somewhere else
 instead. #cite(<mesh-service>) MESH serves organisations and has no
 patient-facing endpoint. #cite(<mesh-service>)
@@ -609,7 +609,7 @@ To implement this approach:
     ([Is openEHR relevant?], [openEHR is a clinical data model and repository. Some NHS organisations and vendors use it in London and Wales. FHIR is the exchange standard, UK Core FHIR R4 is mandated by DAPB4020, and openEHR is not a mandated national standard. #cite(<interopen-fhir-openehr>, <fhi-interop-pathways>, <standards-ukcore>, <dapb4020>)]),
     ([Why not an API on NCRS?], [NCRS holds the chargeable status and nothing else of its own; everything else it shows comes from another service. It is clinician-facing, has no patient route and holds no copy of the trust EPR. #cite(<ncrs-service>)]),
     ([Why not read the SCR?], [The SCR is a GP summary for direct care, held as a national copy. It has no patient route and holds no trust record. #cite(<scr-service>)]),
-    ([Why not use the NRL alone?], [The NRL indexes document pointers by NHS number. It carries no structured record, and the research note describes its asker as a clinician. A patient-facing query needs a policy change as well as an App screen. #cite(<nrl-service>, <nhsapp-documents>)]),
+    ([Why not use the NRL alone?], [The NRL indexes document pointers by NHS number. It carries no structured record, and it is built for clinicians. A patient-facing query needs a policy change as well as an App screen. #cite(<nrl-service>, <nhsapp-documents>)]),
     ([Why not use a trust portal?], [A portal route is a weblink, or a page the App frames and signs the patient in to. It leaves the patient with a list of portals, each with its own design and access rules, and the App cannot aggregate, search or measure across them. The record stays in the portal. #cite(<nhsapp-tech-spec>, <nhsapp-documents>)]),
     ([Why not use a shared care record?], [A shared care record joins providers within a region for clinicians. It is regional, its coverage is incomplete, and it has no national patient route. Approach C reads it through the PCA, not as the App's route, so the limit stays: a trust that joins no shared care record needs another route. #cite(<nhsengland-sharedcare>, <spr-factsheet>)]),
     ([Should the App hold the record?], [The App holds messages and session state. A clinical record in the App would make its operator the controller of that record, with retention, correction, and liability duties that attach to a record it does not hold today. The copy is a separate store with its own controller analysis.]),
