@@ -534,9 +534,6 @@ To implement this approach:
 
 = Summary <sec-summary>
 
-The first two rows ask what the patient sees; the next three, on what terms
-it reaches them; the last two, how far it reaches and what it adds.
-
 #wtable(
   ([Criterion], [A. NRL], [B. MESH], [C. PCA], [D. Copy]),
   (
