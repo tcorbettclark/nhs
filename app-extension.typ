@@ -169,8 +169,10 @@ the consumer fetches the content from that URL through the Spine Secure
 Proxy (SSP). #cite(<nrl-retrieval>, <nrl-service>) The live retrieval format
 is an unstructured document, a PDF or text with its MIME type; the
 structured formats, an allergy list, an observation list and a vaccination
-list, are listed as upcoming. #cite(<nrl-retrieval>) None of them is a FHIR
-`Binary` read.
+list, are listed as upcoming. #cite(<nrl-retrieval>) None of the live formats
+returns a FHIR `Binary` resource: the consumer fetches the document itself
+from the URL in the pointer. The `Binary` endpoint in @sec-approach-a would
+be new.
 
 The records in active use are care and emergency plans: mental health crisis
 plans, ReSPECT forms, Treatment Escalation Plans, advance care plans,
@@ -205,7 +207,8 @@ required". #cite(<nrl-roadmap>)
 
 Under this approach, the trust would publish a patient-visible document to an
 endpoint of its own: a `DocumentReference` for the pointer and a `Binary`
-for the content. The trust would register the pointer in the NRL. The App
+for the content. The `Binary` is a generic container for the document's
+bytes, and the `DocumentReference` carries the metadata. #cite(<fhir-binary>) The trust would register the pointer in the NRL. The App
 would query the NRL with the patient's NHS number, receive the pointer, and
 fetch the content from the trust's endpoint. The trust would remain the
 holder and the controller. The App would keep no copy; a short-lived cache,
