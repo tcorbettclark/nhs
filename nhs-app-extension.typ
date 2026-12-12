@@ -91,6 +91,9 @@ It should not increase the complexity of an already overly complicated landscape
 
 The summary compares the approaches on what each puts in the App, what it keeps, and who decides what the patient sees.
 
+// Sections 2 and 3 are long enough to be read on their own, so each opens a
+// page. Weak, so a section that already starts a page takes no extra leaf.
+#pagebreak(weak: true)
 = The App today <sec-app-today>
 The App is mostly a reader. It holds a small set of patient-supplied data
 but no clinical record of its own.
@@ -159,6 +162,7 @@ the holder. It carries no structured record. It is intended to be used by clinic
 A patient-facing query needs a policy and information-governance change.
 #cite(<nrl-service>, <nhsapp-documents>)
 
+#pagebreak(weak: true)
 = Possible approaches <sec-approaches>
 
 To explore the edges and consequences, four different approaches are described below.
