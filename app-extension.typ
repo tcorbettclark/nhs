@@ -62,7 +62,7 @@
 )
 
 = Scope <sec-scope>
-The NHS App provides patients with access to their GP records and to some hospital data: appointments, referrals, waiting-list position, and the letters and questionnaires a trust publishes to its patient portal. It does not include the hospital record: the entries, results, and reports a trust creates during treatment.
+The NHS App provides patients with access to their GP records and to some hospital data: appointments, referrals, waiting-list position, and the letters and questionnaires a trust publishes to its patient portal. It does not include the hospital record: the entries, results, and reports an acute trust creates during treatment.
 What would it take to add these records, accepting that many/most were written for use by clinicians and not for patients?
 
 == The patient record
@@ -76,12 +76,12 @@ Much of the record is not written for a patient to read. An outpatient letter ma
 The approaches explored below are based on the following assumptions:
 
 - Read-only access to a copy of the patient's own hospital records, as permitted by the originating trust.
-- The records do not need to be structured; just human readable.
+- The App shows human-readable text, whatever the payload: a document in A and B, a record rendered as text in C and D.
 - Ultimately include records from all trust types, but starting with acute care trusts.
 - Show clear provenance and timestamp metadata.
 - Optional notification to the patient when new data appears in their record.
 - No merging of GP and hospital records, and no matching of entries across them.
-- England only (the NHS App is England and the Isle of Man; Wales, Scotland and Northern Ireland have their own apps and records).
+- England only.
 - Images, social care, and private care are out of scope.
 
 == Criteria for an approach
