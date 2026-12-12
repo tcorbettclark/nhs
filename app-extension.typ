@@ -143,14 +143,14 @@ A patient-facing query needs a policy and information-governance change.
 To explore the edges and consequences, four different approaches are described below.
 
 #wtable(
-  ([Approach], [What the App calls], [What the trust implements], [Central copy], [Coverage], [Main risk]),
+  ([Approach], [What the App calls], [What the trust implements], [Extra copies], [Main risk]),
   (
-    ([A. The NRL and a trust endpoint], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [Documents only], [The trust must publish and redact each document]),
-    ([B. A copy in the GP record, over MESH], [The GP record], [A document sent to the practice over MESH], [At the practice (GP record)], [Documents the practice files], [The practice must collect and file; new document types need a standard]),
-    ([C. The PCA and a shared care record], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [None added; regional copies], [Records from a shared care record, or the trust], [Coverage follows the platforms; a patient-facing rule at each trust]),
-    ([D. A national copy], [The SPR or a national store], [A feed or a shared record], [Yes], [Documents and records], [Retention, controller status, staleness, cost, duplication]),
+    ([A. The NRL and a trust endpoint], [The NRL, then the trust's FHIR document endpoint], [A `DocumentReference` and a `Binary` endpoint for each patient-visible document], [None], [The trust must publish and redact each document]),
+    ([B. A copy in the GP record, over MESH], [The GP record], [A document sent to the practice over MESH], [The GP record], [The practice must collect and file; new document types need a standard]),
+    ([C. The PCA and a shared care record], [The PCA, as it does for appointments], [A record returned by the shared care record or the EPR], [A regional shared care record, where present], [Coverage follows the platforms; a patient-facing rule at each trust]),
+    ([D. A national copy], [The SPR or a national store], [A feed or a shared record], [A national copy], [Retention, controller status, staleness, cost, duplication]),
   ),
-  (17%, 20%, 25%, 12%, 12%, 14%),
+  (18%, 21%, 26%, 17%, 18%),
   caption: [Possible approaches to extending the App.],
 )
 
