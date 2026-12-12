@@ -209,8 +209,8 @@ shared care record application. #cite(<nrl-service>) No patient queries it,
 and no trust was found that publishes a directly queryable FHIR document
 endpoint.
 
-Patients Know Best is a possible approach. It accepts documents from trusts
-and publishes its own FHIR R4 API. #cite(<pkb-document-reference>,
+A variant of this approach uses Patients Know Best. It accepts documents
+from trusts and publishes its own FHIR R4 API. #cite(<pkb-document-reference>,
 <pkb-fhir-api>) However, only 31 of about 200 trusts use it, and organisations
 pay for it. #cite(<techregister-pkb>, <pkb-1in6>, <epr-list-6b>) The platform
 holds the copy, so the patient's rights, retention, and correction attach to
@@ -263,8 +263,6 @@ To implement this approach:
   the index. #cite(<nrl-roadmap>)
 - Each trust must serve the document from a URL behind the SSP, and register
   a `DocumentReference` in the NRL that points to it. #cite(<nrl-retrieval>)
-- Each trust's endpoint must be onboarded and configured in the NRL and
-  the SSP before the App can reach it. #cite(<nrl-retrieval>, <nrl-roadmap>)
 - Each trust must decide what the patient may see, and redact the rest. The
   live NRL documents are care plans, so the letters, reports, and entries the
   scope asks for would be new NRL publications for most trusts.
